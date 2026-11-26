@@ -1,0 +1,110 @@
+{
+  "time": "2026-11-25T20:46:19+0800",
+  "phase": "bitstream ready",
+  "activation": "complete",
+  "checked_weight_bytes": 472166400,
+  "weight_bytes": 472166400,
+  "synth_report": true,
+  "cpu": {
+    "think_power": [
+      1341,
+      true,
+      true
+    ],
+    "think_stock": [
+      1395,
+      true,
+      true
+    ],
+    "think_area": [
+      1544,
+      true,
+      true
+    ]
+  },
+  "board": {
+    "blue_after": [
+      59,
+      4,
+      true,
+      7.17
+    ],
+    "blue_before": [
+      59,
+      4,
+      true,
+      7.17
+    ],
+    "blue_final": [
+      59,
+      4,
+      true,
+      7.17
+    ],
+    "prefill_16384": [
+      16384,
+      1,
+      false,
+      9208.04
+    ],
+    "real_prompt_1025": [
+      1025,
+      8,
+      false,
+      145.69
+    ],
+    "think_area_16k": [
+      43,
+      1544,
+      true,
+      285.64
+    ],
+    "think_power_16k": [
+      40,
+      1341,
+      true,
+      240.62
+    ],
+    "think_stock_16k": [
+      55,
+      1395,
+      true,
+      255.1
+    ]
+  },
+  "current_case": {},
+  "errors": [],
+  "build_complete": {
+    "qwen35_native64_16k.bit": "02e638f2fb3f5bf39e72d1d6ae7919945c5f6699fc9a7b9af0a437edd6af49af",
+    "network_loader.elf": "eade76d74048e79aaf720bf2a929ecb1b9ee0edad063c8ae960f6634784da479"
+  },
+  "prefill_sample": {
+    "milliseconds": 1795606040896,
+    "active": 1,
+    "position": 16370,
+    "layer": 15,
+    "firmware_phase": 2,
+    "error": 0
+  },
+  "board_identity": [
+    "0x51333563",
+    16384
+  ],
+  "cpu_base": {
+    "think_area_16k": [
+      16342,
+      false,
+      true
+    ],
+    "think_power_16k": [
+      16345,
+      false,
+      true
+    ],
+    "think_stock_16k": [
+      16330,
+      false,
+      true
+    ]
+  }
+}

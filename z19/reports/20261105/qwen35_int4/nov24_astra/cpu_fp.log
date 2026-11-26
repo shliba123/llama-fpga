@@ -1,0 +1,25 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 185/473 [00:00<00:00, 1841.58it/s]Loading weights:  87%|████████▋ | 412/473 [00:00<00:00, 2091.43it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 2165.03it/s]
+edited fp reschedule 35 True
+edited fp lookup 5 True
+edited fp missing 5 True
+edited fp filter 8 True
+edited fp json 37 True
+edited fp reverse 10 True
+edited fp decimal 18 True
+edited fp multiply 5 True
+edited fp stock 20 True
+edited fp midnight 8 True
+edited fp entailment 4 True
+edited fp order 4 True
+edited fp python 4 True
+edited fp boxes 351 True
+edited fp handover 25 True
+edited fp blue32 4 True
+edited fp think_power 985 False
+edited fp think_stock 970 False
+edited fp think_area 982 False
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 114/473 [00:00<00:00, 1077.83it/s]Loading weights:  52%|█████▏    | 248/473 [00:00<00:00, 1179.69it/s]Loading weights:  82%|████████▏ | 386/473 [00:00<00:00, 1248.70it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1254.25it/s]
+base fp think_power 985 False
+base fp think_stock 970 False
+base fp think_area 982 False

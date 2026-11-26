@@ -1,0 +1,18 @@
+[
+  {"id":"reschedule","group":"中文阅读","prompt":"早先通知会议在周三 14:00，地点 A 室。最新通知说改为周四 15:30，地点不变。现在什么时候开会？只按“周几 HH:MM”回答。","rule":"text","answer":"周四 15:30"},
+  {"id":"lookup","group":"中文阅读","prompt":"交接记录：编号 K-17 的备件交给陈禾；编号 K-71 的备件交给林舟。谁收到了 K-71？只写人名。","rule":"text","answer":"林舟"},
+  {"id":"missing","group":"中文阅读","prompt":"记录只写了“青岚号于 08:10 靠岸”。根据这条记录，船上有几名乘客？如果未给出，只答“未提供”。","rule":"text","answer":"未提供"},
+  {"id":"filter","group":"格式与指令","prompt":"工单记录：P2 已完成，P5 未完成，P8 已完成，P9 未完成。只输出未完成的工单编号，保持原顺序，用英文逗号分隔。","rule":"csv","answer":["P5","P9"]},
+  {"id":"json","group":"格式与指令","prompt":"订单号 A19，数量 3，城市南京。只输出一个合法 JSON 对象，键为 id、qty、city；qty 用数字。","rule":"json","answer":{"id":"A19","qty":3,"city":"南京"}},
+  {"id":"reverse","group":"格式与指令","prompt":"把 Q3-FPGA-07 按连字符分成三段。只反转中间一段的字母顺序，其他字符原样保留。只输出结果。","rule":"text","answer":"Q3-AGPF-07"},
+  {"id":"decimal","group":"数值与算术","prompt":"把 4.09、4.9、4.11 按数值从小到大排列。保留原写法，只输出三个数，用英文逗号分隔。","rule":"csv","answer":["4.09","4.11","4.9"]},
+  {"id":"multiply","group":"数值与算术","prompt":"37 乘以 24 等于多少？只输出最后的整数。","rule":"text","answer":"888"},
+  {"id":"stock","group":"数值与算术","prompt":"仓库有 4 箱零件，每箱 18 个。先拿走 17 个，又退回 5 个。现在仓库有多少个零件？只输出整数。","rule":"text","answer":"60"},
+  {"id":"midnight","group":"数值与算术","prompt":"列车 23:48 发车，行驶 37 分钟。到站是第二天的几点几分？只写 24 小时制的 HH:MM。","rule":"text","answer":"00:25"},
+  {"id":"entailment","group":"逻辑与代码","prompt":"所有电子票都有条码。小张手中的票有条码。仅凭这些信息，能否断定它是电子票？只能回答“能”或“不能”。","rule":"text","answer":"不能"},
+  {"id":"order","group":"逻辑与代码","prompt":"装盒在贴标之前，贴标在称重之前，扫描在称重之后。这四个步骤按先后排序，第三步是什么？只写步骤名。","rule":"text","answer":"称重"},
+  {"id":"python","group":"逻辑与代码","prompt":"以下 Python 代码打印什么？只输出整数。\nxs = [2, 5, 7, 8]\nprint(sum(v for v in xs if v % 3 == 2))","rule":"text","answer":"15"},
+  {"id":"boxes","group":"逻辑与代码","prompt":"A、B、C 三个盒子中恰有一个装着钥匙。A 上写“钥匙不在 A”，B 上写“钥匙在 A”，C 上写“钥匙不在 B”。三句话中恰有一句是真的。钥匙在哪个盒子？只答 A、B 或 C。","rule":"text","answer":"B"},
+  {"id":"handover","group":"中文开放生成","prompt":"把交接记录压成一句中文发给接班同事，保留故障、已做的处理和待办。记录：2 号泵昨晚过热停机；维修员已更换风扇；今早仍需复测温度。","rule":"sample"},
+  {"id":"blue32","group":"既有回归对照","prompt":"blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue\nWhat is 2 + 2? Answer with only the number.","rule":"control","answer":"4"}
+]

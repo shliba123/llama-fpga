@@ -1,0 +1,80 @@
+"""Stage the extended-context native Z19 project from the qualified INT4 source."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+Z19 = HERE.parents[1]
+REPORT = Z19 / 'reports/20261105/qwen35_int4'
+BASE = REPORT / 'nov20_resume/native16'
+ATTENTION = (
+    'QwenAttentionDot4', 'QwenAttentionValue4', 'QwenFullAttentionCached4',
+    'QwenFullAttentionCore4', 'QwenFullAttentionGated4', 'QwenFullAttentionLayer4',
+    'QwenKvCacheFp32', 'QwenProjectedFull4',
+)
+RUNNER_SHA = {
+    'qwen35_board_runner.h': '9042cf2e5209012cf4974727090e83e9ae2a8486fc3946e9473c48bfb977813a',
+    'qwen35_network_loader.c': '9e306876ac4d50b811773d476de0821991b054577bc71d088217eb2a6be41037',
+    'network_phy.c': '498e08fd4cf146364ec901e15ef834c5fbe78853ab0fd1198ea49e94c3cfca34',
+}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verified_copy(source, destination, expected):
+    if digest(source) != expected:
+        raise ValueError(f'Baseline hash mismatch for {source}')
+    shutil.copyfile(source, destination)
+
+
+def prepare(destination):
+    destination = destination.resolve()
+    if destination.exists():
+        raise FileExistsError(f'Build directory already exists: {destination}')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        work = Path(temp) / 'project'
+        for directory in ('rtl', 'runner', 'board', 'platform'):
+            (work / directory).mkdir(parents=True)
+        base_hashes = json.loads((BASE / 'platform/source_manifest.json').read_text())
+        for name, expected in base_hashes.items():
+            if Path(name).suffix in ('.sv', '.v'):
+                verified_copy(REPORT / 'source_018' / name, work / 'rtl' / name, expected)
+        for name in ATTENTION:
+            shutil.copyfile(Z19 / 'rtl' / (name + '.sv'), work / 'rtl' / (name + '.sv'))
+        for name, expected in RUNNER_SHA.items():
+            verified_copy(BASE / 'runner030' / name, work / 'runner' / name, expected)
+        subprocess.run(['patch', '-s', '-p1', '-i', str(HERE / 'native16k.patch')],
+                       cwd=work, check=True)
+        for name in ('ps_only.tcl', 'ps_common.tcl'):
+            shutil.copyfile(Z19 / 'board' / name, work / 'board' / name)
+        bd = (BASE / 'platform/qwen35_platform_int4_bd_004.tcl').read_text()
+        if bd.count('CONFIG.PSU__DDRC__BUS_WIDTH {16 Bit}') != 1:
+            raise ValueError('Expected the native PS block design')
+        (work / 'qwen35_platform_int4_bd_004.tcl').write_text(bd.replace(
+            'CONFIG.PSU__DDRC__BUS_WIDTH {16 Bit}', 'CONFIG.PSU__DDRC__BUS_WIDTH {64 Bit}'))
+        synth = (BASE / 'platform/synth.tcl').read_text().replace('../source_018/', '../rtl/')
+        (work / 'platform/synth.tcl').write_text(synth.replace('NATIVE16_SYNTH_COMPLETE','QWEN_16K_SYNTH_COMPLETE'))
+        shutil.copyfile(HERE / 'implement.tcl', work / 'platform/implement.tcl')
+        args = json.loads((BASE / 'runner030/build_command.json').read_text())
+        args = [a.replace('/home/monkey/qwen35_z19_nov20/model_native16/runner_030',
+                          '@RUNNER@') for a in args]
+        (work / 'runner/build_command.json').write_text(json.dumps(args, indent=2)+'\n')
+        shutil.copyfile(HERE / 'build_runner.py', work / 'runner/build_runner.py')
+        shutil.copyfile(BASE / 'platform/server33_retry.tcl', work / 'runner/server_base.tcl')
+        shutil.copyfile(HERE / 'build.py', work / 'build.py')
+        files = {str(p.relative_to(work)): digest(p) for p in sorted(work.rglob('*')) if p.is_file()}
+        (work / 'sources.json').write_text(json.dumps(files, indent=2)+'\n')
+        work.rename(destination)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    prepare(parser.parse_args().directory)

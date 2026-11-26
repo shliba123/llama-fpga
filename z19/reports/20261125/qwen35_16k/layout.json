@@ -1,0 +1,102 @@
+{
+  "model": "RikiyaT/Qwen3.5-0.8B-weight-space-programming",
+  "id": "0x51333563",
+  "KV_FP32_bytes": 402653184,
+  "per_bank": {
+    "1024": [
+      {
+        "weight_bytes": 236083200,
+        "state_bytes": 23183360,
+        "window_bytes": 268435456,
+        "used_including_alignment": 260161536,
+        "physical_base": "0x20000000"
+      },
+      {
+        "weight_bytes": 236083200,
+        "state_bytes": 23183360,
+        "window_bytes": 268435456,
+        "used_including_alignment": 260161536,
+        "physical_base": "0x40000000"
+      }
+    ],
+    "16384": [
+      {
+        "weight_bytes": 236083200,
+        "state_bytes": 211927040,
+        "window_bytes": 536870912,
+        "used_including_alignment": 448905216,
+        "physical_base": "0x20000000"
+      },
+      {
+        "weight_bytes": 236083200,
+        "state_bytes": 211927040,
+        "window_bytes": 536870912,
+        "used_including_alignment": 448905216,
+        "physical_base": "0x40000000"
+      }
+    ]
+  },
+  "plan_sha256": "9a8c3d4cf5ec4aa1ff5d8d4825769ed51f8e01fa7bf5caa8f988fe0dabe408cd",
+  "full_layers": {
+    "3": [
+      [
+        "0x80e3ac000",
+        "0x80f3ac000"
+      ],
+      [
+        "0x88e3ac000",
+        "0x88f3ac000"
+      ]
+    ],
+    "7": [
+      [
+        "0x81055c000",
+        "0x81155c000"
+      ],
+      [
+        "0x89055c000",
+        "0x89155c000"
+      ]
+    ],
+    "11": [
+      [
+        "0x81270c000",
+        "0x81370c000"
+      ],
+      [
+        "0x89270c000",
+        "0x89370c000"
+      ]
+    ],
+    "15": [
+      [
+        "0x8148bc000",
+        "0x8158bc000"
+      ],
+      [
+        "0x8948bc000",
+        "0x8958bc000"
+      ]
+    ],
+    "19": [
+      [
+        "0x816a6c000",
+        "0x817a6c000"
+      ],
+      [
+        "0x896a6c000",
+        "0x897a6c000"
+      ]
+    ],
+    "23": [
+      [
+        "0x818c1c000",
+        "0x819c1c000"
+      ],
+      [
+        "0x898c1c000",
+        "0x899c1c000"
+      ]
+    ]
+  }
+}

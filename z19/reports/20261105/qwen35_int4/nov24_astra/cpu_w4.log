@@ -1,0 +1,25 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  41%|████      | 194/473 [00:00<00:00, 1921.05it/s]Loading weights:  95%|█████████▍| 447/473 [00:00<00:00, 2277.12it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 2146.77it/s]
+edited w4 reschedule 8 True
+edited w4 lookup 5 True
+edited w4 missing 5 True
+edited w4 filter 5 True
+edited w4 json 37 True
+edited w4 reverse 10 True
+edited w4 decimal 18 True
+edited w4 multiply 20 True
+edited w4 stock 63 True
+edited w4 midnight 20 True
+edited w4 entailment 4 True
+edited w4 order 4 True
+edited w4 python 109 True
+edited w4 boxes 951 False
+edited w4 handover 24 True
+edited w4 blue32 4 True
+edited w4 think_power 985 False
+edited w4 think_stock 970 False
+edited w4 think_area 982 False
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  21%|██        | 98/473 [00:00<00:00, 952.51it/s]Loading weights:  41%|████      | 194/473 [00:00<00:00, 933.36it/s]Loading weights:  61%|██████    | 288/473 [00:00<00:00, 891.89it/s]Loading weights:  92%|█████████▏| 434/473 [00:00<00:00, 1106.20it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1054.75it/s]
+base w4 think_power 985 False
+base w4 think_stock 970 False
+base w4 think_area 982 False

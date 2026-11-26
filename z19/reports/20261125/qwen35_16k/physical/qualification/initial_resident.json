@@ -1,0 +1,11 @@
+{
+  "image_identity": "0x51333563",
+  "capacity": 16384,
+  "capability": "0x51335201",
+  "tick_frequency": 33333332,
+  "flags": 0,
+  "count": 0,
+  "bit_sha256": "02e638f2fb3f5bf39e72d1d6ae7919945c5f6699fc9a7b9af0a437edd6af49af",
+  "elf_sha256": "eade76d74048e79aaf720bf2a929ecb1b9ee0edad063c8ae960f6634784da479",
+  "retained_extents": 4
+}

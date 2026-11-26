@@ -1,0 +1,6 @@
+GENERATED_TOKENS 1
+GENERATED_TOKENS 2
+GENERATED_TOKENS 3
+GENERATED_TOKENS 4
+{"image_identity": 1362310499, "input_ids": [248045, 846, 198, 11855, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 6105, 198, 3710, 369, 220, 17, 478, 220, 17, 30, 21134, 440, 1132, 279, 1324, 13, 248046, 198, 248045, 74455, 198, 248068, 271, 248069, 271], "generated_ids": [19, 248046, 198, 248044], "text": "4\n", "eos": true, "first_token_seconds": 6.746297579851904, "token_timestamps_seconds": [6.746297579851904, 6.886688465467539, 7.0269732110789285, 7.167654706706188], "logits": [21.92179298400879, 22.566452026367188, 32.01268768310547, 30.219221115112305], "board_seconds": 7.167654706706188, "host_seconds": 7.2109075379994465, "decode_tokens_per_second": 7.119851092580357, "normal_path": true, "layer_readback_over_network": false, "scope": "resident weights; includes board scheduling and PS/PL transfers; excludes model upload", "context_positions": 16384, "expected_match": true}
+QWEN35_BOARD_GENERATION_PASS

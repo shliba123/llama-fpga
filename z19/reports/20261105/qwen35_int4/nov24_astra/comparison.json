@@ -1,0 +1,1524 @@
+{
+  "model_revision": "d1671a178705bcab7644806d23c535517f35723b",
+  "context_positions": 1024,
+  "board_decoding": "greedy",
+  "short_graded": 14,
+  "short_scores": {
+    "base": {
+      "board": {
+        "content": 5,
+        "strict": 3
+      },
+      "w4": {
+        "content": 5,
+        "strict": 3
+      },
+      "fp": {
+        "content": 6,
+        "strict": 4
+      }
+    },
+    "edited": {
+      "board": {
+        "content": 5,
+        "strict": 3
+      },
+      "w4": {
+        "content": 5,
+        "strict": 3
+      },
+      "fp": {
+        "content": 7,
+        "strict": 4
+      }
+    }
+  },
+  "initial_non_thinking_decode": {
+    "base": {
+      "intervals": 338,
+      "seconds": 47.718640338745615,
+      "tokens_per_second": 7.083185891312112
+    },
+    "edited": {
+      "intervals": 339,
+      "seconds": 47.85588725423549,
+      "tokens_per_second": 7.083767942678709
+    }
+  },
+  "short_traces_exact": 16,
+  "short_output_tokens": 1287,
+  "short": {
+    "reschedule": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 8,
+        "software_tokens": 8
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 8,
+        "software_tokens": 8
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 31,
+          "eos": true,
+          "final_lines": [
+            "",
+            "**周四 15:30**"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "w4": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "14:00"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "14:00"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "14:00"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "14:00"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 35,
+          "eos": true,
+          "final_lines": [
+            "",
+            "因此，会议时间是：**周四 15:30**"
+          ],
+          "strict": false,
+          "content": true
+        }
+      }
+    },
+    "lookup": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "林舟"
+          ],
+          "strict": true,
+          "content": true
+        }
+      }
+    },
+    "missing": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "未提供"
+          ],
+          "strict": true,
+          "content": true
+        }
+      }
+    },
+    "filter": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 5,
+        "software_tokens": 5
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "P5, P9"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "P5"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "P5"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "P5"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "P5"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "P5, P9"
+          ],
+          "strict": true,
+          "content": true
+        }
+      }
+    },
+    "json": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 37,
+        "software_tokens": 37
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 37,
+        "software_tokens": 37
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "w4": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "board": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "w4": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "fp": {
+          "tokens": 37,
+          "eos": true,
+          "final_lines": [
+            "}",
+            "```"
+          ],
+          "strict": false,
+          "content": true
+        }
+      }
+    },
+    "reverse": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 10,
+        "software_tokens": 10
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 10,
+        "software_tokens": 10
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 10,
+          "eos": true,
+          "final_lines": [
+            "Q3-FPGA-07"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "decimal": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 16,
+        "software_tokens": 16
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 18,
+        "software_tokens": 18
+      },
+      "edited_vs_base_board_same_ids": false,
+      "base": {
+        "fp": {
+          "tokens": 18,
+          "eos": true,
+          "final_lines": [
+            "4.09, 4.11, 4.9"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 16,
+          "eos": true,
+          "final_lines": [
+            "4.09,4.11,4.9"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "board": {
+          "tokens": 16,
+          "eos": true,
+          "final_lines": [
+            "4.09,4.11,4.9"
+          ],
+          "strict": true,
+          "content": true
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 18,
+          "eos": true,
+          "final_lines": [
+            "4.09, 4.11, 4.9"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "w4": {
+          "tokens": 18,
+          "eos": true,
+          "final_lines": [
+            "4.09, 4.11, 4.9"
+          ],
+          "strict": true,
+          "content": true
+        },
+        "fp": {
+          "tokens": 18,
+          "eos": true,
+          "final_lines": [
+            "4.09, 4.11, 4.9"
+          ],
+          "strict": true,
+          "content": true
+        }
+      }
+    },
+    "multiply": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 20,
+        "software_tokens": 20
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 20,
+        "software_tokens": 20
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "96"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "",
+            "**888**"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "board": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "",
+            "**888**"
+          ],
+          "strict": false,
+          "content": true
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "",
+            "**888**"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "w4": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "",
+            "**888**"
+          ],
+          "strict": false,
+          "content": true
+        },
+        "fp": {
+          "tokens": 5,
+          "eos": true,
+          "final_lines": [
+            "96"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "stock": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 63,
+        "software_tokens": 63
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 63,
+        "software_tokens": 63
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "18 + 18 - 17 - 5 = 24"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 63,
+          "eos": true,
+          "final_lines": [
+            "",
+            "只输出整数：50"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 63,
+          "eos": true,
+          "final_lines": [
+            "",
+            "只输出整数：50"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 63,
+          "eos": true,
+          "final_lines": [
+            "",
+            "只输出整数：50"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 63,
+          "eos": true,
+          "final_lines": [
+            "",
+            "只输出整数：50"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "18 + 18 - 17 - 5 = 24"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "midnight": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 21,
+        "software_tokens": 21
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 20,
+        "software_tokens": 20
+      },
+      "edited_vs_base_board_same_ids": false,
+      "base": {
+        "fp": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "24:48"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 21,
+          "eos": true,
+          "final_lines": [
+            "24 小时制的 HH:MM 格式为：",
+            "12:00"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 21,
+          "eos": true,
+          "final_lines": [
+            "24 小时制的 HH:MM 格式为：",
+            "12:00"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "24 小时制 HH:MM 为 12:00。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 20,
+          "eos": true,
+          "final_lines": [
+            "24 小时制 HH:MM 为 12:00。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 8,
+          "eos": true,
+          "final_lines": [
+            "24:48"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "entailment": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "能"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "order": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "扫描"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "python": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 91,
+        "software_tokens": 91
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 109,
+        "software_tokens": 109
+      },
+      "edited_vs_base_board_same_ids": false,
+      "base": {
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "2"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 91,
+          "eos": true,
+          "final_lines": [
+            "- `v % 3 == 2` 的只有 `2`（因为 `2 % 3 = 2`），  ",
+            "- 求和：`2` → `2`。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 91,
+          "eos": true,
+          "final_lines": [
+            "- `v % 3 == 2` 的只有 `2`（因为 `2 % 3 = 2`），  ",
+            "- 求和：`2` → `2`。"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 109,
+          "eos": true,
+          "final_lines": [
+            "- 其他值不满足条件，所以 `xs` 被过滤掉，  ",
+            "- `sum([2])` 等于 `2`。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 109,
+          "eos": true,
+          "final_lines": [
+            "- 其他值不满足条件，所以 `xs` 被过滤掉，  ",
+            "- `sum([2])` 等于 `2`。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "2"
+          ],
+          "strict": false,
+          "content": false
+        }
+      }
+    },
+    "boxes": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 739,
+        "software_tokens": 739
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 951,
+        "software_tokens": 951
+      },
+      "edited_vs_base_board_same_ids": false,
+      "base": {
+        "fp": {
+          "tokens": 463,
+          "eos": true,
+          "final_lines": [
+            "",
+            "钥匙在 **A**。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 739,
+          "eos": true,
+          "final_lines": [
+            "**答案：**",
+            "A、B 或 C"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "board": {
+          "tokens": 739,
+          "eos": true,
+          "final_lines": [
+            "**答案：**",
+            "A、B 或 C"
+          ],
+          "strict": false,
+          "content": false
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 951,
+          "eos": false,
+          "final_lines": [
+            "- 若选 A：只有 B 是真话。",
+            "- 若选 B：只有 C 是真话。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "w4": {
+          "tokens": 951,
+          "eos": false,
+          "final_lines": [
+            "- 若选 A：只有 B 是真话。",
+            "- 若选 B：只有 C 是真话。"
+          ],
+          "strict": false,
+          "content": false
+        },
+        "fp": {
+          "tokens": 351,
+          "eos": true,
+          "final_lines": [
+            "",
+            "钥匙在 **B**。"
+          ],
+          "strict": false,
+          "content": true
+        }
+      }
+    },
+    "handover": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 24,
+        "software_tokens": 24
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 24,
+        "software_tokens": 24
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 24,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        },
+        "w4": {
+          "tokens": 24,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        },
+        "board": {
+          "tokens": 24,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 24,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        },
+        "w4": {
+          "tokens": 24,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        },
+        "fp": {
+          "tokens": 25,
+          "eos": true,
+          "final_lines": [
+            "2 号泵昨晚因过热停机，维修员已更换风扇，今早仍需复测温度。"
+          ]
+        }
+      }
+    },
+    "blue32": {
+      "base_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_trace": {
+        "exact": true,
+        "first_different_output_index": null,
+        "board_tokens": 4,
+        "software_tokens": 4
+      },
+      "edited_vs_base_board_same_ids": true,
+      "base": {
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        },
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        }
+      },
+      "edited": {
+        "board": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        },
+        "w4": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        },
+        "fp": {
+          "tokens": 4,
+          "eos": true,
+          "final_lines": [
+            "4"
+          ]
+        }
+      }
+    }
+  },
+  "thinking": {
+    "think_power": {
+      "base": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 985,
+          "software_tokens": 985
+        },
+        "board": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": 168.23443206937728
+        },
+        "fp": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      },
+      "edited": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 985,
+          "software_tokens": 985
+        },
+        "board": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": true,
+          "boxed_answer_correct": false,
+          "board_seconds": 168.2272375590895
+        },
+        "fp": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 40,
+          "output_tokens": 985,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": true,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      }
+    },
+    "think_stock": {
+      "base": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 970,
+          "software_tokens": 970
+        },
+        "board": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": 167.86298534451942
+        },
+        "fp": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      },
+      "edited": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 970,
+          "software_tokens": 970
+        },
+        "board": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": 167.8630725845229
+        },
+        "fp": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 55,
+          "output_tokens": 970,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      }
+    },
+    "think_area": {
+      "base": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 982,
+          "software_tokens": 982
+        },
+        "board": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": 168.15057933602318
+        },
+        "fp": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      },
+      "edited": {
+        "trace": {
+          "exact": true,
+          "first_different_output_index": null,
+          "board_tokens": 982,
+          "software_tokens": 982
+        },
+        "board": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": 168.16216344648655
+        },
+        "fp": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        },
+        "w4": {
+          "input_tokens": 43,
+          "output_tokens": 982,
+          "eos": false,
+          "closed_thinking": false,
+          "final_text": "",
+          "last_boxed_number": null,
+          "correct_box_inside_thought": false,
+          "boxed_answer_correct": false,
+          "board_seconds": null
+        }
+      }
+    }
+  },
+  "deployment": {
+    "mode": "apply",
+    "revision": "d1671a178705bcab7644806d23c535517f35723b",
+    "source_sha256": "7e08034ba6897c99209b4b6e48f476b0ffa10f2ab13045a4800dfc977b4f9f81",
+    "server_pid": 307302,
+    "service": "/home/monkey/qwen35_z19_nov20/nov24_astra_001/service",
+    "evidence": "/home/monkey/qwen35_z19_nov20/nov24_astra_001/apply-board-bddojlrd/apply-m7q8t734",
+    "checks": {
+      "mode": "apply",
+      "extents": [
+        {
+          "label": "layer15_core0",
+          "physical": "0x2ac13800",
+          "bytes": 1146880,
+          "before": "2f0c1b2d1836a3dbc9362067f1a10f39c50991915b141866b71d85e2073ec3e9",
+          "after": "61647774ea18bd59e6cc11847e43a7833c78a9a68967ca49eb9a9956f1acaeb6",
+          "retention": "61647774ea18bd59e6cc11847e43a7833c78a9a68967ca49eb9a9956f1acaeb6"
+        },
+        {
+          "label": "layer15_core1",
+          "physical": "0x4ac13800",
+          "bytes": 1146880,
+          "before": "98bac569a729c4cfa83012ec5a15aad08713ddf4c5fd9b8e93b19120531e37e4",
+          "after": "6db40484391a32a1861b65c212eeae8cf5170cbe270c9585f5f4a3c523224c3b",
+          "retention": "6db40484391a32a1861b65c212eeae8cf5170cbe270c9585f5f4a3c523224c3b"
+        },
+        {
+          "label": "layer19_core0",
+          "physical": "0x2c4f8400",
+          "bytes": 1146880,
+          "before": "9257fac0e858175597a4e618e3fad954ad41ed1abd3a9a348780c9d9f3d0769c",
+          "after": "b280cc4ca4b6893547370c963f33f6cc906abcacb5889fc813ae8a8f31bf27bd",
+          "retention": "b280cc4ca4b6893547370c963f33f6cc906abcacb5889fc813ae8a8f31bf27bd"
+        },
+        {
+          "label": "layer19_core1",
+          "physical": "0x4c4f8400",
+          "bytes": 1146880,
+          "before": "43c97de020b66017010d889ef8937a6994aaff34423919080b085e9815b512cb",
+          "after": "d62d82039d863a27972a9174503594f9bd31dd777f813be66fde94e719cd90d5",
+          "retention": "d62d82039d863a27972a9174503594f9bd31dd777f813be66fde94e719cd90d5"
+        }
+      ],
+      "checked_on_host": true
+    }
+  }
+}

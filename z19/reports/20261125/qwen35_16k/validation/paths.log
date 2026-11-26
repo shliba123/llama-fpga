@@ -1,0 +1,5 @@
+NATIVE16K_PLATFORM_PATHS_PASS positions=1023,1024,8192,16383 AXI_address_outputs=7 bank_window_MiB=512
+- /Users/shliba/llama-fpga/z19/tests/qwen35_native16k_paths.sv:75: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 2us; walltime 0.007 s; speed 297.927 us/s
+- Verilator: cpu 0.007 s on 1 threads; allocated 5 MB

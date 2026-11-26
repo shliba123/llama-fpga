@@ -1,0 +1,269 @@
+{
+  "firmware_final_position": 16383,
+  "vectors": [
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "key",
+      "position": 0,
+      "physical": "0x2e3ac000",
+      "file": "l3_c0_key_p0.bin",
+      "relative_l2": 7.086598724088497e-05,
+      "cosine": 0.9999999974908582,
+      "max_abs": 0.00031819939613342285
+    },
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "key",
+      "position": 1024,
+      "physical": "0x2e4ac000",
+      "file": "l3_c0_key_p1024.bin",
+      "relative_l2": 0.00022197690318249844,
+      "cosine": 0.9999999753686123,
+      "max_abs": 0.001508951187133789
+    },
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "key",
+      "position": 16383,
+      "physical": "0x2f3abc00",
+      "file": "l3_c0_key_p16383.bin",
+      "relative_l2": 0.00020803700796160035,
+      "cosine": 0.999999978959984,
+      "max_abs": 0.0015139579772949219
+    },
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "value",
+      "position": 0,
+      "physical": "0x2f3ac000",
+      "file": "l3_c0_value_p0.bin",
+      "relative_l2": 0.0002230436843615463,
+      "cosine": 0.9999999751472495,
+      "max_abs": 0.00017515569925308228
+    },
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "value",
+      "position": 1024,
+      "physical": "0x2f4ac000",
+      "file": "l3_c0_value_p1024.bin",
+      "relative_l2": 0.00029348013690221313,
+      "cosine": 0.9999999581294873,
+      "max_abs": 0.00031720101833343506
+    },
+    {
+      "layer": 3,
+      "core": 0,
+      "kind": "value",
+      "position": 16383,
+      "physical": "0x303abc00",
+      "file": "l3_c0_value_p16383.bin",
+      "relative_l2": 0.0003206678679701341,
+      "cosine": 0.9999999486165876,
+      "max_abs": 0.00031253695487976074
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "key",
+      "position": 0,
+      "physical": "0x4e3ac000",
+      "file": "l3_c1_key_p0.bin",
+      "relative_l2": 5.6858776111082726e-05,
+      "cosine": 0.9999999983835544,
+      "max_abs": 0.00027316808700561523
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "key",
+      "position": 1024,
+      "physical": "0x4e4ac000",
+      "file": "l3_c1_key_p1024.bin",
+      "relative_l2": 0.00018514432349208803,
+      "cosine": 0.9999999828640298,
+      "max_abs": 0.0009150505065917969
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "key",
+      "position": 16383,
+      "physical": "0x4f3abc00",
+      "file": "l3_c1_key_p16383.bin",
+      "relative_l2": 0.0002027345918172858,
+      "cosine": 0.9999999794963015,
+      "max_abs": 0.0011112689971923828
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "value",
+      "position": 0,
+      "physical": "0x4f3ac000",
+      "file": "l3_c1_value_p0.bin",
+      "relative_l2": 9.35982789025538e-05,
+      "cosine": 0.9999999960464078,
+      "max_abs": 0.000263214111328125
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "value",
+      "position": 1024,
+      "physical": "0x4f4ac000",
+      "file": "l3_c1_value_p1024.bin",
+      "relative_l2": 0.00015829158625506844,
+      "cosine": 0.9999999876578328,
+      "max_abs": 0.000451505184173584
+    },
+    {
+      "layer": 3,
+      "core": 1,
+      "kind": "value",
+      "position": 16383,
+      "physical": "0x503abc00",
+      "file": "l3_c1_value_p16383.bin",
+      "relative_l2": 0.00017481216898188455,
+      "cosine": 0.9999999847386591,
+      "max_abs": 0.00031870603561401367
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "key",
+      "position": 0,
+      "physical": "0x38c1c000",
+      "file": "l23_c0_key_p0.bin",
+      "relative_l2": 0.00041523983693190277,
+      "cosine": 0.9999999137882625,
+      "max_abs": 0.001928776502609253
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "key",
+      "position": 1024,
+      "physical": "0x38d1c000",
+      "file": "l23_c0_key_p1024.bin",
+      "relative_l2": 0.00014670473315154788,
+      "cosine": 0.9999999892388659,
+      "max_abs": 0.0006891787052154541
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "key",
+      "position": 16383,
+      "physical": "0x39c1bc00",
+      "file": "l23_c0_key_p16383.bin",
+      "relative_l2": 0.00017842169671461922,
+      "cosine": 0.9999999841018472,
+      "max_abs": 0.000926673412322998
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "value",
+      "position": 0,
+      "physical": "0x39c1c000",
+      "file": "l23_c0_value_p0.bin",
+      "relative_l2": 0.00017760887674987498,
+      "cosine": 0.9999999845184095,
+      "max_abs": 0.0017986297607421875
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "value",
+      "position": 1024,
+      "physical": "0x39d1c000",
+      "file": "l23_c0_value_p1024.bin",
+      "relative_l2": 5.5102479066917865e-05,
+      "cosine": 0.9999999985504463,
+      "max_abs": 0.0005181431770324707
+    },
+    {
+      "layer": 23,
+      "core": 0,
+      "kind": "value",
+      "position": 16383,
+      "physical": "0x3ac1bc00",
+      "file": "l23_c0_value_p16383.bin",
+      "relative_l2": 8.959483063222096e-05,
+      "cosine": 0.9999999972776697,
+      "max_abs": 0.0007002353668212891
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "key",
+      "position": 0,
+      "physical": "0x58c1c000",
+      "file": "l23_c1_key_p0.bin",
+      "relative_l2": 0.00043007437158593847,
+      "cosine": 0.9999999076153414,
+      "max_abs": 0.002400517463684082
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "key",
+      "position": 1024,
+      "physical": "0x58d1c000",
+      "file": "l23_c1_key_p1024.bin",
+      "relative_l2": 0.0001676403402480017,
+      "cosine": 0.9999999859583705,
+      "max_abs": 0.0010042190551757812
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "key",
+      "position": 16383,
+      "physical": "0x59c1bc00",
+      "file": "l23_c1_key_p16383.bin",
+      "relative_l2": 0.00018758332263933532,
+      "cosine": 0.9999999824062507,
+      "max_abs": 0.0009192228317260742
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "value",
+      "position": 0,
+      "physical": "0x59c1c000",
+      "file": "l23_c1_value_p0.bin",
+      "relative_l2": 0.00018694677203570447,
+      "cosine": 0.9999999826414616,
+      "max_abs": 0.0013506412506103516
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "value",
+      "position": 1024,
+      "physical": "0x59d1c000",
+      "file": "l23_c1_value_p1024.bin",
+      "relative_l2": 6.443055832071642e-05,
+      "cosine": 0.999999998004955,
+      "max_abs": 0.0005837716162204742
+    },
+    {
+      "layer": 23,
+      "core": 1,
+      "kind": "value",
+      "position": 16383,
+      "physical": "0x5ac1bc00",
+      "file": "l23_c1_value_p16383.bin",
+      "relative_l2": 7.039494200938857e-05,
+      "cosine": 0.9999999978469762,
+      "max_abs": 0.0005350112915039062
+    }
+  ]
+}

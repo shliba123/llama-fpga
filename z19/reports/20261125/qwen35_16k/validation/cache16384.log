@@ -1,0 +1,5 @@
+CACHED_RUN 0 cycles=23344234
+CACHED_RUN 1 cycles=1610
+CACHED_RUN 2 cycles=765
+CACHED_RUN 3 cycles=23345262
+QWEN_FULL_ATTENTION_CACHED4_PASS tokens=16384 read_write_errors=pass recovery=pass max_abs=5.96046e-08

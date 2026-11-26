@@ -1,0 +1,57 @@
+{
+  "frozen_layer_sha256": "8f81fd5c22fd9d4f8c6a33b2471d305c7dd516aaed4ca030212cd5660e312516",
+  "full_checked_bytes_per_scan": 518533120,
+  "complete_matching_scans": 2,
+  "prompt_input_output_token_counts": {
+    "prefix1": [
+      1,
+      1
+    ],
+    "arithmetic": [
+      26,
+      4
+    ],
+    "blue8": [
+      35,
+      4
+    ],
+    "blue32": [
+      59,
+      4
+    ],
+    "chinese": [
+      18,
+      32
+    ]
+  },
+  "matched_output_tokens": 45,
+  "timed_intervals": 40,
+  "total_decode_seconds": 5.55635377225415,
+  "weighted_decode_tokens_per_second": 7.198965659771597,
+  "old_x16_tokens_per_second": 2.847542085895978,
+  "speed_ratio_across_board_and_width": 2.528133190876596,
+  "blue32_decode_tokens_per_second": [
+    7.129250682215843,
+    7.1310661486279665,
+    7.135740994284209,
+    7.120365149428347
+  ],
+  "short_prefix": {
+    "input_ids": [
+      248045
+    ],
+    "output_ids": [
+      846,
+      198,
+      3710,
+      369
+    ],
+    "board_decode_tokens_per_second": 7.293304709542306,
+    "rtl_mean_read_bytes_per_decode_token": 492664832.0,
+    "rtl_mean_write_bytes_per_decode_token": 20668416.0,
+    "implied_pl_payload_GB_per_s": 3.743895795203048,
+    "ideal_ddr_peak_GB_per_s": 9.6,
+    "payload_only_upper_tokens_per_s_for_this_trace": 18.701301810086534,
+    "payload_GB_per_s_at_30_tokens_per_s": 15.39999744
+  }
+}

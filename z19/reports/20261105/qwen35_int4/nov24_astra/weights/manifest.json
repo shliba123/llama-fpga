@@ -1,0 +1,73 @@
+{
+  "model": "RikiyaT/Qwen3.5-0.8B-weight-space-programming",
+  "revision": "d1671a178705bcab7644806d23c535517f35723b",
+  "base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "base_shards": [
+    "fb2078c3815719acfd0cfe3ba5dc9634008e63df1231ef845cb90cb2810f9569",
+    "d5fbd7b12dd884a52fc2b43c3feeb45051633cc45f86547f91971d23f6beab3f"
+  ],
+  "edited_shards": [
+    "41af84df33678a2d84cd1a0f568d15d34e63c65d5fe597fcc1652e55b5bedea2",
+    "39861d84b0d9129f7023465d06edf59a9cf0a0076dffaa557bac70c04a3c41cc"
+  ],
+  "calibration": {
+    "model.language_model.layers.15.mlp.down_proj.weight": {
+      "base_codes_and_scales_bit_exact": true,
+      "calibration_vectors": 958,
+      "changed_int4_codes": 963521,
+      "changed_group_scales": 27909
+    },
+    "model.language_model.layers.19.mlp.down_proj.weight": {
+      "base_codes_and_scales_bit_exact": true,
+      "calibration_vectors": 958,
+      "changed_int4_codes": 951015,
+      "changed_group_scales": 28018
+    }
+  },
+  "extents": [
+    {
+      "label": "layer15_core0",
+      "core": 0,
+      "tensor": "model.language_model.layers.15.mlp.down_proj.weight",
+      "offset": 180434944,
+      "physical": 717305856,
+      "size": 1146880,
+      "before_sha256": "2f0c1b2d1836a3dbc9362067f1a10f39c50991915b141866b71d85e2073ec3e9",
+      "after_sha256": "61647774ea18bd59e6cc11847e43a7833c78a9a68967ca49eb9a9956f1acaeb6",
+      "changed_bytes": 276880
+    },
+    {
+      "label": "layer15_core1",
+      "core": 1,
+      "tensor": "model.language_model.layers.15.mlp.down_proj.weight",
+      "offset": 180434944,
+      "physical": 1254176768,
+      "size": 1146880,
+      "before_sha256": "98bac569a729c4cfa83012ec5a15aad08713ddf4c5fd9b8e93b19120531e37e4",
+      "after_sha256": "6db40484391a32a1861b65c212eeae8cf5170cbe270c9585f5f4a3c523224c3b",
+      "changed_bytes": 587131
+    },
+    {
+      "label": "layer19_core0",
+      "core": 0,
+      "tensor": "model.language_model.layers.19.mlp.down_proj.weight",
+      "offset": 206537728,
+      "physical": 743408640,
+      "size": 1146880,
+      "before_sha256": "9257fac0e858175597a4e618e3fad954ad41ed1abd3a9a348780c9d9f3d0769c",
+      "after_sha256": "b280cc4ca4b6893547370c963f33f6cc906abcacb5889fc813ae8a8f31bf27bd",
+      "changed_bytes": 293239
+    },
+    {
+      "label": "layer19_core1",
+      "core": 1,
+      "tensor": "model.language_model.layers.19.mlp.down_proj.weight",
+      "offset": 206537728,
+      "physical": 1280279552,
+      "size": 1146880,
+      "before_sha256": "43c97de020b66017010d889ef8937a6994aaff34423919080b085e9815b512cb",
+      "after_sha256": "d62d82039d863a27972a9174503594f9bd31dd777f813be66fde94e719cd90d5",
+      "changed_bytes": 574782
+    }
+  ]
+}

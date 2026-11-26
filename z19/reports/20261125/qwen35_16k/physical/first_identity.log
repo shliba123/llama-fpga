@@ -1,0 +1,34 @@
+Display is :108
+JTAG_CHAIN   1  Digilent JTAG-HS1 210512180081
+     2  xczu19 (idcode 14758093 irlen 12 fpga)
+        3  bscan-switch (idcode 04900101 irlen 1 fpga)
+           4  debug-hub (idcode 04900220 irlen 1 fpga)
+     5  arm_dap (idcode 5ba00477 irlen 4)
+  7  Xilinx A-U250-P64G FT4232H 2200031BX01GA
+     8  xcu250 (idcode 04b57093 irlen 24 fpga)
+DEBUG_TARGETS   1  PS TAP
+     2  PMU
+     3  PL
+        4  Legacy Debug Hub
+  5  xcu250
+     6  MicroBlaze Debug Module at USER2
+        7  MicroBlaze #0 (Running)
+  8  PSU
+     9  RPU (Reset)
+       10  Cortex-R5 #0 (No Power)
+       11  Cortex-R5 #1 (No Power)
+    12  APU
+       13  Cortex-A53 #0 (Running)
+       14  Cortex-A53 #1 (Running)
+       15  Cortex-A53 #2 (Running)
+       16  Cortex-A53 #3 (Running)
+LAB_CABLE 210512180081 DEVICE xczu19
+BOARD_ID IDCODE 14758093
+BOARD_ID DNA0 44c121c5
+BOARD_ID DNA1 013a5543
+BOARD_ID DNA2 40000000
+BOARD_ID BOOT 00000005
+A53_STATE 0 Running
+A53_STATE 1 Running
+A53_STATE 2 Running
+A53_STATE 3 Running

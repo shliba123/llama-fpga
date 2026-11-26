@@ -1,0 +1,5 @@
+NATIVE16K_RUNNER_ABI_PASS plan=7300 prompt_ids=16384 mailbox_bytes=49164 generated_slots=16384 rejected_overrun=1 invalid_state_rejected=1
+NATIVE16K_PLATFORM_PATHS_PASS positions=1023,1024,8192,16383 AXI_address_outputs=7 bank_window_MiB=512
+QWEN_FULL_ATTENTION_CACHED4_PASS tokens=1024 read_write_errors=pass recovery=pass max_abs=5.96046e-08
+QWEN_FULL_ATTENTION_CACHED4_PASS tokens=1025 read_write_errors=pass recovery=pass max_abs=2.98023e-08
+QWEN_FULL_ATTENTION_CACHED4_PASS tokens=16384 read_write_errors=pass recovery=pass max_abs=5.96046e-08

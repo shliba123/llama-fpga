@@ -1,0 +1,14 @@
+{
+  "package_sha256": "de1eb8cfa011727d665dc083f0553460fabaf8e18d62d7d6afcb1b7976ebcd0c",
+  "local_pid": 54547,
+  "target": "monkey",
+  "action": "build firmware and bitstream",
+  "state": "submitted",
+  "attempts": 118,
+  "remote": {
+    "directory": "/home/monkey/qwen35_z19_nov20/nov25_qwen35_ctx16k_de1eb8cfa011",
+    "pid": 9856,
+    "package_sha256": "de1eb8cfa011727d665dc083f0553460fabaf8e18d62d7d6afcb1b7976ebcd0c"
+  },
+  "updated_at": "2026-11-25T14:02:12.434122+08:00"
+}

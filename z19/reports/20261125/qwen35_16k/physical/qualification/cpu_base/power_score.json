@@ -1,0 +1,11 @@
+{
+  "input_tokens": 40,
+  "output_tokens": 16345,
+  "eos": false,
+  "closed_thinking": false,
+  "final_text": "",
+  "last_boxed_number": null,
+  "correct_box_inside_thought": false,
+  "boxed_answer_correct": false,
+  "board_seconds": null
+}

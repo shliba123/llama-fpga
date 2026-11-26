@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-25T20:49:52+08:00",
+  "endpoint": "monkey/127.0.0.1:19019",
+  "image_identity": "0x51333563",
+  "context_positions": 16384,
+  "runner_flags": 2,
+  "capability": "0x51335201",
+  "tick_frequency": 33333332,
+  "compute_status": "0xa",
+  "last_generated_ids": [
+    19,
+    248046,
+    198,
+    248044
+  ]
+}

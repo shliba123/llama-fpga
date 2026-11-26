@@ -1,0 +1,368 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date              : Wed Nov 25 14:31:19 2026
+| Host              : monkey running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing_summary -file diagnostic_synth_timing.rpt
+| Design            : qwen35bd_wrapper
+| Device            : xczu19eg-ffvc1760
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : I
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (8)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (8)
+------------------------
+ There are 8 register/latch pins with no clock (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.475        0.000                      0               765209       -0.105   -19340.428                 414629               765209        1.000        0.000                       0                341689  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)         Period(ns)      Frequency(MHz)
+-----     ------------         ----------      --------------
+clk_pl_0  {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_pl_0            0.475        0.000                      0               765209       -0.105   -19340.428                 414629               765209        1.000        0.000                       0                341689  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.475ns,  Total Violation        0.000ns
+Hold  :       414629  Failing Endpoints,  Worst Slack       -0.105ns,  Total Violation   -19340.428ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.475ns  (required time - arrival time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/highest2_reg[1]_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.276ns  (logic 1.321ns (30.893%)  route 2.955ns (69.107%))
+  Logic Levels:           17  (CARRY8=5 LUT3=1 LUT4=2 LUT5=3 LUT6=6)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.637ns = ( 7.637 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.831ns
+    Clock Pessimism Removal (CPR):    0.049ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+                         PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, unplaced)         0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+                         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=344851, unplaced)    2.584     2.831    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/clk
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/highest2_reg[1]_rep/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.079     2.910 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/highest2_reg[1]_rep/Q
+                         net (fo=184, unplaced)       0.197     3.107    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/highest2_reg[1]_rep_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.161     3.268 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_230__13/O
+                         net (fo=1, unplaced)         0.233     3.501    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/quotient5[1]
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.176     3.677 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[22]_i_207__13/O[4]
+                         net (fo=2, unplaced)         0.184     3.861    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/quotient4[5]
+                         LUT6 (Prop_LUT6_I5_O)        0.035     3.896 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_209__13/O
+                         net (fo=2, unplaced)         0.137     4.033    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_209__13_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.051     4.084 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_181__13/O
+                         net (fo=1, unplaced)         0.016     4.100    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_181__13_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.193     4.293 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[22]_i_102__13/CO[7]
+                         net (fo=1, unplaced)         0.005     4.298    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[22]_i_102__13_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     4.355 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[22]_i_34__13/CO[2]
+                         net (fo=2, unplaced)         0.186     4.541    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/quotient31_out
+                         LUT6 (Prop_LUT6_I4_O)        0.035     4.576 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_11__13/O
+                         net (fo=25, unplaced)        0.240     4.816    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_11__13_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.035     4.851 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[26]_i_16__13/O
+                         net (fo=3, unplaced)         0.192     5.043    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[26]_i_16__13_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.035     5.078 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[26]_i_10__13/O
+                         net (fo=9, unplaced)         0.217     5.295    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[26]_i_10__13_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.035     5.330 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[29]_i_9__13/O
+                         net (fo=5, unplaced)         0.204     5.534    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[29]_i_9__13_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.035     5.569 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[30]_i_126__13/O
+                         net (fo=24, unplaced)        0.239     5.808    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[30]_i_126__13_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.073     5.881 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[30]_i_117__13/O
+                         net (fo=1, unplaced)         0.208     6.089    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[30]_i_117__13_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.124     6.213 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[30]_i_56__13/CO[7]
+                         net (fo=1, unplaced)         0.005     6.218    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[30]_i_56__13_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[4])
+                                                      0.092     6.310 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[30]_i_12__13/CO[4]
+                         net (fo=12, unplaced)        0.221     6.531    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/exponent2_reg[8]_0[0]
+                         LUT3 (Prop_LUT3_I1_O)        0.035     6.566 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_3__13/O
+                         net (fo=22, unplaced)        0.237     6.803    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[22]_i_3__13_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.035     6.838 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[1]_i_5__13/O
+                         net (fo=1, unplaced)         0.186     7.024    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[1]_i_5__13_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.035     7.059 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted[1]_i_1__13/O
+                         net (fo=1, unplaced)         0.048     7.107    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/p_1_in[1]
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+                         PS8                          0.000     5.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, unplaced)         0.173     5.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+                         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     5.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=344851, unplaced)    2.439     7.637    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/clk
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[1]/C
+                         clock pessimism              0.049     7.686    
+                         clock uncertainty           -0.129     7.557    
+                         FDRE (Setup_FDRE_C_D)        0.025     7.582    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/scale/converted_reg[1]
+  -------------------------------------------------------------------
+                         required time                          7.582    
+                         arrival time                          -7.107    
+  -------------------------------------------------------------------
+                         slack                                  0.475    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.105ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_encode_in_out_msb_det.i_encode_in/i_pipe/opt_has_pipe.first_q_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CHAIN_GEN[1].CARRYS_DEL.NEED_DEL.CARRYS_FD/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.086ns  (logic 0.079ns (91.860%)  route 0.007ns (8.140%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.473ns
+    Source Clock Delay      (SCD):    1.286ns
+    Clock Pessimism Removal (CPR):    0.042ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+                         PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, unplaced)         0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+                         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=344851, unplaced)    1.114     1.286    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_encode_in_out_msb_det.i_encode_in/i_pipe/aclk
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_encode_in_out_msb_det.i_encode_in/i_pipe/opt_has_pipe.first_q_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     1.325 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_encode_in_out_msb_det.i_encode_in/i_pipe/opt_has_pipe.first_q_reg[0]/Q
+                         net (fo=1, unplaced)         0.000     1.325    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CARRY_IN
+                         CARRY8 (Prop_CARRY8_CI_CO[1])
+                                                      0.040     1.365 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CHAIN_GEN[0].C_MUX.CARRY_MUX_CARRY4_CARRY8/CO[1]
+                         net (fo=1, unplaced)         0.007     1.372    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/carry[2]
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CHAIN_GEN[1].CARRYS_DEL.NEED_DEL.CARRYS_FD/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+                         PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, unplaced)         0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+                         BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=344851, unplaced)    1.259     1.473    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/aclk
+                         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CHAIN_GEN[1].CARRYS_DEL.NEED_DEL.CARRYS_FD/C
+                         clock pessimism             -0.042     1.431    
+                         FDRE (Hold_FDRE_C_D)         0.046     1.477    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/accumulator/inst/i_synth/ACCUM_OP.OP/i_msb_detect_final/g_msb_select[0].i_msb_select/CHAIN_GEN[1].CARRYS_DEL.NEED_DEL.CARRYS_FD
+  -------------------------------------------------------------------
+                         required time                         -1.477    
+                         arrival time                           1.372    
+  -------------------------------------------------------------------
+                         slack                                 -0.105    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP1ACLK  n/a            3.000         5.000       2.000                qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+Low Pulse Width   Slow    PS8/MAXIGP1ACLK  n/a            1.500         2.500       1.000                qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+High Pulse Width  Slow    PS8/MAXIGP1ACLK  n/a            1.500         2.500       1.000                qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP1ACLK
+
+
+

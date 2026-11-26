@@ -1,0 +1,382 @@
+{
+  "cases_sha256": "e8d475257fc36d18026d95163fa01a8ce79dc6aa1e2757a997e7b174b32b8997",
+  "scored_questions": 14,
+  "outputs_compared": 16,
+  "exact_board_gptq_traces": 16,
+  "strict_scores": {
+    "board": 3,
+    "gptq": 3,
+    "original": 4
+  },
+  "final_content_scores": {
+    "board": 5,
+    "gptq": 5,
+    "original": 6
+  },
+  "rerun_due_to_length": {
+    "extended": [
+      "boxes",
+      "python"
+    ],
+    "full_context": [
+      "boxes"
+    ]
+  },
+  "board_tokens_in_longest_available_traces": 1056,
+  "initial_decode_intervals": 338,
+  "initial_decode_tokens_per_second": 7.083185891312112,
+  "cases": {
+    "reschedule": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 8,
+        "gptq": 8,
+        "original": 31
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "lookup": {
+      "strict_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "final_content_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 5,
+        "gptq": 5,
+        "original": 5
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "missing": {
+      "strict_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "final_content_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 5,
+        "gptq": 5,
+        "original": 5
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "filter": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": true
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 5,
+        "gptq": 5,
+        "original": 8
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "json": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 37,
+        "gptq": 37,
+        "original": 37
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "reverse": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 10,
+        "gptq": 10,
+        "original": 10
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "decimal": {
+      "strict_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "final_content_pass": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 16,
+        "gptq": 16,
+        "original": 18
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "multiply": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": true,
+        "gptq": true,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 20,
+        "gptq": 20,
+        "original": 5
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "stock": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 63,
+        "gptq": 63,
+        "original": 20
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "midnight": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 21,
+        "gptq": 21,
+        "original": 8
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "entailment": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 4,
+        "gptq": 4,
+        "original": 4
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "order": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 4,
+        "gptq": 4,
+        "original": 4
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "python": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 91,
+        "gptq": 91,
+        "original": 4
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "boxes": {
+      "strict_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "final_content_pass": {
+        "board": false,
+        "gptq": false,
+        "original": false
+      },
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 739,
+        "gptq": 739,
+        "original": 463
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "handover": {
+      "strict_pass": null,
+      "final_content_pass": null,
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 24,
+        "gptq": 24,
+        "original": 24
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    },
+    "blue32": {
+      "strict_pass": null,
+      "final_content_pass": null,
+      "board_matches_gptq_tokens": true,
+      "generated_tokens": {
+        "board": 4,
+        "gptq": 4,
+        "original": 4
+      },
+      "eos": {
+        "board": true,
+        "gptq": true,
+        "original": true
+      }
+    }
+  }
+}

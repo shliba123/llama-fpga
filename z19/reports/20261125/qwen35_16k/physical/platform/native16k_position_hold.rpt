@@ -1,0 +1,1611 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date              : Wed Nov 25 16:42:38 2026
+| Host              : monkey running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -delay_type min -to [get_cells -hier -filter {IS_SEQUENTIAL && (NAME =~ *full_engine*position_reg* || NAME =~ *full_engine*last_reg*)}] -max_paths 30 -file native16k_position_hold.rpt
+| Design            : qwen35bd_wrapper
+| Device            : xczu19eg-ffvc1760
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : I
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.017ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[13]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.273ns  (logic 0.060ns (21.978%)  route 0.213ns (78.022%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.851ns
+    Source Clock Delay      (SCD):    2.523ns
+    Clock Pessimism Removal (CPR):    0.134ns
+  Clock Net Delay (Source):      2.325ns (routing 0.748ns, distribution 1.577ns)
+  Clock Net Delay (Destination): 2.604ns (routing 0.829ns, distribution 1.775ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.325     2.523    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/clk
+    SLICE_X39Y294        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y294        FDRE (Prop_FFF2_SLICEM_C_Q)
+                                                      0.060     2.583 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[13]/Q
+                         net (fo=1, routed)           0.213     2.796    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]_0[13]
+    SLICE_X40Y301        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.604     2.851    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/clk
+    SLICE_X40Y301        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]/C
+                         clock pessimism             -0.134     2.717    
+    SLICE_X40Y301        FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.062     2.779    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -2.779    
+                         arrival time                           2.796    
+  -------------------------------------------------------------------
+                         slack                                  0.017    
+
+Slack (MET) :             0.019ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[10]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.072ns  (logic 0.039ns (54.167%)  route 0.033ns (45.833%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.797ns
+    Source Clock Delay      (SCD):    1.582ns
+    Clock Pessimism Removal (CPR):    0.210ns
+  Clock Net Delay (Source):      1.410ns (routing 0.453ns, distribution 0.957ns)
+  Clock Net Delay (Destination): 1.583ns (routing 0.512ns, distribution 1.071ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.410     1.582    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/clk
+    SLICE_X33Y278        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X33Y278        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     1.621 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[10]/Q
+                         net (fo=1, routed)           0.033     1.654    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[13]_0[10]
+    SLICE_X33Y278        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.583     1.797    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/clk
+    SLICE_X33Y278        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[10]/C
+                         clock pessimism             -0.210     1.588    
+    SLICE_X33Y278        FDRE (Hold_HFF2_SLICEL_C_D)
+                                                      0.047     1.635    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -1.635    
+                         arrival time                           1.654    
+  -------------------------------------------------------------------
+                         slack                                  0.019    
+
+Slack (MET) :             0.025ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[6]_compute_decoder_cores_r_106/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.324ns  (logic 0.114ns (35.185%)  route 0.210ns (64.815%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.239ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.060ns
+    Source Clock Delay      (SCD):    2.683ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Net Delay (Source):      2.485ns (routing 0.748ns, distribution 1.737ns)
+  Clock Net Delay (Destination): 2.813ns (routing 0.829ns, distribution 1.984ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.485     2.683    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/clk
+    SLICE_X53Y419        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[6]_compute_decoder_cores_r_106/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y419        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.058     2.741 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[6]_compute_decoder_cores_r_106/Q
+                         net (fo=1, routed)           0.174     2.915    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine_n_14
+    SLICE_X53Y423        LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.056     2.971 r  qwen35bd_i/compute/inst/compute/decoder/cores_gate__40/O
+                         net (fo=1, routed)           0.036     3.007    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[7]_0
+    SLICE_X53Y423        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.813     3.060    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/clk
+    SLICE_X53Y423        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[7]/C
+                         clock pessimism             -0.138     2.922    
+    SLICE_X53Y423        FDRE (Hold_DFF_SLICEM_C_D)
+                                                      0.060     2.982    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/scale/mul_last_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -2.982    
+                         arrival time                           3.007    
+  -------------------------------------------------------------------
+                         slack                                  0.025    
+
+Slack (MET) :             0.036ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.293ns  (logic 0.058ns (19.795%)  route 0.235ns (80.205%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.195ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.851ns
+    Source Clock Delay      (SCD):    2.522ns
+    Clock Pessimism Removal (CPR):    0.134ns
+  Clock Net Delay (Source):      2.324ns (routing 0.748ns, distribution 1.576ns)
+  Clock Net Delay (Destination): 2.604ns (routing 0.829ns, distribution 1.775ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.324     2.522    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/clk
+    SLICE_X40Y298        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y298        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.058     2.580 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[4]/Q
+                         net (fo=1, routed)           0.235     2.815    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]_0[4]
+    SLICE_X40Y304        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.604     2.851    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/clk
+    SLICE_X40Y304        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[4]/C
+                         clock pessimism             -0.134     2.717    
+    SLICE_X40Y304        FDRE (Hold_FFF2_SLICEL_C_D)
+                                                      0.062     2.779    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -2.779    
+                         arrival time                           2.815    
+  -------------------------------------------------------------------
+                         slack                                  0.036    
+
+Slack (MET) :             0.038ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.263ns  (logic 0.059ns (22.433%)  route 0.204ns (77.567%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.165ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.823ns
+    Source Clock Delay      (SCD):    2.524ns
+    Clock Pessimism Removal (CPR):    0.134ns
+  Clock Net Delay (Source):      2.326ns (routing 0.748ns, distribution 1.578ns)
+  Clock Net Delay (Destination): 2.576ns (routing 0.829ns, distribution 1.747ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.326     2.524    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/clk
+    SLICE_X37Y292        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y292        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.059     2.583 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[1]/Q
+                         net (fo=1, routed)           0.204     2.787    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]_0[1]
+    SLICE_X37Y301        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.576     2.823    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/clk
+    SLICE_X37Y301        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[1]/C
+                         clock pessimism             -0.134     2.689    
+    SLICE_X37Y301        FDRE (Hold_EFF_SLICEL_C_D)
+                                                      0.060     2.749    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -2.749    
+                         arrival time                           2.787    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.038ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[10]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.094ns  (logic 0.059ns (63.081%)  route 0.035ns (36.919%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.009ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.822ns
+    Source Clock Delay      (SCD):    1.606ns
+    Clock Pessimism Removal (CPR):    0.208ns
+  Clock Net Delay (Source):      1.434ns (routing 0.453ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 1.608ns (routing 0.512ns, distribution 1.096ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.434     1.606    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y194        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y194        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.039     1.645 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[10]/Q
+                         net (fo=6, routed)           0.029     1.673    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[10]
+    SLICE_X34Y194        LUT4 (Prop_D5LUT_SLICEL_I1_O)
+                                                      0.020     1.693 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[11]_i_1__0/O
+                         net (fo=1, routed)           0.006     1.699    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[11]_i_1__0_n_0
+    SLICE_X34Y194        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.608     1.822    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y194        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[11]/C
+                         clock pessimism             -0.208     1.614    
+    SLICE_X34Y194        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     1.661    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -1.661    
+                         arrival time                           1.699    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.040ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.093ns  (logic 0.059ns (63.658%)  route 0.034ns (36.342%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.854ns
+    Source Clock Delay      (SCD):    1.633ns
+    Clock Pessimism Removal (CPR):    0.216ns
+  Clock Net Delay (Source):      1.461ns (routing 0.453ns, distribution 1.008ns)
+  Clock Net Delay (Destination): 1.640ns (routing 0.512ns, distribution 1.128ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.461     1.633    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y273        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.039     1.672 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/Q
+                         net (fo=7, routed)           0.028     1.699    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[7]
+    SLICE_X12Y273        LUT5 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.020     1.719 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[8]_i_1__0/O
+                         net (fo=1, routed)           0.006     1.725    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[8]_i_1__0_n_0
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.640     1.854    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[8]/C
+                         clock pessimism             -0.216     1.639    
+    SLICE_X12Y273        FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.047     1.686    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -1.686    
+                         arrival time                           1.725    
+  -------------------------------------------------------------------
+                         slack                                  0.040    
+
+Slack (MET) :             0.042ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.135ns  (logic 0.059ns (43.704%)  route 0.076ns (56.296%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.033ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.835ns
+    Source Clock Delay      (SCD):    2.505ns
+    Clock Pessimism Removal (CPR):    0.297ns
+  Clock Net Delay (Source):      2.307ns (routing 0.748ns, distribution 1.559ns)
+  Clock Net Delay (Destination): 2.588ns (routing 0.829ns, distribution 1.759ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.307     2.505    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/clk
+    SLICE_X34Y276        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y276        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.059     2.564 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[12]/Q
+                         net (fo=1, routed)           0.076     2.640    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[13]_0[12]
+    SLICE_X34Y276        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.588     2.835    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/clk
+    SLICE_X34Y276        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[12]/C
+                         clock pessimism             -0.297     2.538    
+    SLICE_X34Y276        FDRE (Hold_DFF_SLICEL_C_D)
+                                                      0.060     2.598    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -2.598    
+                         arrival time                           2.640    
+  -------------------------------------------------------------------
+                         slack                                  0.042    
+
+Slack (MET) :             0.043ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.300ns  (logic 0.059ns (19.667%)  route 0.241ns (80.333%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.195ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.851ns
+    Source Clock Delay      (SCD):    2.522ns
+    Clock Pessimism Removal (CPR):    0.134ns
+  Clock Net Delay (Source):      2.324ns (routing 0.748ns, distribution 1.576ns)
+  Clock Net Delay (Destination): 2.604ns (routing 0.829ns, distribution 1.775ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.324     2.522    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/clk
+    SLICE_X40Y298        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y298        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.059     2.581 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[5]/Q
+                         net (fo=1, routed)           0.241     2.822    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]_0[5]
+    SLICE_X40Y304        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.604     2.851    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/clk
+    SLICE_X40Y304        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[5]/C
+                         clock pessimism             -0.134     2.717    
+    SLICE_X40Y304        FDRE (Hold_EFF2_SLICEL_C_D)
+                                                      0.062     2.779    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -2.779    
+                         arrival time                           2.822    
+  -------------------------------------------------------------------
+                         slack                                  0.043    
+
+Slack (MET) :             0.046ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.098ns  (logic 0.054ns (55.367%)  route 0.044ns (44.633%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.789ns
+    Source Clock Delay      (SCD):    1.574ns
+    Clock Pessimism Removal (CPR):    0.209ns
+  Clock Net Delay (Source):      1.402ns (routing 0.453ns, distribution 0.949ns)
+  Clock Net Delay (Destination): 1.575ns (routing 0.512ns, distribution 1.063ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.402     1.574    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X25Y295        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X25Y295        FDRE (Prop_BFF_SLICEL_C_Q)
+                                                      0.039     1.613 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/Q
+                         net (fo=5, routed)           0.029     1.642    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position[9]
+    SLICE_X25Y295        LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.015     1.657 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position[9]_i_2__3/O
+                         net (fo=1, routed)           0.015     1.672    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position[9]_i_2__3_n_0
+    SLICE_X25Y295        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.575     1.789    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X25Y295        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]/C
+                         clock pessimism             -0.209     1.580    
+    SLICE_X25Y295        FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.046     1.626    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/prepare/norm/fast/position_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -1.626    
+                         arrival time                           1.672    
+  -------------------------------------------------------------------
+                         slack                                  0.046    
+
+Slack (MET) :             0.047ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/position_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.100ns  (logic 0.038ns (38.000%)  route 0.062ns (62.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.806ns
+    Source Clock Delay      (SCD):    1.588ns
+    Clock Pessimism Removal (CPR):    0.213ns
+  Clock Net Delay (Source):      1.416ns (routing 0.453ns, distribution 0.963ns)
+  Clock Net Delay (Destination): 1.592ns (routing 0.512ns, distribution 1.080ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.416     1.588    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/clk
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y279        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.038     1.626 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/Q
+                         net (fo=1, routed)           0.062     1.688    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/position_reg[13]_0[6]
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/position_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.592     1.806    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/clk
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/position_reg[6]/C
+                         clock pessimism             -0.213     1.594    
+    SLICE_X35Y279        FDRE (Hold_AFF2_SLICEM_C_D)
+                                                      0.047     1.641    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/position_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.641    
+                         arrival time                           1.688    
+  -------------------------------------------------------------------
+                         slack                                  0.047    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.100ns  (logic 0.053ns (53.250%)  route 0.047ns (46.750%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.866ns
+    Source Clock Delay      (SCD):    1.646ns
+    Clock Pessimism Removal (CPR):    0.214ns
+  Clock Net Delay (Source):      1.474ns (routing 0.453ns, distribution 1.021ns)
+  Clock Net Delay (Destination): 1.652ns (routing 0.512ns, distribution 1.140ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.474     1.646    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y316        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.039     1.685 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/Q
+                         net (fo=6, routed)           0.030     1.715    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg_n_0_[8]
+    SLICE_X48Y316        LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.014     1.729 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[8]_i_1__2/O
+                         net (fo=1, routed)           0.017     1.746    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[8]_i_1__2_n_0
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.652     1.866    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]/C
+                         clock pessimism             -0.214     1.652    
+    SLICE_X48Y316        FDRE (Hold_CFF_SLICEL_C_D)
+                                                      0.046     1.698    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -1.698    
+                         arrival time                           1.746    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.100ns  (logic 0.054ns (54.204%)  route 0.046ns (45.796%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.866ns
+    Source Clock Delay      (SCD):    1.646ns
+    Clock Pessimism Removal (CPR):    0.214ns
+  Clock Net Delay (Source):      1.474ns (routing 0.453ns, distribution 1.021ns)
+  Clock Net Delay (Destination): 1.652ns (routing 0.512ns, distribution 1.140ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.474     1.646    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y316        FDRE (Prop_BFF_SLICEL_C_Q)
+                                                      0.039     1.685 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/Q
+                         net (fo=5, routed)           0.031     1.716    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg_n_0_[9]
+    SLICE_X48Y316        LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.015     1.731 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[9]_i_1__2/O
+                         net (fo=1, routed)           0.015     1.746    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[9]_i_1__2_n_0
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.652     1.866    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y316        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]/C
+                         clock pessimism             -0.214     1.652    
+    SLICE_X48Y316        FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.046     1.698    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -1.698    
+                         arrival time                           1.746    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.101ns  (logic 0.060ns (59.574%)  route 0.041ns (40.426%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.829ns
+    Source Clock Delay      (SCD):    1.606ns
+    Clock Pessimism Removal (CPR):    0.217ns
+  Clock Net Delay (Source):      1.434ns (routing 0.453ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 1.615ns (routing 0.512ns, distribution 1.103ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.434     1.606    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/clk
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y182        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.038     1.644 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[3]/Q
+                         net (fo=39, routed)          0.033     1.677    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/quant_index[3]
+    SLICE_X32Y182        LUT5 (Prop_B5LUT_SLICEM_I0_O)
+                                                      0.022     1.699 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position[4]_i_1__1/O
+                         net (fo=1, routed)           0.008     1.707    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position[4]
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.615     1.829    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/clk
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[4]/C
+                         clock pessimism             -0.217     1.612    
+    SLICE_X32Y182        FDRE (Hold_BFF2_SLICEM_C_D)
+                                                      0.047     1.659    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.659    
+                         arrival time                           1.707    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.101ns  (logic 0.060ns (59.370%)  route 0.041ns (40.631%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.918ns
+    Source Clock Delay      (SCD):    1.683ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Net Delay (Source):      1.511ns (routing 0.453ns, distribution 1.058ns)
+  Clock Net Delay (Destination): 1.704ns (routing 0.512ns, distribution 1.192ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.511     1.683    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X46Y148        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X46Y148        FDRE (Prop_BFF_SLICEL_C_Q)
+                                                      0.039     1.722 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/Q
+                         net (fo=8, routed)           0.034     1.756    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[8]
+    SLICE_X46Y148        LUT5 (Prop_B5LUT_SLICEL_I3_O)
+                                                      0.021     1.777 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[9]_i_1__13/O
+                         net (fo=1, routed)           0.007     1.784    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[9]_i_1__13_n_0
+    SLICE_X46Y148        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.704     1.918    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X46Y148        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/C
+                         clock pessimism             -0.229     1.689    
+    SLICE_X46Y148        FDRE (Hold_BFF2_SLICEL_C_D)
+                                                      0.047     1.736    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -1.736    
+                         arrival time                           1.784    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.049ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.101ns  (logic 0.054ns (53.352%)  route 0.047ns (46.648%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.895ns
+    Source Clock Delay      (SCD):    1.672ns
+    Clock Pessimism Removal (CPR):    0.218ns
+  Clock Net Delay (Source):      1.500ns (routing 0.453ns, distribution 1.047ns)
+  Clock Net Delay (Destination): 1.681ns (routing 0.512ns, distribution 1.169ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.500     1.672    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X44Y370        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y370        FDRE (Prop_BFF_SLICEL_C_Q)
+                                                      0.039     1.711 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/Q
+                         net (fo=7, routed)           0.032     1.743    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[4]
+    SLICE_X44Y370        LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.015     1.758 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[4]_i_1__14/O
+                         net (fo=1, routed)           0.015     1.773    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[4]_i_1__14_n_0
+    SLICE_X44Y370        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.681     1.895    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X44Y370        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]/C
+                         clock pessimism             -0.218     1.678    
+    SLICE_X44Y370        FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.046     1.724    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.724    
+                         arrival time                           1.773    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.049ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.101ns  (logic 0.054ns (53.272%)  route 0.047ns (46.728%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.891ns
+    Source Clock Delay      (SCD):    1.668ns
+    Clock Pessimism Removal (CPR):    0.218ns
+  Clock Net Delay (Source):      1.496ns (routing 0.453ns, distribution 1.043ns)
+  Clock Net Delay (Destination): 1.677ns (routing 0.512ns, distribution 1.165ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.496     1.668    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X44Y385        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X44Y385        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     1.707 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/Q
+                         net (fo=7, routed)           0.030     1.737    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]
+    SLICE_X44Y385        LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.015     1.752 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]_i_1__5/O
+                         net (fo=1, routed)           0.017     1.769    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]_i_1__5_n_0
+    SLICE_X44Y385        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.677     1.891    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X44Y385        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+                         clock pessimism             -0.218     1.674    
+    SLICE_X44Y385        FDRE (Hold_HFF_SLICEL_C_D)
+                                                      0.046     1.720    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.720    
+                         arrival time                           1.769    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.049ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.101ns  (logic 0.054ns (53.272%)  route 0.047ns (46.728%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.816ns
+    Source Clock Delay      (SCD):    1.599ns
+    Clock Pessimism Removal (CPR):    0.212ns
+  Clock Net Delay (Source):      1.427ns (routing 0.453ns, distribution 0.974ns)
+  Clock Net Delay (Destination): 1.602ns (routing 0.512ns, distribution 1.090ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.427     1.599    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X40Y254        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y254        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     1.638 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/Q
+                         net (fo=8, routed)           0.030     1.668    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg_n_0_[1]
+    SLICE_X40Y254        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.015     1.683 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position[1]_i_1__2/O
+                         net (fo=1, routed)           0.017     1.700    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position0_in[1]
+    SLICE_X40Y254        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.602     1.816    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X40Y254        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]/C
+                         clock pessimism             -0.212     1.605    
+    SLICE_X40Y254        FDRE (Hold_HFF_SLICEL_C_D)
+                                                      0.046     1.651    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/cache_core/cache/position_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.651    
+                         arrival time                           1.700    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.050ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.102ns  (logic 0.053ns (52.153%)  route 0.049ns (47.847%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.866ns
+    Source Clock Delay      (SCD):    1.645ns
+    Clock Pessimism Removal (CPR):    0.215ns
+  Clock Net Delay (Source):      1.473ns (routing 0.453ns, distribution 1.020ns)
+  Clock Net Delay (Destination): 1.652ns (routing 0.512ns, distribution 1.140ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.473     1.645    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y317        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y317        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.039     1.684 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/Q
+                         net (fo=7, routed)           0.032     1.716    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg_n_0_[7]
+    SLICE_X48Y317        LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.014     1.730 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[7]_i_1__2/O
+                         net (fo=1, routed)           0.017     1.747    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[7]_i_1__2_n_0
+    SLICE_X48Y317        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.652     1.866    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y317        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]/C
+                         clock pessimism             -0.215     1.651    
+    SLICE_X48Y317        FDRE (Hold_CFF_SLICEL_C_D)
+                                                      0.046     1.697    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -1.697    
+                         arrival time                           1.747    
+  -------------------------------------------------------------------
+                         slack                                  0.050    
+
+Slack (MET) :             0.050ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.102ns  (logic 0.053ns (52.153%)  route 0.049ns (47.847%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.871ns
+    Source Clock Delay      (SCD):    1.650ns
+    Clock Pessimism Removal (CPR):    0.216ns
+  Clock Net Delay (Source):      1.478ns (routing 0.453ns, distribution 1.025ns)
+  Clock Net Delay (Destination): 1.657ns (routing 0.512ns, distribution 1.145ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.478     1.650    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y315        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y315        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.039     1.689 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/Q
+                         net (fo=6, routed)           0.032     1.720    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg_n_0_[3]
+    SLICE_X48Y315        LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.014     1.734 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[3]_i_1__11/O
+                         net (fo=1, routed)           0.017     1.751    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position[3]_i_1__11_n_0
+    SLICE_X48Y315        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.657     1.871    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/clk
+    SLICE_X48Y315        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]/C
+                         clock pessimism             -0.216     1.656    
+    SLICE_X48Y315        FDRE (Hold_CFF_SLICEL_C_D)
+                                                      0.046     1.702    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/cache/position_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.702    
+                         arrival time                           1.751    
+  -------------------------------------------------------------------
+                         slack                                  0.050    
+
+Slack (MET) :             0.052ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.105ns  (logic 0.072ns (68.779%)  route 0.033ns (31.221%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.825ns
+    Source Clock Delay      (SCD):    1.605ns
+    Clock Pessimism Removal (CPR):    0.214ns
+  Clock Net Delay (Source):      1.433ns (routing 0.453ns, distribution 0.980ns)
+  Clock Net Delay (Destination): 1.611ns (routing 0.512ns, distribution 1.099ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.433     1.605    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y196        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y196        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     1.644 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[2]/Q
+                         net (fo=9, routed)           0.027     1.671    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[2]
+    SLICE_X34Y196        LUT5 (Prop_D5LUT_SLICEL_I2_O)
+                                                      0.033     1.704 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[3]_i_1__0/O
+                         net (fo=1, routed)           0.006     1.710    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[3]_i_1__0_n_0
+    SLICE_X34Y196        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.611     1.825    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y196        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[3]/C
+                         clock pessimism             -0.214     1.611    
+    SLICE_X34Y196        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     1.658    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.658    
+                         arrival time                           1.710    
+  -------------------------------------------------------------------
+                         slack                                  0.052    
+
+Slack (MET) :             0.053ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.105ns  (logic 0.061ns (58.271%)  route 0.044ns (41.729%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.854ns
+    Source Clock Delay      (SCD):    1.633ns
+    Clock Pessimism Removal (CPR):    0.216ns
+  Clock Net Delay (Source):      1.461ns (routing 0.453ns, distribution 1.008ns)
+  Clock Net Delay (Destination): 1.640ns (routing 0.512ns, distribution 1.128ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.461     1.633    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y273        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.039     1.672 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/Q
+                         net (fo=7, routed)           0.028     1.699    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[7]
+    SLICE_X12Y273        LUT4 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.022     1.721 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[7]_i_1__0/O
+                         net (fo=1, routed)           0.016     1.737    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[7]_i_1__0_n_0
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.640     1.854    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X12Y273        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]/C
+                         clock pessimism             -0.216     1.639    
+    SLICE_X12Y273        FDRE (Hold_GFF_SLICEL_C_D)
+                                                      0.046     1.685    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -1.685    
+                         arrival time                           1.737    
+  -------------------------------------------------------------------
+                         slack                                  0.053    
+
+Slack (MET) :             0.054ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.106ns  (logic 0.062ns (58.666%)  route 0.044ns (41.334%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.827ns
+    Source Clock Delay      (SCD):    1.606ns
+    Clock Pessimism Removal (CPR):    0.216ns
+  Clock Net Delay (Source):      1.434ns (routing 0.453ns, distribution 0.981ns)
+  Clock Net Delay (Destination): 1.613ns (routing 0.512ns, distribution 1.101ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.434     1.606    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y192        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X34Y192        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     1.645 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/Q
+                         net (fo=7, routed)           0.027     1.671    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]
+    SLICE_X34Y192        LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.023     1.694 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]_i_1__0/O
+                         net (fo=1, routed)           0.017     1.711    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition[4]_i_1__0_n_0
+    SLICE_X34Y192        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.613     1.827    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/clk
+    SLICE_X34Y192        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]/C
+                         clock pessimism             -0.216     1.612    
+    SLICE_X34Y192        FDRE (Hold_HFF_SLICEL_C_D)
+                                                      0.046     1.658    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/qposition_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.658    
+                         arrival time                           1.711    
+  -------------------------------------------------------------------
+                         slack                                  0.054    
+
+Slack (MET) :             0.054ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.107ns  (logic 0.072ns (67.431%)  route 0.035ns (32.569%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.888ns
+    Source Clock Delay      (SCD):    1.665ns
+    Clock Pessimism Removal (CPR):    0.218ns
+  Clock Net Delay (Source):      1.493ns (routing 0.453ns, distribution 1.040ns)
+  Clock Net Delay (Destination): 1.674ns (routing 0.512ns, distribution 1.162ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.493     1.665    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X43Y369        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y369        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     1.704 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[8]/Q
+                         net (fo=8, routed)           0.029     1.732    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[8]
+    SLICE_X43Y369        LUT5 (Prop_D5LUT_SLICEL_I3_O)
+                                                      0.033     1.765 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[9]_i_1__14/O
+                         net (fo=1, routed)           0.006     1.771    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition[9]_i_1__14_n_0
+    SLICE_X43Y369        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.674     1.888    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/clk
+    SLICE_X43Y369        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]/C
+                         clock pessimism             -0.218     1.671    
+    SLICE_X43Y369        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     1.718    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/dense/int4_path.engine/engines[0].engine/core/qposition_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -1.718    
+                         arrival time                           1.771    
+  -------------------------------------------------------------------
+                         slack                                  0.054    
+
+Slack (MET) :             0.055ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.107ns  (logic 0.053ns (49.651%)  route 0.054ns (50.349%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.952ns
+    Source Clock Delay      (SCD):    1.712ns
+    Clock Pessimism Removal (CPR):    0.235ns
+  Clock Net Delay (Source):      1.540ns (routing 0.453ns, distribution 1.087ns)
+  Clock Net Delay (Destination): 1.738ns (routing 0.512ns, distribution 1.226ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.540     1.712    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/clk
+    SLICE_X73Y82         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X73Y82         FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     1.751 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[3]/Q
+                         net (fo=39, routed)          0.038     1.788    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/quant_index[3]
+    SLICE_X73Y82         LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.014     1.802 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position[5]_i_1__21/O
+                         net (fo=1, routed)           0.016     1.818    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position[5]
+    SLICE_X73Y82         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.738     1.952    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/clk
+    SLICE_X73Y82         FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[5]/C
+                         clock pessimism             -0.235     1.718    
+    SLICE_X73Y82         FDRE (Hold_GFF_SLICEL_C_D)
+                                                      0.046     1.764    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[0].engine/core/quant/position_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -1.764    
+                         arrival time                           1.818    
+  -------------------------------------------------------------------
+                         slack                                  0.055    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.109ns  (logic 0.054ns (49.643%)  route 0.055ns (50.357%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.827ns
+    Source Clock Delay      (SCD):    1.605ns
+    Clock Pessimism Removal (CPR):    0.216ns
+  Clock Net Delay (Source):      1.433ns (routing 0.453ns, distribution 0.980ns)
+  Clock Net Delay (Destination): 1.613ns (routing 0.512ns, distribution 1.101ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.433     1.605    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/clk
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X32Y182        FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.039     1.644 f  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/Q
+                         net (fo=42, routed)          0.034     1.678    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/quant_index[0]
+    SLICE_X32Y182        LUT1 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.015     1.693 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position[0]_i_1__1/O
+                         net (fo=1, routed)           0.021     1.714    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position[0]
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.613     1.827    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/clk
+    SLICE_X32Y182        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]/C
+                         clock pessimism             -0.216     1.611    
+    SLICE_X32Y182        FDRE (Hold_HFF_SLICEM_C_D)
+                                                      0.046     1.657    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/dense/int4_path.engine/engines[1].engine/core/quant/position_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.657    
+                         arrival time                           1.714    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.072ns (65.327%)  route 0.038ns (34.673%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.846ns
+    Source Clock Delay      (SCD):    1.625ns
+    Clock Pessimism Removal (CPR):    0.215ns
+  Clock Net Delay (Source):      1.453ns (routing 0.453ns, distribution 1.000ns)
+  Clock Net Delay (Destination): 1.632ns (routing 0.512ns, distribution 1.120ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.453     1.625    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y269        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     1.664 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/Q
+                         net (fo=11, routed)          0.032     1.696    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[0]
+    SLICE_X16Y269        LUT3 (Prop_D5LUT_SLICEL_I1_O)
+                                                      0.033     1.729 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[1]_i_1__3/O
+                         net (fo=1, routed)           0.006     1.735    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[1]_i_1__3_n_0
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.632     1.846    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[1]/C
+                         clock pessimism             -0.215     1.631    
+    SLICE_X16Y269        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     1.678    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.678    
+                         arrival time                           1.735    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.072ns (65.327%)  route 0.038ns (34.673%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.846ns
+    Source Clock Delay      (SCD):    1.625ns
+    Clock Pessimism Removal (CPR):    0.215ns
+  Clock Net Delay (Source):      1.453ns (routing 0.453ns, distribution 1.000ns)
+  Clock Net Delay (Destination): 1.632ns (routing 0.512ns, distribution 1.120ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.453     1.625    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y269        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     1.664 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[0]/Q
+                         net (fo=11, routed)          0.032     1.696    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[0]
+    SLICE_X16Y269        LUT5 (Prop_C5LUT_SLICEL_I2_O)
+                                                      0.033     1.729 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[3]_i_1__3/O
+                         net (fo=1, routed)           0.006     1.735    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position[3]_i_1__3_n_0
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.632     1.846    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/clk
+    SLICE_X16Y269        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[3]/C
+                         clock pessimism             -0.215     1.631    
+    SLICE_X16Y269        FDRE (Hold_CFF2_SLICEL_C_D)
+                                                      0.047     1.678    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/prepare/norm/fast/position_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.678    
+                         arrival time                           1.735    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.118ns  (logic 0.038ns (32.203%)  route 0.080ns (67.797%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.806ns
+    Source Clock Delay      (SCD):    1.587ns
+    Clock Pessimism Removal (CPR):    0.205ns
+  Clock Net Delay (Source):      1.415ns (routing 0.453ns, distribution 0.962ns)
+  Clock Net Delay (Destination): 1.592ns (routing 0.512ns, distribution 1.080ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.155     0.155    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.017     0.172 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.415     1.587    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/clk
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y279        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.038     1.625 r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/position_reg[6]/Q
+                         net (fo=1, routed)           0.080     1.705    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[13]_0[6]
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.196     0.196    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.018     0.214 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      1.592     1.806    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/clk
+    SLICE_X35Y279        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]/C
+                         clock pessimism             -0.205     1.601    
+    SLICE_X35Y279        FDRE (Hold_CFF_SLICEM_C_D)
+                                                      0.046     1.647    qwen35bd_i/compute/inst/compute/decoder/cores[0].full_engine/linear_core/position_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.647    
+                         arrival time                           1.705    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.058ns  (arrival time - required time)
+  Source:                 qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.287ns  (logic 0.058ns (20.209%)  route 0.229ns (79.791%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.169ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.823ns
+    Source Clock Delay      (SCD):    2.520ns
+    Clock Pessimism Removal (CPR):    0.134ns
+  Clock Net Delay (Source):      2.322ns (routing 0.748ns, distribution 1.574ns)
+  Clock Net Delay (Destination): 2.576ns (routing 0.829ns, distribution 1.747ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.173     0.173    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.198 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.322     2.520    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/clk
+    SLICE_X38Y295        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y295        FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.058     2.578 r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/position_reg[0]/Q
+                         net (fo=1, routed)           0.229     2.807    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[13]_0[0]
+    SLICE_X37Y303        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.219     0.219    qwen35bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y56        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.247 r  qwen35bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y5 (CLOCK_ROOT)    net (fo=330888, routed)      2.576     2.823    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/clk
+    SLICE_X37Y303        FDRE                                         r  qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[0]/C
+                         clock pessimism             -0.134     2.689    
+    SLICE_X37Y303        FDRE (Hold_EFF_SLICEL_C_D)
+                                                      0.060     2.749    qwen35bd_i/compute/inst/compute/decoder/cores[1].full_engine/linear_core/cache_core/position_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -2.749    
+                         arrival time                           2.807    
+  -------------------------------------------------------------------
+                         slack                                  0.058    
+
+
+
+

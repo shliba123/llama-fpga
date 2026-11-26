@@ -1,0 +1,38 @@
+{
+  "think_power": {
+    "input_tokens": 40,
+    "output_tokens": 16345,
+    "eos": false,
+    "closed_thinking": false,
+    "final_text": "",
+    "last_boxed_number": null,
+    "correct_box_inside_thought": false,
+    "boxed_answer_correct": false,
+    "board_seconds": null,
+    "prefix_matches_previous": true
+  },
+  "think_stock": {
+    "input_tokens": 55,
+    "output_tokens": 16330,
+    "eos": false,
+    "closed_thinking": false,
+    "final_text": "",
+    "last_boxed_number": null,
+    "correct_box_inside_thought": false,
+    "boxed_answer_correct": false,
+    "board_seconds": null,
+    "prefix_matches_previous": true
+  },
+  "think_area": {
+    "input_tokens": 43,
+    "output_tokens": 16342,
+    "eos": false,
+    "closed_thinking": false,
+    "final_text": "",
+    "last_boxed_number": null,
+    "correct_box_inside_thought": false,
+    "boxed_answer_correct": false,
+    "board_seconds": null,
+    "prefix_matches_previous": true
+  }
+}

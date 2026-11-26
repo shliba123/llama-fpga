@@ -1,0 +1,4 @@
+{'base': {'board': {'content': 5, 'strict': 3}, 'w4': {'content': 5, 'strict': 3}, 'fp': {'content': 6, 'strict': 4}}, 'edited': {'board': {'content': 5, 'strict': 3}, 'w4': {'content': 5, 'strict': 3}, 'fp': {'content': 7, 'strict': 4}}} {'base': {'intervals': 338, 'seconds': 47.718640338745615, 'tokens_per_second': 7.083185891312112}, 'edited': {'intervals': 339, 'seconds': 47.85588725423549, 'tokens_per_second': 7.083767942678709}}
+think_power [('base', 985, False), ('edited', 985, False)]
+think_stock [('base', 970, False), ('edited', 970, False)]
+think_area [('base', 982, False), ('edited', 982, False)]

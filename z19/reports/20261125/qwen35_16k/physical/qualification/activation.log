@@ -1,0 +1,5 @@
+2026-11-25T14:22:15+0800 waiting_for_route_and_weights {}
+2026-11-25T16:46:08+0800 programming {'bit_sha256': '02e638f2fb3f5bf39e72d1d6ae7919945c5f6699fc9a7b9af0a437edd6af49af'}
+2026-11-25T16:46:46+0800 starting_firmware {'elf_sha256': 'eade76d74048e79aaf720bf2a929ecb1b9ee0edad063c8ae960f6634784da479'}
+2026-11-25T16:46:57+0800 running_board_cases {'identity': '0x51333563', 'capacity': 16384}
+2026-11-25T19:37:38+0800 complete {}

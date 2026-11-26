@@ -1,0 +1,180 @@
+--- a/rtl/QwenComputeHost.sv
++++ b/rtl/QwenComputeHost.sv
+@@ -104,7 +104,7 @@
+  assign p_arburst='0;
+  assign p_rready='0;
+  end endgenerate
+- QwenHostControl #(.IDENTITY(INT4 ? (HOST_DMA ? 32'h51333533 : 32'h51333502) : 32'h51333501)) control(.clk(clk),.reset(reset),
++ QwenHostControl #(.IDENTITY(INT4 ? (HOST_DMA ? 32'h51333563 : 32'h51333502) : 32'h51333501)) control(.clk(clk),.reset(reset),
+ .awvalid(s_awvalid),.awready(s_awready),.awaddr(s_awaddr),.wvalid(s_wvalid),.wready(s_wready),.wdata(s_wdata),.wstrb(s_wstrb),.bvalid(s_bvalid),.bready(s_bready),.bresp(s_bresp),.arvalid(s_arvalid),.arready(s_arready),.araddr(s_araddr),.rvalid(s_rvalid),.rready(s_rready),.rdata(s_rdata),.rresp(s_rresp),
+  .diagnostic(diagnostic_pipe),.configuration(cfg),.start(start),.busy(busy),.engine_ready(dma_mode ? (dma_ready && dr && hr) : head ? hr : dr),
+  .engine_done(dma_mode ? dma_done : head ? hd : dd),.engine_error(dma_mode ? dma_error : head ? he : de),
+@@ -178,7 +178,7 @@
+  assign bready=head ? '0 : d_bready;
+  wire [3:0] d_bresp;
+  assign d_bresp=!head ? bresp : '0;
+-QwenDecoderLayerPair #(.INT4(INT4)) decoder(.x_arvalid(d_x_arvalid),.x_arready(d_x_arready),.x_araddr(d_x_araddr),.x_arlen(d_x_arlen),.x_arsize(d_x_arsize),.x_arburst(d_x_arburst),.x_rvalid(d_x_rvalid),.x_rready(d_x_rready),.x_rdata(d_x_rdata),.x_rlast(d_x_rlast),.x_rresp(d_x_rresp),.clk(clk),.reset(reset),.start(start && !head && !dma_mode),.start_ready(dr),.layer_full(cfg[1]),.clear_state(cfg[2]),.token_index(cfg[17:8]),
++QwenDecoderLayerPair #(.INT4(INT4)) decoder(.x_arvalid(d_x_arvalid),.x_arready(d_x_arready),.x_araddr(d_x_araddr),.x_arlen(d_x_arlen),.x_arsize(d_x_arsize),.x_arburst(d_x_arburst),.x_rvalid(d_x_rvalid),.x_rready(d_x_rready),.x_rdata(d_x_rdata),.x_rlast(d_x_rlast),.x_rresp(d_x_rresp),.clk(clk),.reset(reset),.start(start && !head && !dma_mode),.start_ready(dr),.layer_full(cfg[1]),.clear_state(cfg[2]),.token_index(cfg[21:8]),
+  .projection0_base({cfg[224+:8],cfg[192+:32],cfg[160+:8],cfg[128+:32]}),
+  .projection1_base({cfg[352+:8],cfg[320+:32],cfg[288+:8],cfg[256+:32]}),
+  .projection2_base({cfg[480+:8],cfg[448+:32],cfg[416+:8],cfg[384+:32]}),
+--- a/rtl/QwenDecoderLayerPair.sv
++++ b/rtl/QwenDecoderLayerPair.sv
+@@ -3,7 +3,7 @@
+ // banks. Host reloads layer constants/bases and rawhidden; state persists inDDR.
+ // Completion validates the1024outputvector; output before error is provisional.
+ module QwenDecoderLayerPair #(parameter INT4=0)(
+- input logic clk,reset,start,output logic start_ready,input logic layer_full,clear_state,input logic [9:0] token_index,
++ input logic clk,reset,start,output logic start_ready,input logic layer_full,clear_state,input logic [13:0] token_index,
+  input logic [79:0] projection0_base,
+  input logic [79:0] projection1_base,
+  input logic [79:0] projection2_base,
+@@ -91,7 +91,7 @@
+ wire [3:0] m_x_rresp;
+  typedef enum logic [3:0] {IDLE,NORM_START,NORM_READ,NORM_SEND,NORM_DRAIN,ATTN_START,REDUCE_READ,REDUCE_SEND,REDUCE_WAIT,MLP_START,ERROR_DRAIN,ATTN_ARM,MLP_ARM} phase_t;
+  phase_t phase;logic saved_full,saved_clear,post_norm,mlp_stage,engine_running,reset_reduce;
+- logic [9:0] position,feed_index,join_index;logic [10:0] result_count;logic [1:0] finished;
++ logic [13:0] position;logic [9:0] feed_index,join_index;logic [10:0] result_count;logic [1:0] finished;
+  logic [79:0] bases[0:9];
+  (* ram_style="block" *)logic [31:0] hidden[0:1023],pre_gamma[0:1023],post_gamma[0:1023];
+  logic [31:0] hidden_read,norm_gamma;
+@@ -299,7 +299,7 @@
+    .bvalid(l_bvalid[c*1+:1]),
+    .bready(l_bready[c*1+:1]),
+    .bresp(l_bresp[c*2+:2]));
+-  QwenProjectedFull4 #(.INT4(INT4)) full_engine(.x_arvalid(f_x_arvalid[c*1+:1]),.x_arready(f_x_arready[c*1+:1]),.x_araddr(f_x_araddr[c*40+:40]),.x_arlen(f_x_arlen[c*8+:8]),.x_arsize(f_x_arsize[c*3+:3]),.x_arburst(f_x_arburst[c*2+:2]),.x_rvalid(f_x_rvalid[c*1+:1]),.x_rready(f_x_rready[c*1+:1]),.x_rdata(f_x_rdata[c*128+:128]),.x_rlast(f_x_rlast[c*1+:1]),.x_rresp(f_x_rresp[c*2+:2]),.clk(clk),.reset(reset),.start(attention_start && saved_full),.start_ready(f_ready[c]),.token_index(position),
++  QwenProjectedFull4 #(.INT4(INT4),.CONTEXT_BITS(14)) full_engine(.x_arvalid(f_x_arvalid[c*1+:1]),.x_arready(f_x_arready[c*1+:1]),.x_araddr(f_x_araddr[c*40+:40]),.x_arlen(f_x_arlen[c*8+:8]),.x_arsize(f_x_arsize[c*3+:3]),.x_arburst(f_x_arburst[c*2+:2]),.x_rvalid(f_x_rvalid[c*1+:1]),.x_rready(f_x_rready[c*1+:1]),.x_rdata(f_x_rdata[c*128+:128]),.x_rlast(f_x_rlast[c*1+:1]),.x_rresp(f_x_rresp[c*2+:2]),.clk(clk),.reset(reset),.start(attention_start && saved_full),.start_ready(f_ready[c]),.token_index(position),
+    .q_base(bases[0][c*40+:40]),.gate_base(bases[1][c*40+:40]),.k_base(bases[2][c*40+:40]),.v_base(bases[3][c*40+:40]),.out_base(bases[4][c*40+:40]),.key_base(bases[5][c*40+:40]),.value_base(bases[6][c*40+:40]),
+    .param_valid(param_valid && phase==IDLE && !start && layer_full && param_core==1'(c)),.param_ready(f_param_ready[c]),.param_kind(param_kind),.param_index(param_index),.param_data(param_data),
+    .vector_valid(broadcast_valid && !post_norm && saved_full),.vector_ready(f_vector_ready[c]),.vector_index(n_index),.vector_data(n_data),
+--- a/rtl/QwenPlatform.v
++++ b/rtl/QwenPlatform.v
+@@ -211,7 +211,7 @@
+ // Preserve burst offsets for the two validated low-DDR model windows.
+ function [39:0] native_ddr_address(input [39:0] logical_address);
+     native_ddr_address = {9'b0, logical_address[31], ~logical_address[31],
+-                          1'b0, logical_address[27:0]};
++                          logical_address[28:0]};
+ endfunction
+ wire [79:0] c_araddr;
+ wire [15:0] c_arlen;
+--- a/runner/qwen35_network_loader.c
++++ b/runner/qwen35_network_loader.c
+@@ -27,7 +27,7 @@
+ #endif
+ #define Z19_CTRL_BASE 0x500000000ULL
+ #define Z19_PS_BASE 0x800000000ULL
+-#define Z19_MAX_TOKENS 1024U
++#define Z19_MAX_TOKENS 16384U
+ 
+ #define MAGIC_REQUEST 0x5a194e51U
+ #define MAGIC_RESPONSE 0x5a194e52U
+@@ -69,7 +69,7 @@
+ static int model_range(uint64_t address, uint32_t bytes) {
+     uint64_t end = address + bytes;
+     if (!bytes || bytes > MAX_CHUNK || end < address) return 0;
+-    const uint64_t span = 0x10000000ULL;
++    const uint64_t span = 0x20000000ULL;
+     return (address >= Z19_PS_BASE && end <= Z19_PS_BASE + span) ||
+            (address >= 0x880000000ULL && end <= 0x880000000ULL + span);
+ }
+@@ -314,7 +314,7 @@
+     xil_printf("\r\nQwen3.5 board runner starting\r\n");
+     /* Serialize CPU model accesses as in the successful OCM single-reader test.
+      * Code, control, tables and stack are OCM; large software buffers stay cached. */
+-    for (uintptr_t offset=0;offset<0x10000000;offset+=0x200000) {
++    for (uintptr_t offset=0;offset<0x20000000;offset+=0x200000) {
+         Xil_SetTlbAttributes(0x20000000+offset, STRONG_ORDERED);
+         Xil_SetTlbAttributes(0x40000000+offset, STRONG_ORDERED);
+     }
+--- a/runner/qwen35_board_runner.h
++++ b/runner/qwen35_board_runner.h
+@@ -14,8 +14,13 @@
+ static uint32_t runner_constants[520000];
+ static const uint32_t *runner_cached_final_norm;
+ static unsigned runner_cache_ready;
+-static uint32_t runner_hidden[1024],runner_input[1024],runner_tokens[1024],runner_logits[1024];
+-static uint64_t runner_times[1024];
++static uint32_t runner_hidden[1024];
++/* The baseline linker places this input section in cached low DDR, outside OCM. */
++#define RUNNER_DDR __attribute__((section(".bss.runner_constants"), aligned(8)))
++static uint32_t runner_input[Z19_MAX_TOKENS] RUNNER_DDR;
++static uint32_t runner_tokens[Z19_MAX_TOKENS] RUNNER_DDR;
++static uint32_t runner_logits[Z19_MAX_TOKENS] RUNNER_DDR;
++static uint64_t runner_times[Z19_MAX_TOKENS] RUNNER_DDR;
+ static unsigned runner_plan_ready,runner_done,runner_error,runner_int4,runner_dma;
+ static unsigned runner_position,runner_layer_index,runner_input_count,runner_max_new,runner_generated,runner_phase;
+ #ifdef QWEN_PROFILE_RUNNER
+@@ -29,14 +34,16 @@
+     runner_plan_ready=0;runner_cache_ready=0;
+     if(bytes<100)return -1;
+     uint32_t magic=runner_read_u32(&p);
+-    if(magic!=0x35350402 && magic!=0x35350403)return -1;
+-    runner_int4=magic==0x35350403;
+-    uint32_t identity=Xil_In32(CSR+4);runner_dma=identity==0x51333533U;
+-    if(!runner_int4 || !runner_dma)return -1;
+-    if(runner_read_u32(&p)!=1024 || runner_read_u32(&p)!=24)return -1;
++    if(magic!=0x35350404 || Xil_In32(CSR+4)!=0x51333563U)return -1;
++    runner_int4=1;runner_dma=1;
++    if(runner_read_u32(&p)!=Z19_MAX_TOKENS || runner_read_u32(&p)!=24)return -1;
++    uint64_t next_state[2], state_end[2];
+     for(unsigned c=0;c<2;c++){
+         uint64_t wb=runner_read_u64(&p),wn=runner_read_u64(&p),sb=runner_read_u64(&p),sn=runner_read_u64(&p);
+-        if(wb!=(0x800000000ULL+((uint64_t)c<<31)) || !wn || !sn || wn>0x10000000ULL || sn>0x10000000ULL || sb<wb+wn || sb+sn>wb+0x10000000ULL)return -1;
++        const uint64_t window=0x20000000ULL;
++        if(wb!=0x800000000ULL+((uint64_t)c<<31) || !wn || wn>window ||
++           sb<wb+wn || sb>wb+window || (sb&0xffffU) || !sn || sn>wb+window-sb)return -1;
++        next_state[c]=sb;state_end[c]=sb+sn;
+     }
+     for(unsigned c=0;c<2;c++){runner_embedding[c]=runner_read_u64(&p);if(!model_range(runner_embedding[c],4096))return -1;}
+     runner_final_norm=runner_read_u64(&p);if(!model_range(runner_final_norm,4096))return -1;
+@@ -50,6 +57,13 @@
+             if((v->bases[s][c]&255) || !model_range(v->bases[s][c],256))return -1;
+         }
+         for(unsigned c=0;c<2;c++){
++            /* The state regions must match the disjoint 24-layer layout. */
++            const uint64_t alignment=v->full?4096U:65536U;
++            const uint64_t state0=(next_state[c]+alignment-1)&~(alignment-1);
++            const uint64_t cache_bytes=(uint64_t)Z19_MAX_TOKENS*1024U;
++            const uint64_t state1=state0+(v->full?cache_bytes:0x80000U);
++            next_state[c]=state1+(v->full?cache_bytes:0xc000U);
++            if(v->bases[5][c]!=state0 || v->bases[6][c]!=state1 || next_state[c]>state_end[c])return -1;
+             if(end-p<4)return -1;
+             v->nparams[c]=runner_read_u32(&p);if(v->nparams[c]!=(v->full?2U:4U))return -1;
+             for(unsigned n=0;n<v->nparams[c];n++){
+@@ -60,13 +74,13 @@
+             }
+         }
+     }
+-    if(p!=end)return -1;
++    if(p!=end || next_state[0]!=state_end[0] || next_state[1]!=state_end[1])return -1;
+     runner_plan_ready=1;return 0;
+ }
+ /* Aligned and non-speculative A53 reads from the native DDR windows. */
+ static void native_copy(void *destination,uint64_t logical,unsigned bytes){
+     const uintptr_t bank=(logical & (1ULL<<31)) ? 0x40000000 : 0x20000000;
+-    const uintptr_t address=bank+(logical & 0x0fffffff);
++    const uintptr_t address=bank+(logical & 0x1fffffff);
+     volatile const uint64_t *source=(void *)(address & ~(uintptr_t)7);
+     unsigned skip=address & 7;
+     unsigned char *dst=destination;
+@@ -125,9 +139,16 @@
+ static int runner_start(const void *data,unsigned bytes){
+     const uint8_t *p=data;
+     if(!runner_plan_ready || runner_active || bytes<12 || (Xil_In32(CSR)&9)!=8)return -1;
+-    unsigned count=runner_read_u32(&p),limit=runner_read_u32(&p),reserved=runner_read_u32(&p);
+-    if(reserved || !count || !limit || count>1024 || limit>1024 || count+limit-1>1024 || bytes!=12+count*4)return -1;
+-    for(unsigned i=0;i<count;i++){runner_input[i]=runner_read_u32(&p);if(runner_input[i]>=248320)return -1;}
++    unsigned count=runner_read_u32(&p),limit=runner_read_u32(&p),format=runner_read_u32(&p);
++    if(format!=1 || !count || count>Z19_MAX_TOKENS || !limit || limit>Z19_MAX_TOKENS-count+1)return -1;
++    unsigned payload=count*3;
++    if(bytes!=12+((payload+3)&~3U))return -1;
++    for(unsigned i=payload;i<bytes-12;i++)if(p[i])return -1;
++    for(unsigned i=0;i<count;i++,p+=3){
++        uint32_t id=p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16);
++        if(id>=248320)return -1;
++        runner_input[i]=id;
++    }
+     runner_input_count=count;runner_max_new=limit;runner_generated=0;runner_position=0;runner_layer_index=0;runner_phase=0;
+ #ifdef QWEN_PROFILE_RUNNER
+     runner_config_ticks=runner_compute_ticks=runner_readback_ticks=0;

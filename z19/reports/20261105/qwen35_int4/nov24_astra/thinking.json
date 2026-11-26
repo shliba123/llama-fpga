@@ -1,0 +1,5 @@
+[
+  {"id":"think_power","answer":"1048","prompt":"What is $2^{10} + 24$?\nPlease reason step by step, and put your final answer within \\boxed{}."},
+  {"id":"think_stock","answer":"60","prompt":"A warehouse has 4 boxes with 18 parts each. A worker removes 17 parts, then puts 5 parts back. How many parts are in the warehouse now? Give your final answer in \\boxed{}."},
+  {"id":"think_area","answer":"162","prompt":"A rectangle has perimeter 54 cm. Its length is twice its width. What is its area in square centimeters? Give your final answer in \\boxed{}."}
+]

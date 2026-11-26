@@ -1,0 +1,12 @@
+{
+  "/home/monkey/qwen35_z19_nov20/model_native16/traffic/execute": "5df8ab7cec9c5a8adf5ed623e3166a0e05acfe4e6fdd89702303649657c98809",
+  "/home/monkey/qwen35_z19_nov20/model_native16/traffic/main.cpp": "f41c815aab25efba7cee2dc9aa79da4723cb7a8bbd8157fbc3bb09bf5846b1df",
+  "/home/monkey/qwen35_z19_nov20/model_native16/runner_cosim/runner.c": "64d6343b805ebd4e07d1e4f81d22b9d9e37a3eabc1658c9a5cee7dd2bab9f9fa",
+  "/opt/ssd/llama-fpga-z19-qwen35-int4-20261105/runtime_plan_int4_001/plan.bin": "fb2c569701133270e399843790e098064d9c6abe8a931d18d4052eca872a6447",
+  "/opt/ssd/llama-fpga-z19-qwen35-int4-20261105/weights_int4_001/core0.int4.bin": "fb2078c3815719acfd0cfe3ba5dc9634008e63df1231ef845cb90cb2810f9569",
+  "/opt/ssd/llama-fpga-z19-qwen35-int4-20261105/weights_int4_001/core1.int4.bin": "d5fbd7b12dd884a52fc2b43c3feeb45051633cc45f86547f91971d23f6beab3f",
+  "/home/monkey/qwen35_z19_nov20/model_native16/runner_cosim/prefix1.req": "5fdb8ec68c0f55c8cf85ad1ceb56a7960fbf588a1d5012d8b7bb1adb75793213",
+  "/home/monkey/qwen35_z19_nov20/model_native16/runner_cosim/prefix1.expected": "defc2cba01942179651361c1699db810988009acd4f38f68a8df31cb1475e30c",
+  "/home/monkey/qwen35_z19_nov20/nov22_native_decode_timing_001/request.bin": "f8ee983c9936bdc148a044bc1a9a5a3cce17b7b705777c2ced975f91a5721596",
+  "/home/monkey/qwen35_z19_nov20/nov22_native_decode_timing_001/expected.bin": "41d52368ed005bf6ecd32da209c34c7e57538e4747c90029ac6e4103bf987fab"
+}

@@ -1,0 +1,26 @@
+{
+  "machine": "EM_AARCH64",
+  "kind": "relocatable runner object, platform MMIO and math declarations supplied for cross-compilation",
+  "symbols": {
+    "runner_input": {
+      "section": ".bss.runner_constants",
+      "bytes": 65536
+    },
+    "runner_tokens": {
+      "section": ".bss.runner_constants",
+      "bytes": 65536
+    },
+    "runner_logits": {
+      "section": ".bss.runner_constants",
+      "bytes": 65536
+    },
+    "runner_times": {
+      "section": ".bss.runner_constants",
+      "bytes": 131072
+    },
+    "runner_constants": {
+      "section": ".bss.runner_constants",
+      "bytes": 2080000
+    }
+  }
+}

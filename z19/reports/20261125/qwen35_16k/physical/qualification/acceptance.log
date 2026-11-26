@@ -1,0 +1,9 @@
+blue_before prompt 59 generated 4 eos True board_seconds 7.167654706706188
+real_prompt_1025 prompt 1025 generated 8 eos False board_seconds 145.68575364743015
+think_power_16k prompt 40 generated 1341 eos True board_seconds 240.6244522449781
+prefill_16384 prompt 16384 generated 1 eos False board_seconds 9208.039212851569
+blue_after prompt 59 generated 4 eos True board_seconds 7.167383566695342
+QWEN_16K_BOARD_SEQUENCE_COMPLETE 1341 True
+think_stock_16k prompt 55 generated 1395 eos True board_seconds 255.098600013944
+think_area_16k prompt 43 generated 1544 eos True board_seconds 285.6420202456808
+blue_final prompt 59 generated 4 eos True board_seconds 7.167800146712006

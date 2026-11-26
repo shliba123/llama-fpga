@@ -1,0 +1,83 @@
+{
+  "observed_at": "2026-10-20T12:32:02.026872+08:00",
+  "status": "stopped_by_user",
+  "board_serial": "210512180081",
+  "bitstream_sha256": "aab1a820de875aa5901cd033b1289de4781513d7ed8a3cd4c7f62acce99fc0f1",
+  "network_loader_sha256": "1a4fef3a8d2cfbeb4d71a5b35ce8b823c7141338c7a412f868068318cf7e92d1",
+  "pinned_network_loader_preserved": true,
+  "transport": "GEM3 driver callbacks polled with CPU IRQs masked; TCP/DDR CRC protocol unchanged",
+  "network_benchmark": {
+    "bytes": 67108864,
+    "seconds": 1.9965611239999816,
+    "MiB_s": 32.0551167858964
+  },
+  "ps_read_outstanding": {
+    "HPC0": 8,
+    "HP0": 8,
+    "HP1": 8,
+    "HP2": 8,
+    "HP3": 8
+  },
+  "full_context_plan": {
+    "max_tokens": 16384,
+    "prefill_tokens": 16369,
+    "output_tokens": 16,
+    "accepted_commands": 16384,
+    "prompt_sha256": "6cc779b06ac027038356f66d58ac21f8b458d4572569311c4bab20848ef18153",
+    "manifest_sha256": "4ecfc1e1df4913d36fb41bc21b7b5ccce572c6a39ea5c03e1fe8825b87f360bb",
+    "expected_key": "7319",
+    "records": 1027,
+    "padding_words": 5,
+    "eos_policy": "continue after EOS for slot coverage; score only the text before first EOS"
+  },
+  "remote_work": "/opt/ssd/llama-fpga-z19-ps-only-20261012/validation_20261020",
+  "recovery": {
+    "ps_debug_access": "recovered after user fixed connection and hardware-manager PL reprogramming",
+    "xsct_pl_program": "subsequent normal reprogram and PS initialization passed",
+    "irq_transport": "GEM receive IRQ pending; polling transport passed actual 64MiB DDR CRC benchmark"
+  },
+  "host_checks": {
+    "unit_tests_passed": 3,
+    "tokenizer_randomized_and_tie_cases": 304,
+    "archived_real_prompt_token_lists_matched": [
+      21,
+      1057
+    ]
+  },
+  "service": "llama-z19-full-context-20261020.service",
+  "started_at": "2026-10-20T11:08:01+08:00",
+  "weight_upload": {
+    "bytes": 3486482432,
+    "seconds": 124.069799655,
+    "crc32": [
+      "f51e3e64",
+      "de19a738"
+    ]
+  },
+  "result_directory": "run_001",
+  "host_tokenizer_validation": "tokenizer_validation.json",
+  "stopped_at": "2026-10-20T12:31:14.882927+08:00",
+  "service_state": {
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Result": "success"
+  },
+  "stopped_registers": {
+    "status": 6833,
+    "prefill": 1,
+    "layer": 0,
+    "submitted": 6833,
+    "rejected": 0
+  },
+  "full_context_completed": false,
+  "stop_reason": "User requested stop because the full-context run is too slow.",
+  "short_arithmetic_answer_passed": true,
+  "long_answer_generated": false,
+  "unexecuted_checks": [
+    "complete_16384_commands",
+    "long_retrieval_answer",
+    "reject_command_16385",
+    "reset_recovery_after_full_context",
+    "verify_static_weights_after"
+  ]
+}

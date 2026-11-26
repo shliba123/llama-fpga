@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-24T17:30:30.820246+08:00",
+  "revision": "d1671a178705bcab7644806d23c535517f35723b",
+  "service": "/home/monkey/qwen35_z19_nov20/nov24_astra_001/service",
+  "endpoint": "monkey/127.0.0.1:19019",
+  "listener_pid": 307302,
+  "identity": "0x51333533",
+  "max_context_positions": 1024,
+  "runner_capability": "0x51335201",
+  "timer_ticks_per_second": 33333332,
+  "runner_flags": 2,
+  "compute_status": "0xa",
+  "last_prompt": "blue32",
+  "generated_ids": [
+    19,
+    248046,
+    198,
+    248044
+  ],
+  "answer": "4"
+}

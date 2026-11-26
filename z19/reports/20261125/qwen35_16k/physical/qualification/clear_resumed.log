@@ -1,0 +1,17 @@
+Display is :152
+PSU_ALREADY_RESTORED_NO_DAP_RESET
+  1  PS TAP
+     2  PMU
+     3  PL
+  4  PSU
+     5  RPU (Reset)
+        6  Cortex-R5 #0 (No Power)
+        7  Cortex-R5 #1 (No Power)
+     8  APU (L2 Cache Reset)
+        9  Cortex-A53 #0 (APU Reset)
+       10  Cortex-A53 #1 (APU Reset)
+       11  Cortex-A53 #2 (APU Reset)
+       12  Cortex-A53 #3 (APU Reset)
+ 13  xcu250
+    14  MicroBlaze Debug Module at USER2
+       15  MicroBlaze #0 (Running)

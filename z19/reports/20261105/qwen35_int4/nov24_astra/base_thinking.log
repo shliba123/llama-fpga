@@ -1,0 +1,4 @@
+base think_power 985 eos False '.\n    *   $24 + 4 = 28$.\n    *   $1024 + 24$.\n    *   $24 + 4 = 28$.\n    *   $1024 + 24$.\n'
+base think_stock 970 eos False 'f parts removed?\n    *   Let\'s check the wording again.\n    *   "A worker removes 17 parts'
+base think_area 982 eos False 'quare centimeters.\n    The prompt asks for the final answer in \\boxed{}.\n    I will output'
+base handoff_blue32 4 eos True '4\n'

@@ -1,0 +1,18 @@
+{
+  "total_bytes": 472166400,
+  "method": "Host source SHA-256 and full JTAG DDR readback SHA-256 for every contiguous block",
+  "shards": [
+    {
+      "core": 0,
+      "bytes": 236083200,
+      "blocks": 57,
+      "sha256": "41af84df33678a2d84cd1a0f568d15d34e63c65d5fe597fcc1652e55b5bedea2"
+    },
+    {
+      "core": 1,
+      "bytes": 236083200,
+      "blocks": 57,
+      "sha256": "39861d84b0d9129f7023465d06edf59a9cf0a0076dffaa557bac70c04a3c41cc"
+    }
+  ]
+}
