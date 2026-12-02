@@ -81,3 +81,5 @@ python3 "$report/audit_weight_padding.py" "$weights_dir"
 ## 实板对照记录
 
 12 月 2 日重新识别到 11 月验证过的替换板。其 USB 转接器已枚举，但 Linux 的 `ftdi_sio` 当时占用了专用 JTAG 接口。释放该接口后读到了完整的 xczu19、PSU 和 A53 调试目标，三项板卡 DNA 与上次相同。使用同一 x64 DDR 配置重新初始化后，八个窗口的四组图样和跨窗口地址测试通过。实验在独立目录中准备原镜像、K/V 双缓冲版和增加线性状态并发读取版，地址计划和两份编辑权重共用。实板输入和输出将与原报告中的同一组提示逐项比较。[JTAG 和板卡身份](board_driver_probe.log) · [候选构建记录](build_receipt.json) · [状态并发版构建记录](state_build_receipt.json) · [实板对照程序](board_ab.py)
+
+首次装载完成 31 个 4 MiB 数据块的写入与独立校验后，JTAG 服务停止响应。重新连接后读出的板卡 DNA、DDR 配置、时钟和空闲镜像均相同。第二次装载完成 core0 全部分片并越过第一次停住的地址。读取 core1 的 `0x462B9000` 时，FTDI 报告 USB bulk read 失败。此次共完成 81 个逻辑块的字节核对。错误发生后再次读出正确的板卡身份和 DDR 状态。后续流程改为 10 MHz JTAG、每次传输 256 KiB，逐块保存独立回读的原始字节，按地址拼接后与两个发布分片的 SHA-256 对照。[首次中断](physical/preload_interrupted_01.log) · [第二次的 USB 错误](physical/preload_interrupted_02.log) · [中断后板卡状态](physical/probe_after_second.log) · [分块回读程序](preload_parts.tcl)

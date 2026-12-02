@@ -111,13 +111,10 @@ if __name__ == '__main__':
     parser.add_argument('build', type=Path)
     args = parser.parse_args()
     work = args.build.resolve() / 'physical_ab'
-    while not (args.build / 'build_complete.json').exists():
-        state = read(work / 'workflow.json')['stage']
-        if state == 'failed':
-            raise RuntimeError('Earlier board job stopped')
-        if state == 'waiting_for_bitstream':
+    while not (work / 'sampling/summary.json').exists():
+        if read(work / 'workflow.json')['stage'] == 'complete':
             with (work / 'physical.lock').open('a') as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(lock, fcntl.LOCK_EX)
                 run_calibration(work)
             break
         time.sleep(12)

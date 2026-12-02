@@ -98,24 +98,52 @@ def resume_weights(work):
     prefix, marker, _ = old.read_text().partition('set chunk_bytes ')
     if not marker or 'EXTENDED_PHYSICAL_WINDOWS_PASS' not in prefix:
         raise RuntimeError('Unexpected archived preload script')
+    clock = 'puts "JTAG_HZ [jtag frequency 15000000]"'
+    if prefix.count(clock) != 1:
+        raise RuntimeError('Unexpected archived JTAG frequency setup')
+    prefix = prefix.replace(clock, '''set frequency_set 0
+foreach rate {10000000 7500000 15000000} {
+    if {![catch {jtag frequency $rate} actual]} {set frequency_set 1; break}
+}
+if {!$frequency_set} {error "Unable to set JTAG frequency"}
+puts "JTAG_HZ $actual"''')
     script = work / 'preload_parts.tcl'
     script.write_text(prefix + (SOURCE / 'preload_parts.tcl').read_text())
     log = work / 'preload.log'
-    if log.exists():
-        raise RuntimeError('Preserve the previous preload.log before resuming')
-    with log.open('w') as stream:
-        proc = subprocess.Popen([XSCT, script], cwd=work, stdout=stream, stderr=subprocess.STDOUT,
-                                stdin=subprocess.DEVNULL, start_new_session=True)
-        while proc.poll() is None:
-            time.sleep(3)
-            if time.time() - log.stat().st_mtime > 150 and proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGTERM)
-                proc.wait(timeout=8)
-                raise TimeoutError('JTAG preload stopped reporting transfer progress')
-        if proc.returncode:
-            raise RuntimeError(f'JTAG preload returned {proc.returncode}')
+    for attempt in range(5):
+        if log.exists():
+            previous = log.read_text()
+            faults = ('usb bulk read failed', 'Invalid DAP IDCODE', 'Cannot flush JTAG server queue',
+                      'JTAG_PRELOAD_NO_PROGRESS', 'ftdi_write_data failed')
+            if not any(fault in previous for fault in faults):
+                raise RuntimeError('Previous transfer log has no recoverable JTAG error')
+            index = 1
+            while (work / f'preload_interrupted_{index:02}.log').exists():
+                index += 1
+            log.rename(work / f'preload_interrupted_{index:02}.log')
+        with log.open('w') as stream:
+            proc = subprocess.Popen([XSCT, script], cwd=work, stdout=stream, stderr=subprocess.STDOUT,
+                                    stdin=subprocess.DEVNULL, start_new_session=True)
+            while proc.poll() is None:
+                time.sleep(3)
+                if time.time() - log.stat().st_mtime > 150 and proc.poll() is None:
+                    os.killpg(proc.pid, signal.SIGTERM)
+                    try:
+                        proc.wait(timeout=8)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                        proc.wait()
+                    stream.write('JTAG_PRELOAD_NO_PROGRESS\n')
+                    break
+        if proc.returncode == 0:
+            break
+        if attempt < 4:
+            time.sleep(5)
+    else:
+        raise RuntimeError('JTAG transfer did not complete after five attempts')
     text = log.read_text()
-    if text.count('WEIGHT_VERIFIED core=') != 114 or 'MIT_16K_PRELOAD_VERIFIED bytes=472166400' not in text.splitlines():
+    if (text.count('WEIGHT_VERIFIED core=') != 114 or text.count('PHYSICAL_SHARD_SHA core=') != 2
+            or 'MIT_16K_PRELOAD_VERIFIED bytes=472166400' not in text.splitlines()):
         raise RuntimeError('Incomplete physical weight verification')
     (work / 'weights_ready').write_text(time.strftime('%Y-%m-%dT%H:%M:%S%z') + '\n')
 

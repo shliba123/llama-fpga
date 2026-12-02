@@ -1,0 +1,11 @@
+{
+  "directory": "/home/monkey/qwen35_z19_nov20/dec02_kv_prefetch_d229bb681229/comparison_resume",
+  "pid": 259051,
+  "sources": {
+    "board_ab.py": "8178634cb1a1053bc30fedfd767a495ae44ac24f774a30fb57ebdb39d169167f",
+    "preload_parts.tcl": "9ceedb0869ad178c74a5e52352a74ce9fd42acd3423a4eec9c613191cbea777b",
+    "run_board_ab.py": "1f69f03a8515b2e088927c15c68762d3091b16f2787ff27d74f82c53257b230a",
+    "sample_firmware.py": "6cc3956c1c597dea598792f7dbabc240820a2b7d381ccd00286f2b7c1cc01ed2",
+    "qwen35_generate.py": "559c5999b898c62dae1a1bc36dbcdd1ab2c2011a6152fdbe9acfa98fee5cbfe4"
+  }
+}
