@@ -1,0 +1,9 @@
+Dec 02 12:33:03 monkey kernel: usb 1-9.2: USB disconnect, device number 12
+Dec 02 12:33:03 monkey kernel: usb 1-9.2: new high-speed USB device number 13 using xhci_hcd
+Dec 02 12:33:04 monkey kernel: usb 1-9.2: SerialNumber: 210512180081
+Dec 02 13:04:44 monkey kernel: usb 1-9.2: USB disconnect, device number 13
+Dec 02 13:04:44 monkey kernel: usb 1-9.2: new high-speed USB device number 14 using xhci_hcd
+Dec 02 13:04:44 monkey kernel: usb 1-9.2: SerialNumber: 210512180081
+Dec 02 13:12:41 monkey kernel: usb 1-9.2: USB disconnect, device number 14
+Dec 02 13:12:41 monkey kernel: usb 1-9.2: new high-speed USB device number 15 using xhci_hcd
+Dec 02 13:12:41 monkey kernel: usb 1-9.2: SerialNumber: 210512180081

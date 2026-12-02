@@ -1,0 +1,54 @@
+{
+  "original": {
+    "pl_MHz": 200,
+    "worst_setup_ns": 0.01,
+    "worst_hold_ns": 0.01,
+    "routed_nets": 438546,
+    "routing_errors": 0,
+    "drc": {
+      "Warning": 176,
+      "Advisory": 464
+    },
+    "resources": {
+      "Total LUTs": 297593,
+      "Logic LUTs": 257464,
+      "LUTRAMs": 19920,
+      "SRLs": 20209,
+      "FFs": 273964,
+      "RAMB36": 622,
+      "RAMB18": 28,
+      "URAM": 0,
+      "DSP Blocks": 658
+    },
+    "sha256": {
+      "qwen35_native64_16k.bit": "02e638f2fb3f5bf39e72d1d6ae7919945c5f6699fc9a7b9af0a437edd6af49af",
+      "network_loader.elf": "eade76d74048e79aaf720bf2a929ecb1b9ee0edad063c8ae960f6634784da479"
+    }
+  },
+  "candidate": {
+    "pl_MHz": 200,
+    "worst_setup_ns": 0.019,
+    "worst_hold_ns": 0.006,
+    "routed_nets": 417532,
+    "routing_errors": 0,
+    "drc": {
+      "Warning": 172,
+      "Advisory": 464
+    },
+    "resources": {
+      "Total LUTs": 276774,
+      "Logic LUTs": 236635,
+      "LUTRAMs": 19924,
+      "SRLs": 20215,
+      "FFs": 256522,
+      "RAMB36": 630,
+      "RAMB18": 28,
+      "URAM": 0,
+      "DSP Blocks": 658
+    },
+    "sha256": {
+      "network_loader.elf": "b98a4470f01577c016e6fdd2ba211e4f85f72166b9f2a740a637a1546e6f6b72",
+      "qwen35_native64_16k.bit": "1cba70ed74202666d6eb164899e82c4be9e2f8078ddb83f99c898879215be5bd"
+    }
+  }
+}

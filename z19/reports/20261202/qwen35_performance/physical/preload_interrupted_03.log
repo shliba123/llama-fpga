@@ -1,0 +1,105 @@
+Display is :192
+JTAG_HZ 10000000
+EXTENDED_PHYSICAL_WINDOWS_PASS
+DAP_PIECE core=1 offset=100663296 address=46000000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=100925440 address=46040000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=101187584 address=46080000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=101449728 address=460c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=101711872 address=46100000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=101974016 address=46140000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=102236160 address=46180000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=102498304 address=461c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=102760448 address=46200000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=103022592 address=46240000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=103284736 address=46280000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=103546880 address=462c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=103809024 address=46300000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=104071168 address=46340000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=104333312 address=46380000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=104595456 address=463c0000 bytes=262144 reread=0
+WEIGHT_VERIFIED core=1 offset=100663296 bytes=4194304 sha256=623b90f39a00786e20248443d830b2e2e23c03c1a50022f05701c70f5b74eb59
+DAP_PIECE core=1 offset=104857600 address=46400000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=105119744 address=46440000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=105381888 address=46480000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=105644032 address=464c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=105906176 address=46500000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=106168320 address=46540000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=106430464 address=46580000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=106692608 address=465c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=106954752 address=46600000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=107216896 address=46640000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=107479040 address=46680000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=107741184 address=466c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=108003328 address=46700000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=108265472 address=46740000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=108527616 address=46780000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=108789760 address=467c0000 bytes=262144 reread=0
+WEIGHT_VERIFIED core=1 offset=104857600 bytes=4194304 sha256=df4696484a501ec325eef04ecd8ff5b1e1535e361949e3254f1ca73d0b43cf64
+DAP_PIECE core=1 offset=109051904 address=46800000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=109314048 address=46840000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=109576192 address=46880000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=109838336 address=468c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=110100480 address=46900000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=110362624 address=46940000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=110624768 address=46980000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=110886912 address=469c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=111149056 address=46a00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=111411200 address=46a40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=111673344 address=46a80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=111935488 address=46ac0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=112197632 address=46b00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=112459776 address=46b40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=112721920 address=46b80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=112984064 address=46bc0000 bytes=262144 reread=0
+WEIGHT_VERIFIED core=1 offset=109051904 bytes=4194304 sha256=36e08d152b2e15b14342297b3e30150c917fc94c1927d79c9d178eb379a8d99d
+DAP_PIECE core=1 offset=113246208 address=46c00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=113508352 address=46c40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=113770496 address=46c80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=114032640 address=46cc0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=114294784 address=46d00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=114556928 address=46d40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=114819072 address=46d80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=115081216 address=46dc0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=115343360 address=46e00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=115605504 address=46e40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=115867648 address=46e80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=116129792 address=46ec0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=116391936 address=46f00000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=116654080 address=46f40000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=116916224 address=46f80000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=117178368 address=46fc0000 bytes=262144 reread=0
+WEIGHT_VERIFIED core=1 offset=113246208 bytes=4194304 sha256=4b18a302592b1fd69b8f320f5d290ba9c4f5ecc5dfe2129fe6c598157e1b7d63
+DAP_PIECE core=1 offset=117440512 address=47000000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=117702656 address=47040000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=117964800 address=47080000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=118226944 address=470c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=118489088 address=47100000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=118751232 address=47140000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=119013376 address=47180000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=119275520 address=471c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=119537664 address=47200000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=119799808 address=47240000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=120061952 address=47280000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=120324096 address=472c0000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=120586240 address=47300000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=120848384 address=47340000 bytes=262144 reread=0
+DAP_PIECE core=1 offset=121110528 address=47380000 bytes=262144 reread=0
+Memory read error at 0x47380000. Cannot flush CPU cache. Invalid DAP IDCODE 1803193a. Cannot flush JTAG server queue. ftdi_read_data failed: usb bulk read failed
+    invoked from within
+"::tcf::eval -progress {apply {{msg} {puts $msg}}} {tcf_send_command tcfchan#0 Memory get siiii {Bea{o{msg o{} A}}} {JTAG-jsn-JTAG-HS1-210512180081-5ba00477-0 1194852352 4 262144 7}}"
+    (procedure "::tcf::send_command" line 4)
+    invoked from within
+"::tcf::send_command $chan Memory get "siiii" "Bea{o{msg o{} A}}" [list $ctx $start_addr $size $nbytes $mode]"
+    (procedure "mrd" line 87)
+    invoked from within
+"mrd -force -bin -file part_read.bin $address [expr {$size/4}]"
+    (procedure "dap_bytes" line 2)
+    invoked from within
+"dap_bytes $pos $size"
+    ("foreach" body line 41)
+    invoked from within
+"foreach known {0 1} {
+    for {set core 0} {$core < 2} {incr core} {
+        set base [lindex {0x20000000 0x40000000} $core]
+        set shard [open [..."
+    (file "/home/monkey/qwen35_z19_nov20/dec02_kv_prefetch_d229bb681229/physical_ab/preload_parts.tcl" line 92)
