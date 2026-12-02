@@ -1,0 +1,84 @@
+{
+  "position": 0,
+  "first_beat_delay_cycles": 64,
+  "max_aggregate_beats_per_cycle": 3,
+  "clock_hz": 200000000,
+  "weights": "d1671a178705bcab7644806d23c535517f35723b",
+  "input_ids": [
+    248045
+  ],
+  "records": [
+    {
+      "token": 846,
+      "logit_bits": 1096968811,
+      "stages": {
+        "control_norm": {
+          "cycles": 965950,
+          "read_bytes": 2013184,
+          "write_bytes": 0
+        },
+        "linear_attention": {
+          "cycles": 7621244,
+          "read_bytes": 118333440,
+          "write_bytes": 20643840
+        },
+        "full_attention": {
+          "cycles": 907104,
+          "read_bytes": 27549696,
+          "write_bytes": 24576
+        },
+        "mlp": {
+          "cycles": 4512537,
+          "read_bytes": 165150720,
+          "write_bytes": 0
+        },
+        "vocabulary_head": {
+          "cycles": 3598180,
+          "read_bytes": 158924800,
+          "write_bytes": 0
+        }
+      },
+      "total": {
+        "cycles": 17605015,
+        "read_bytes": 471971840,
+        "write_bytes": 20668416
+      }
+    },
+    {
+      "token": 198,
+      "logit_bits": 1101484328,
+      "stages": {
+        "control_norm": {
+          "cycles": 965928,
+          "read_bytes": 2013184,
+          "write_bytes": 0
+        },
+        "linear_attention": {
+          "cycles": 10295883,
+          "read_bytes": 138977280,
+          "write_bytes": 20643840
+        },
+        "full_attention": {
+          "cycles": 918357,
+          "read_bytes": 27574272,
+          "write_bytes": 24576
+        },
+        "mlp": {
+          "cycles": 4512559,
+          "read_bytes": 165150720,
+          "write_bytes": 0
+        },
+        "vocabulary_head": {
+          "cycles": 3598180,
+          "read_bytes": 158924800,
+          "write_bytes": 0
+        }
+      },
+      "total": {
+        "cycles": 20290907,
+        "read_bytes": 492640256,
+        "write_bytes": 20668416
+      }
+    }
+  ]
+}

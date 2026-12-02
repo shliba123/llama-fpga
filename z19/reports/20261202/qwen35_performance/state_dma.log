@@ -1,0 +1,2 @@
+STATE_DMA_PASS bursts=192 cases=9 peak_outstanding=4
+STATE_DMA_PASS bursts=256 cases=9 peak_outstanding=4

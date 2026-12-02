@@ -1,0 +1,85 @@
+{
+  "kv_only": {
+    "astra": [
+      {
+        "cycles_before": 17605015,
+        "cycles_after": 17600475,
+        "speedup": 1.000257947583801,
+        "saved_ms": 0.0227,
+        "read_bytes": 471971840,
+        "write_bytes": 20668416
+      },
+      {
+        "cycles_before": 20290907,
+        "cycles_after": 20282367,
+        "speedup": 1.0004210553925978,
+        "saved_ms": 0.0427,
+        "read_bytes": 492640256,
+        "write_bytes": 20668416
+      }
+    ],
+    "63": [
+      {
+        "cycles_before": 20985387,
+        "cycles_after": 20598019,
+        "speedup": 1.0188060803322883,
+        "saved_ms": 1.93684,
+        "read_bytes": 494163968,
+        "write_bytes": 20668416
+      }
+    ],
+    "1023": [
+      {
+        "cycles_before": 31759771,
+        "cycles_after": 25471047,
+        "speedup": 1.2468969571608108,
+        "saved_ms": 31.44362,
+        "read_bytes": 517756928,
+        "write_bytes": 20668416
+      }
+    ]
+  },
+  "state_queue_over_kv": {
+    "astra": [
+      {
+        "cycles_before": 17600475,
+        "cycles_after": 17600475,
+        "speedup": 1.0,
+        "saved_ms": 0.0,
+        "read_bytes": 471971840,
+        "write_bytes": 20668416
+      },
+      {
+        "cycles_before": 20282367,
+        "cycles_after": 17840851,
+        "speedup": 1.136849750048358,
+        "saved_ms": 12.20758,
+        "read_bytes": 492640256,
+        "write_bytes": 20668416
+      }
+    ],
+    "63": [
+      {
+        "cycles_before": 20598019,
+        "cycles_after": 18154791,
+        "speedup": 1.1345775889130312,
+        "saved_ms": 12.21614,
+        "read_bytes": 494163968,
+        "write_bytes": 20668416
+      }
+    ]
+  },
+  "optimistic_state_latency": [
+    {
+      "cycles_before": 20598019,
+      "cycles_after": 18017539,
+      "speedup": 1.1432204475872094,
+      "saved_ms": 12.9024,
+      "read_bytes": 494163968,
+      "write_bytes": 20668416
+    }
+  ],
+  "warm_position1_total_axi_bytes": 513308672,
+  "warm_position1_ideal_ddr_token_s": 18.7021971839977,
+  "required_GBps_for_30_single_stream_tokens": 15.39926016
+}

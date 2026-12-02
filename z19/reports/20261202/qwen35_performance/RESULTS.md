@@ -1,0 +1,65 @@
+# MIT Astra Qwen3.5-0.8B 在 Z19 上的解码耗时
+
+基线使用 MIT 编辑版的双核 W4A16 权重、16,384 个上下文位置和 200 MHz 的 PL 时钟，镜像 ID 为 `0x51333563`。两项改动分别针对长上下文的 K/V 读取和短解码的线性注意力状态读取。模型、量化格式和算术归约顺序相同。[11 月 25 日实板报告](../../20261125/qwen35_16k/RESULTS.md) · [编辑版权重分片](../../20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json)
+
+## 原镜像的实板计时
+
+- 对 4,293 个板上解码间隔拟合，处理绝对位置 `p` 的时间约为 **137.17 ms + 0.05499 ms × p**。实测位置为 40 至 1,585，拟合均方根误差为 0.179 ms。三份独立的推理记录各自得到的斜率在每位置 54.97 至 55.02 µs 之间。原来的 7.12 token/s 来自短提示后的 9 个解码间隔。三道推理题的 5.59 token/s 来自 4,277 个间隔，第一项输出随提示预填充完成。[板上计时拟合](board_fit.json) · [原始解码时间戳](../../20261125/qwen35_16k/physical/qualification/board)
+- 16,384 个输入的首个预测用时 **9,208.04 s**，整段平均 **1.779 个输入 token/s**，最后一段实测 **0.982 个输入 token/s**。从位置 30 到 16,370 的 154 次 JTAG 采样估算，预填充每步约为 **112.83 ms + 0.05483 ms × p**。两组斜率接近。在末端，历史位置带来的时间约为每步 0.90 s。现有固件在中间输入位置跳过词表输出层，预填充和解码的固定耗时不同。[位置采样](../../20261125/qwen35_16k/physical/qualification/board/prefill_progress.log) · [拟合程序](analyze_board.py)
+
+## 长上下文的 K/V 读取
+
+每个历史位置在 6 个全注意力层中合计需要读 **24,576 字节**，由 2 个并行核、每核一组 K 和 V、每向量 256 个 FP32 分量得到。末端单步需要扫描 **384 MiB** 的历史 K/V。用这项增量流量除以预填充的实板增量时间，得到约 **0.448 GB/s**。这是 K/V 随位置增长所对应的有效处理速率，整机 AXI 总流量另行统计。[实板拟合和流量计算](board_fit.json)
+
+原 K/V 模块先用 DMA 读完一个向量，再逐项读出并发送 256 个分量。候选镜像 `0x51333564` 使用两个向量缓冲区，计算单元消费前一个向量时，DMA 可以读取下一个向量。每四个分量共用一次 128 位本地 RAM 读取。成功读完整个向量才交给计算单元，DDR 出错时仍按顺序交付之前完整读回的向量。[候选 RTL](../../../vivado/qwen35_native16k/prefetch/QwenKvCacheFp32.sv)
+
+完整缓存注意力模块在相同的请求、相同的数学输入和随机停顿规则下完成新旧 RTL 对照。16,384 位置、额外首拍延迟分别为 0、32、64 和 100 拍时，原版 / 候选的周期分别为 23,344,234 / 11,915,420，27,539,322 / 11,915,571，31,734,503 / 14,956,575 和 36,452,616 / 19,675,665。对应 **1.85 至 2.31 倍**的模块加速。每次成功执行的 1,024 个输出在新旧 RTL 间逐位相同。另有 127 个位置的稠密随机输入、K/V 读错、写错、后续命令恢复、暂停和地址边界检查。[完整周期和输出 SHA-256](attention_cycles.json) · [K/V 握手测试](kv_protocol.json)
+
+在 Z19 的同一型号器件上单独综合和布线这个模块，资源从 **10,096 LUT、8,850 个寄存器**降到 **186 LUT、203 个寄存器、4 个 RAMB36E2**。新模块在 5 ns 时钟约束下的最差建立、保持余量为 **+3.199 ns、+0.046 ns**。这些数字来自模块独立布线，整机时序需另行检查。[独立布线统计](ooc.json) · [Vivado 模块报告](ooc)
+
+## 短解码的耗时和流量
+
+按板上固件的顺序运行完整双核 RTL，连接五个读端口和两个写端口。模拟 DDR 每拍最多接受三个 16 字节数据传输，200 MHz 下总上限为 9.6 GB/s。默认从接收地址到可返回首拍额外等待 64 拍。A53 的寄存器访问经真实 AXI-Lite 握手，ARM 指令执行时间和 PS 内部 DDR 仲裁没有建模。这些时间用于比较改动。[整机计时模型](../../../tests/qwen35_profile/profile.cpp) · [仿真入口](../../../tests/qwen35_profile/measure.py)
+
+- 使用 SHA-256 与发布记录相同的两个 MIT 权重分片，输入 `[248045]`。原 RTL 和 K/V 改动后的 RTL 都连续生成 `[846, 198]`，两个所选 token 的 logit 位模式也一致。独立 PyTorch 使用同一组重新量化的权重，得到相同的两个 token。第二步的线性注意力占原版总周期的 **50.7%**，MLP 占 **22.2%**，词表输出占 **17.7%**，全注意力占 **4.5%**，控制和归一化等合计占 **4.8%**。[原版整机](profile_original_astra.json) · [K/V 候选整机](profile_candidate_astra.json) · [PyTorch 对照](software_short.json)
+- 用零值 W4 权重和零初始状态，从指定位置单独运行一个完整解码步。第 64 个位置的总耗时从 **104.93 ms 降至 102.99 ms**，约快 **1.9%**。第 1,024 个位置从 **158.80 ms 降至 127.36 ms**，约快 **24.7%**。总线字节数在两版之间完全相同。位置是从 1 开始计数，报告内的 `position` 从 0 开始。[64 位置原版](profile_original_63.json) · [64 位置候选](profile_candidate_63.json) · [1,024 位置原版](profile_original_1023.json) · [1,024 位置候选](profile_candidate_1023.json)
+- 同一短解码步在位置 1 经 PL 的 AXI 实际完成 **492,640,256 字节读、20,668,416 字节写**。整个词表输出矩阵占 158,924,800 字节，MLP 占 165,150,720 字节。四类密集权重每步总共 469,934,080 字节。维持现有单路自回归和存储格式，仅权重的理想上限为 **20.43 token/s**。计入该步已观察到的全部 AXI 读写后，9.6 GB/s 对应 **18.70 token/s**。30 token/s 至少需要每秒 **15.40 GB** 的有效负载。更多并发读可以减少空等。超过这个物理流量上限需要减少每个输出 token 搬运的字节，或增加独立内存带宽。多请求共用一次权重读取能够提升总吞吐，单个请求的延迟需单独测量。[编辑版权重流量](board_fit.json) · [完整 RTL 传输计数](profile_original_astra.json)
+
+![原镜像板上每步耗时随位置增长，以及 64 个位置时三种 RTL 的完整解码步耗时](timings.png)
+
+## 线性注意力状态 DMA
+
+第 64 个位置，原版一次完整解码中，两核并行工作。只看 core0 在 18 层线性注意力所花的时间，密集投影为 16.66 ms，递归状态读 DDR 为 14.93 ms，状态写回为 9.22 ms，递归计算为 6.08 ms，卷积状态传输为 2.26 ms。两个核的时间分别统计。每个 64 KiB 的递归状态矩阵被拆成 256 个 256 B 突发，原控制器收到一个突发的最后一拍后才发下一地址。[逐核阶段计数](profile_original_63.json)
+
+另一个候选镜像 `0x51333565` 保留 K/V 双缓冲，并允许同一线性状态读 DMA 最多有 **4 个**按序返回的读突发。DDR 的首拍延迟和总带宽约束与前两版相同。第 64 个位置，core0 的递归读取时间降至 **3.77 ms**，卷积状态传输降至 **1.22 ms**。完整解码步从原版的 **104.93 ms 降至 90.77 ms**，吞吐提升 **15.6%**。相对只改 K/V 的版本，吞吐进一步提升 **13.5%**。三版此步均读 494,163,968 字节、写 20,668,416 字节。另做一个单独对照，只在线性状态读地址上取消额外 64 拍首拍等待，保留 K/V 改动和原先每次只发一个突发的控制器，得到 90.09 ms。这反映了此项延迟在该模拟内存条件下的影响。[状态并发读取 RTL](../../../vivado/qwen35_native16k/prefetch/QwenLinearStateDma.sv) · [整机周期](profile_state_63.json) · [延迟对照](profile_candidate_state0.json)
+
+状态 DMA 在 192 突发的卷积缓冲和 256 突发的递归缓冲上均实际观察到 4 个未完成读取。两种尺寸各测了九次命令，覆盖读取暂停、最多只能接收一个地址、首中末突发注错、写入数据与响应错误、40 位地址边界和后续命令恢复。[协议测试](state_dma.log) · [测试源代码](../../../tests/qwen35_state_read_ahead.cpp)
+
+使用 MIT 实际权重做两步正常生成时，三版的 token 和所选 logit 的 32 位位模式逐步相同。第二步已建立递归状态。原版、只改 K/V、再加状态并发读分别用 **20,290,907、20,282,367、17,840,851 拍**，两项合计提升此步吞吐 **13.7%**。第一步清空状态并跳过历史递归状态读取，状态并发读对这一步没有额外收益。[实际权重状态并发读记录](profile_state_astra.json) · [三版逐项对比](comparison.json)
+
+## 复现方法
+
+以下命令从仓库根目录运行。Python 需要 NumPy，编译使用 C 编译器和 Verilator。图可通过本目录的 `plot.py` 和 Matplotlib 重新生成。两个实际权重分片由计时工具对照分片清单逐个校验 SHA-256。
+
+```sh
+work=$(mktemp -d)
+report=z19/reports/20261202/qwen35_performance
+python3 z19/tests/test_qwen35_context16k.py "$work/original"
+python3 z19/tests/test_qwen35_context16k.py "$work/candidate" --prefetch-kv
+python3 z19/tests/test_qwen35_context16k.py "$work/state" --prefetch-state
+python3 z19/tests/test_qwen35_kv_protocol.py "$work" "$work/kv_protocol.json"
+python3 z19/tests/test_qwen35_state_dma.py "$work/state"
+python3 z19/tests/measure_qwen35_attention.py "$work" "$work/attention_cycles.json"
+for variant in original candidate state; do
+    python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-63.json"
+    python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-astra.json" --built --position 0 --weights "$weights_dir"
+done
+python3 "$report/analyze_board.py"
+python3 "$report/compare_profiles.py"
+```
+
+运行实际权重对照时，`weights_dir` 为包含两个 MIT 编辑版 `core*.int4.bin` 的目录。独立模块的 Vivado 检查可在空目录运行 `vivado -mode batch -source cache_ooc.tcl -tclargs <staged-rtl>`，指定本仓库中的 Tcl 和对应的已准备 RTL 目录。[模块布线 Tcl](../../../vivado/qwen35_native16k/prefetch/cache_ooc.tcl)
+
+## 实板对照记录
+
+12 月 2 日重新识别到 11 月验证过的替换板。其 USB 转接器已枚举，但 Linux 的 `ftdi_sio` 当时占用了专用 JTAG 接口。释放该接口后读到了完整的 xczu19、PSU 和 A53 调试目标，三项板卡 DNA 与上次相同。使用同一 x64 DDR 配置重新初始化后，八个窗口的四组图样和跨窗口地址测试通过。实验在独立目录中准备原镜像、K/V 双缓冲版和增加线性状态并发读取版，地址计划和两份编辑权重共用。实板输入和输出将与原报告中的同一组提示逐项比较。[JTAG 和板卡身份](board_driver_probe.log) · [候选构建记录](build_receipt.json) · [状态并发版构建记录](state_build_receipt.json) · [实板对照程序](board_ab.py)

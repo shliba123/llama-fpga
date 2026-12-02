@@ -1,0 +1,12 @@
+{
+  "original": {
+    "cases": 13,
+    "overlap_cycles": 0,
+    "fault_responses_while_output_stalled": 0
+  },
+  "candidate": {
+    "cases": 13,
+    "overlap_cycles": 1237,
+    "fault_responses_while_output_stalled": 6
+  }
+}

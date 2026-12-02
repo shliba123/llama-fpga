@@ -1,0 +1,121 @@
+{
+  "position": 0,
+  "first_beat_delay_cycles": 64,
+  "max_aggregate_beats_per_cycle": 3,
+  "linear_state_first_beat_delay": 64,
+  "clock_hz": 200000000,
+  "weights": "d1671a178705bcab7644806d23c535517f35723b",
+  "input_ids": [
+    248045
+  ],
+  "records": [
+    {
+      "token": 846,
+      "logit_bits": 1096968811,
+      "stages": {
+        "control_norm": {
+          "cycles": 965904,
+          "read_bytes": 2013184,
+          "write_bytes": 0
+        },
+        "linear_attention": {
+          "cycles": 7620211,
+          "read_bytes": 118333440,
+          "write_bytes": 20643840
+        },
+        "full_attention": {
+          "cycles": 904062,
+          "read_bytes": 27549696,
+          "write_bytes": 24576
+        },
+        "mlp": {
+          "cycles": 4512636,
+          "read_bytes": 165150720,
+          "write_bytes": 0
+        },
+        "vocabulary_head": {
+          "cycles": 3597662,
+          "read_bytes": 158924800,
+          "write_bytes": 0
+        }
+      },
+      "linear_cycles_per_core": [
+        {
+          "other": 465694,
+          "projections": 3333009,
+          "convolution_state_dma": 172836,
+          "recurrent_read": 0,
+          "recurrent_compute": 1805184,
+          "recurrent_write": 1843488
+        },
+        {
+          "other": 465744,
+          "projections": 3332959,
+          "convolution_state_dma": 172836,
+          "recurrent_read": 0,
+          "recurrent_compute": 1805184,
+          "recurrent_write": 1843488
+        }
+      ],
+      "total": {
+        "cycles": 17600475,
+        "read_bytes": 471971840,
+        "write_bytes": 20668416
+      }
+    },
+    {
+      "token": 198,
+      "logit_bits": 1101484328,
+      "stages": {
+        "control_norm": {
+          "cycles": 965946,
+          "read_bytes": 2013184,
+          "write_bytes": 0
+        },
+        "linear_attention": {
+          "cycles": 7855815,
+          "read_bytes": 138977280,
+          "write_bytes": 20643840
+        },
+        "full_attention": {
+          "cycles": 908902,
+          "read_bytes": 27574272,
+          "write_bytes": 24576
+        },
+        "mlp": {
+          "cycles": 4512526,
+          "read_bytes": 165150720,
+          "write_bytes": 0
+        },
+        "vocabulary_head": {
+          "cycles": 3597662,
+          "read_bytes": 158924800,
+          "write_bytes": 0
+        }
+      },
+      "linear_cycles_per_core": [
+        {
+          "other": 465894,
+          "projections": 3333495,
+          "convolution_state_dma": 243738,
+          "recurrent_read": 753840,
+          "recurrent_compute": 1215360,
+          "recurrent_write": 1843488
+        },
+        {
+          "other": 465894,
+          "projections": 3333495,
+          "convolution_state_dma": 243738,
+          "recurrent_read": 753840,
+          "recurrent_compute": 1215360,
+          "recurrent_write": 1843488
+        }
+      ],
+      "total": {
+        "cycles": 17840851,
+        "read_bytes": 492640256,
+        "write_bytes": 20668416
+      }
+    }
+  ]
+}

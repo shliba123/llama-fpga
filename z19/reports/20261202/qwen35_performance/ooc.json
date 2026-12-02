@@ -1,0 +1,16 @@
+{
+  "original": {
+    "CLB LUTs": 10096,
+    "CLB Registers": 8850,
+    "Block RAM Tile": 0,
+    "setup_ns": 1.176,
+    "hold_ns": 0.043
+  },
+  "candidate": {
+    "CLB LUTs": 186,
+    "CLB Registers": 203,
+    "Block RAM Tile": 4,
+    "setup_ns": 3.199,
+    "hold_ns": 0.046
+  }
+}

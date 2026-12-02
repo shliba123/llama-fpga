@@ -1,0 +1,10 @@
+USB ['0403', '6011', 'Xilinx', 'A-U250-P64G', '2200031BX01G']
+USB ['0403', '6014', 'Digilent', 'Digilent USB Device', '210512180081']
+Display is :101
+  1  Xilinx A-U250-P64G FT4232H 2200031BX01GA
+     2  xcu250 (idcode 04b57093 irlen 24 fpga)
+  1  xcu250
+     2  MicroBlaze Debug Module at USER2
+        3  MicroBlaze #0 (Running)
+
+XSCT_EXIT 0
