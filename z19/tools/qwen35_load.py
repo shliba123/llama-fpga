@@ -9,13 +9,14 @@ from qwen35_runtime_plan import build_plan
 def main():
  p=argparse.ArgumentParser();p.add_argument('--host',default='172.31.209.19');p.add_argument('--weights',type=Path,required=True);p.add_argument('--plan',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--verify-only',action='store_true');a=p.parse_args()
  if a.output.exists():raise ValueError('Preserve existing load result')
- manifest=json.loads((a.weights/'manifest.json').read_text());plan=json.loads(a.plan.read_text());expected=build_plan(manifest)
+ manifest=json.loads((a.weights/'manifest.json').read_text());plan=json.loads(a.plan.read_text());expected=build_plan(manifest, plan.get('max_tokens',1024))
  for key in ['abi','image_identity','banks','embedding_bases','layers','final_norm']:
   if plan[key]!=expected[key]:raise ValueError('Plan/weight mismatch: '+key)
  for bank in plan['banks']:
   path=a.weights/bank['weight_file']
   if path.stat().st_size!=bank['weight_bytes'] or digest(path)!=bank['weight_sha256']:raise ValueError('Weight integrity')
  if a.verify_only:print('QWEN35_LOAD_PREFLIGHT_PASS no_board_connection=True');return
+ if expected['max_tokens']==16384:raise ValueError('The native 16K firmware uses the physical JTAG weight preloader before starting the inference service')
  started=time.monotonic();c=Connection(a.host)
  try:
   actual_identity,capacity=c.request(0)

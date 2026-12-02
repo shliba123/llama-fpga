@@ -4,10 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import struct
+import sys
 
 HERE = Path(__file__).resolve().parent
 Z19 = HERE.parents[1]
 WEIGHTS = Z19 / 'reports/20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json'
+sys.path.insert(0, str(Z19 / 'tools'))
+from qwen35_compact_int4 import ABI as COMPACT_ABI
 
 
 def build(work):
@@ -38,7 +42,15 @@ def measure(work, position, delay, state_delay, output, weights):
     if weights:
         if position != 0:
             raise ValueError('The two-token real-weight run starts at position zero')
-        manifest = json.loads(WEIGHTS.read_text())
+        magic, = struct.unpack_from('<I', (work / 'plan16384.bin').read_bytes())
+        if magic == 0x35350405:
+            manifest = json.loads((weights / 'manifest.json').read_text())
+            original = json.loads(WEIGHTS.read_text())
+            if (manifest['abi'] != COMPACT_ABI or manifest['revision'] != original['revision'] or
+                [b['source_block80_sha256'] for b in manifest['cores']] != [b['sha256'] for b in original['cores']]):
+                raise ValueError('Expected the compact MIT release')
+        else:
+            manifest = json.loads(WEIGHTS.read_text())
         for shard in manifest['cores']:
             path = weights / shard['file']
             with path.open('rb') as stream:

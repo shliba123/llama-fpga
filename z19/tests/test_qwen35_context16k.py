@@ -25,12 +25,16 @@ def run(args, log):
     return log.read_text()
 
 
-def validate(temp, prefetch_kv=False, prefetch_state=False):
+def validate(temp, prefetch_kv=False, prefetch_state=False, compact_manifest=None):
     system = temp/'system'
-    prepare(system, prefetch_kv=prefetch_kv, prefetch_state=prefetch_state)
+    prepare(system, prefetch_kv=prefetch_kv, prefetch_state=prefetch_state, compact_int4=compact_manifest is not None)
     src = system/'rtl'
     manifest = json.loads((Z19/'reports/20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json').read_text())
     plans = {n: build_plan(manifest,n) for n in (1024,16384)}
+    if compact_manifest is not None:
+        plans[16384] = build_plan(json.loads(compact_manifest.read_text()), 16384)
+        if plans[16384]['image_identity'] != 0x51333566:
+            raise ValueError('Expected compact weight manifest')
     for n, plan in plans.items():
         layout = state_layout(n)
         assert layout['current_rtl_compatible'] and layout['status'] == 'rtl_integrated'
@@ -56,6 +60,8 @@ def validate(temp, prefetch_kv=False, prefetch_state=False):
     loader=(system/'runner/qwen35_network_loader.c').read_text()
     (temp/'model_range.h').write_text(loader[loader.index('static int model_range'):loader.index('static uint32_t crc32_memory')])
     image_id = '0x51333565U' if prefetch_state else ('0x51333564U' if prefetch_kv else '0x51333563U')
+    if compact_manifest is not None:
+        image_id = '0x51333566U'
     run(['cc','-O2',f'-DTEST_IMAGE_ID={image_id}','-I',temp,TESTS/'qwen35_16k_runner.c','-o',temp/'test_runner','-lm'],temp/'cc.log')
     print(run([temp/'test_runner',temp/'plan16384.bin',temp/'prompt.bin'],temp/'runner.log'),end='')
 
@@ -82,11 +88,12 @@ if __name__=='__main__':
     parser.add_argument('directory', type=Path, nargs='?')
     parser.add_argument('--prefetch-kv', action='store_true')
     parser.add_argument('--prefetch-state', action='store_true')
+    parser.add_argument('--compact-manifest', type=Path, help='Validate the compact INT4 image against this weights manifest')
     args = parser.parse_args()
     if args.directory:
         target=args.directory.resolve()
         target.mkdir(parents=True,exist_ok=False)
-        validate(target, args.prefetch_kv, args.prefetch_state)
+        validate(target, args.prefetch_kv, args.prefetch_state, args.compact_manifest)
     else:
         with tempfile.TemporaryDirectory() as directory:
-            validate(Path(directory), args.prefetch_kv, args.prefetch_state)
+            validate(Path(directory), args.prefetch_kv, args.prefetch_state, args.compact_manifest)

@@ -33,7 +33,8 @@ def verified_copy(source, destination, expected):
     shutil.copyfile(source, destination)
 
 
-def prepare(destination, prefetch_kv=False, prefetch_state=False):
+def prepare(destination, prefetch_kv=False, prefetch_state=False, compact_int4=False):
+    prefetch_state = prefetch_state or compact_int4
     destination = destination.resolve()
     if destination.exists():
         raise FileExistsError(f'Build directory already exists: {destination}')
@@ -52,6 +53,9 @@ def prepare(destination, prefetch_kv=False, prefetch_state=False):
             verified_copy(BASE / 'runner030' / name, work / 'runner' / name, expected)
         subprocess.run(['patch', '-s', '-p1', '-i', str(HERE / 'native16k.patch')],
                        cwd=work, check=True)
+        if compact_int4:
+            subprocess.run(['patch', '-s', '-p1', '-i', str(HERE / 'compact_int4.patch')],
+                           cwd=work, check=True)
         for name in ('ps_only.tcl', 'ps_common.tcl'):
             shutil.copyfile(Z19 / 'board' / name, work / 'board' / name)
         bd = (BASE / 'platform/qwen35_platform_int4_bd_004.tcl').read_text()
@@ -79,6 +83,8 @@ def prepare(destination, prefetch_kv=False, prefetch_state=False):
                 path.write_text(source.replace('QwenStateDmaWide ', 'QwenLinearStateDma '))
         if prefetch_kv or prefetch_state:
             image = '51333565' if prefetch_state else '51333564'
+            if compact_int4:
+                image = '51333566'
             shutil.copyfile(HERE / 'prefetch/QwenKvCacheFp32.sv', work / 'rtl/QwenKvCacheFp32.sv')
             for name, old_id in [('rtl/QwenComputeHost.sv', '51333563'),
                                  ('runner/qwen35_board_runner.h', '51333563'),
@@ -98,5 +104,6 @@ if __name__ == '__main__':
     parser.add_argument('directory', type=Path)
     parser.add_argument('--prefetch-kv', action='store_true', help='Stage the overlapping K/V reader (image 0x51333564)')
     parser.add_argument('--prefetch-state', action='store_true', help='Also queue linear-state reads (image 0x51333565)')
+    parser.add_argument('--compact-int4', action='store_true', help='Stage the compact weight reader and both prefetch paths (image 0x51333566)')
     args = parser.parse_args()
-    prepare(args.directory, args.prefetch_kv, args.prefetch_state)
+    prepare(args.directory, args.prefetch_kv, args.prefetch_state, args.compact_int4)

@@ -1,0 +1,259 @@
+--- a/rtl/QwenDenseDmaInt4Dual.sv
++++ b/rtl/QwenDenseDmaInt4Dual.sv
+@@ -12,9 +12,10 @@
+  output logic [15:0] arlen,output logic [5:0] arsize,output logic [3:0] arburst,
+  input logic [1:0] rvalid,output logic [1:0] rready,input logic [255:0] rdata,input logic [1:0] rlast,input logic [3:0] rresp
+ );
+- typedef enum logic [2:0] {IDLE,CALC,STRIDE,CHECK,LAUNCH,RUN} phase_t;
++ typedef enum logic [2:0] {IDLE,GEOMETRY,CALC,STRIDE,CHECK,LAUNCH,RUN} phase_t;
+  phase_t phase;
+- logic [39:0] base,stride;logic [23:0] stripe_groups;
++ logic [39:0] base,stride;logic [23:0] stripe_beats;
++ logic [7:0] row_beats;
+  logic [9:0] columns;logic [16:0] rows;logic [17:0] received;logic [1:0] finished;
+  wire [31:0] child_detail[0:1];
+  wire [1:0] ready,vready,valid,child_done,child_error;wire [31:0] data[0:1];wire [16:0] index[0:1];
+@@ -38,13 +39,15 @@
+    .rvalid(rvalid[c]),.rready(rready[c]),.rdata(rdata[c*128+:128]),.rlast(rlast[c]),.rresp(rresp[c*2+:2]));
+  end endgenerate
+  always_ff @(posedge clk)begin
+-  if(reset)begin phase<=IDLE;base<=0;stride<=0;stripe_groups<=0;columns<=0;rows<=0;received<=0;finished<=0;done<=0;error<=0;end
++  if(reset)begin phase<=IDLE;base<=0;stride<=0;stripe_beats<=0;row_beats<=0;columns<=0;rows<=0;received<=0;finished<=0;done<=0;error<=0;end
+   else begin
+    done<=0;
+    case(phase)
+-    IDLE:if(start && start_ready)begin base<=base_address;columns<=columns_minus_one;rows<=rows_minus_one;received<=0;finished<=0;error<=0;phase<=CALC;end
+-    CALC:begin stripe_groups<=({2'b0,rows[16:1]}+18'd1)*({1'b0,columns[9:5]}+6'd1);phase<=STRIDE;end
+-    STRIDE:begin stride<=((({16'd0,stripe_groups}<<6)+({16'd0,stripe_groups}<<4)+40'd255)>>8)<<8;phase<=CHECK;end
++    IDLE:if(start && start_ready)begin base<=base_address;columns<=columns_minus_one;rows<=rows_minus_one;received<=0;finished<=0;error<=0;phase<=GEOMETRY;end
++    // Four code beats per group, plus one scale header per packet of 1..4 groups.
++    GEOMETRY:begin row_beats<={1'b0,columns[9:5],2'b0}+{5'b0,columns[9:7]}+8'd5;phase<=CALC;end
++    CALC:begin stripe_beats<=({2'b0,rows[16:1]}+18'd1)*row_beats;phase<=STRIDE;end
++    STRIDE:begin stride<=((({16'd0,stripe_beats}<<4)+40'd255)>>8)<<8;phase<=CHECK;end
+     CHECK:if(base[7:0]!=0 || columns[4:0]!=31 || !rows[0] || end_address[40])begin error<=1;done<=1;phase<=IDLE;end
+      else phase<=LAUNCH;
+     LAUNCH:if(&ready)phase<=RUN;
+--- a/rtl/QwenDenseDmaInt4.sv
++++ b/rtl/QwenDenseDmaInt4.sv
+@@ -14,16 +14,17 @@
+  output logic [7:0] arlen,output logic [2:0] arsize,output logic [1:0] arburst,
+  input logic rvalid,output logic rready,input logic [127:0] rdata,input logic rlast,input logic [1:0] rresp
+ );
+- typedef enum logic [2:0] {IDLE,CALC,BEATS,CHECK,CORE_START,ACTIVE} phase_t;
++ typedef enum logic [2:0] {IDLE,GEOMETRY,CALC,CHECK,CORE_START,ACTIVE} phase_t;
+  phase_t phase;
+  logic [39:0] address,cursor,request_address;logic [9:0] columns;logic [16:0] rows;
+- logic [23:0] groups;logic [25:0] total_beats,issue_left;
++ logic [7:0] row_beats;logic [25:0] total_beats,issue_left;
+  logic request_pending,failed,core_finished;logic [4:0] request_beats;
+  logic [4:0] lengths[0:15];logic [3:0] aw,rr;logic [3:0] outstanding;logic [4:0] receive_index;
+  (* ram_style="block" *)logic [127:0] fifo[0:255];
+  logic [7:0] fw,fr;logic [8:0] count,reserved;
+  logic head_valid;logic [127:0] head_data;
+  logic [2:0] ingress_chunk;
++ logic [4:0] ingress_group;
+  logic ingress_header_valid;
+  logic [3:0] ingress_header_bad;
+  wire [31:0] core_detail;
+@@ -52,7 +53,7 @@
+   if(fifo_push)fifo[fw]<=rdata;
+   if(fifo_pop)head_data<=fifo[fr];
+   if(reset)begin
+-   phase<=IDLE;address<=0;cursor<=0;request_address<=0;columns<=0;rows<=0;groups<=0;total_beats<=0;issue_left<=0;
++   phase<=IDLE;address<=0;cursor<=0;request_address<=0;columns<=0;rows<=0;row_beats<=0;total_beats<=0;issue_left<=0;
+    request_pending<=0;request_beats<=0;failed<=0;core_finished<=0;aw<=0;rr<=0;outstanding<=0;receive_index<=0;
+    fw<=0;fr<=0;count<=0;reserved<=0;head_valid<=0;done<=0;error<=0;
+   end else begin
+@@ -81,9 +82,9 @@
+    end
+    if(phase==ACTIVE && core_done)core_finished<=1;
+    case(phase)
+-    IDLE:if(start && start_ready)begin address<=base_address;columns<=columns_minus_one;rows<=rows_minus_one;error<=0;core_finished<=0;phase<=CALC;end
+-    CALC:begin groups<=({1'b0,rows}+18'd1)*({1'b0,columns[9:5]}+6'd1);phase<=BEATS;end
+-    BEATS:begin total_beats<=({2'd0,groups}<<2)+groups;phase<=CHECK;end
++    IDLE:if(start && start_ready)begin address<=base_address;columns<=columns_minus_one;rows<=rows_minus_one;error<=0;core_finished<=0;phase<=GEOMETRY;end
++    GEOMETRY:begin row_beats<={1'b0,columns[9:5],2'b0}+{5'b0,columns[9:7]}+8'd5;phase<=CALC;end
++    CALC:begin total_beats<=({1'b0,rows}+18'd1)*row_beats;phase<=CHECK;end
+     CHECK:if(address[7:0]!=0 || columns[4:0]!=31 || end_address[40])begin error<=1;done<=1;phase<=IDLE;end
+      else begin cursor<=address;issue_left<=total_beats;reserved<=0;count<=0;fw<=0;fr<=0;head_valid<=0;outstanding<=0;aw<=0;rr<=0;receive_index<=0;phase<=CORE_START;end
+     CORE_START:if(core_ready)phase<=ACTIVE;
+@@ -98,14 +99,24 @@
+  end
+  // Observe accepted AXI data before FIFO storage. Registered partial checks
+  // avoid adding the wide header comparison to functional handshake logic.
++ wire last_packet = ingress_group[4:2]==columns[9:7];
++ for(genvar lane=0;lane<4;lane++)begin:check_scale
++  wire [31:0] scale=rdata[lane*32+:32];
++  always_ff @(posedge clk)begin
++   ingress_header_bad[lane]<=scale[31] || scale[30:23]==255 ||
++                       (last_packet && lane>columns[6:5] && scale!=0);
++  end
++ end
+  always_ff @(posedge clk) begin
+-  if(reset) begin ingress_chunk<=0;ingress_header_valid<=0;ingress_header_bad<=0;end
++  if(reset || phase==CHECK)begin ingress_chunk<=0;ingress_group<=0;ingress_header_valid<=0;end
+   else begin
+    ingress_header_valid<=fifo_push && ingress_chunk==0;
+-   ingress_header_bad<={rdata[127:96]!=0,rdata[95:64]!=0,rdata[63:32]!=0,
+-                       rdata[31] || rdata[30:23]==255};
+-   if(phase==CHECK) ingress_chunk<=0;
+-   else if(fifo_push) ingress_chunk<=ingress_chunk==4 ? 0 : ingress_chunk+1'b1;
++   if(fifo_push)begin
++    if(ingress_chunk==4)begin
++     ingress_chunk<=(ingress_group==columns[9:5] || ingress_group[1:0]==3) ? 0 : 1;
++     ingress_group<=ingress_group==columns[9:5] ? 0 : ingress_group+1'b1;
++    end else ingress_chunk<=ingress_chunk+1'b1;
++   end
+   end
+  end
+  always_ff @(posedge clk) begin
+--- a/rtl/QwenDenseInt4x32.sv
++++ b/rtl/QwenDenseInt4x32.sv
+@@ -1,6 +1,6 @@
+ `timescale 1ns/1ps
+-// W4/A16 GEMV: row-major group128 blocks, each 80 bytes: FP32 scale + 12
+-// reserved zero bytes followed by 64 bytes of low-nibble-first signed weights.
++// Each packet starts with up to four FP32 scales in a single beat, followed
++// by four 128-bit code beats per group. Short packets end at the row boundary.
+ // columns_minus_one retains the old ABI's units of four scalar columns.
+ module QwenDenseInt4x32(
+  input logic clk,reset,start,output logic start_ready,
+@@ -19,6 +19,8 @@
+  logic signed [8:0] exponents[0:31];
+  logic [11:0] qposition;logic [4:0] qgroup,last_group,weight_group;
+  logic [16:0] weight_row,last_row,result_row;
++ logic [127:0] scales;
++ logic [3:0] invalid_scale,nonzero_scale;
+  logic [2:0] chunk;logic [6:0] drain;logic reset_children,pipe_valid;
+  wire child_reset=reset || reset_children;
+  wire quant_ready,quant_valid,quant_done,quant_error;wire [6:0] quant_index;
+@@ -29,16 +31,18 @@
+  logic [41:0] metadata[0:15];logic [3:0] mw,mr;logic [4:0] mc;
+  logic [48:0] results[0:15];logic [3:0] wr,rd;logic [4:0] count,credits;
+  wire accept=weight_valid && weight_ready;
+- wire header_accept=accept && chunk==0;
++ wire first_code=accept && chunk==1;
+  wire data_accept=accept && chunk!=0;
+- wire bad_header=weight_data[127:32]!=0 || weight_data[31] || weight_data[30:23]==255;
++ wire bad_scale=invalid_scale[0] || (weight_group==last_group && (|nonzero_scale[3:1]));
+  wire metadata_pop=dot_valid && dot_output_ready;
+  wire result_push=acc_valid && acc_last && (phase==RUN || phase==WAIT_RESULT) && !reset;
+  wire result_pop=out_valid && out_ready;
+  wire [6:0] vector_address={weight_group,2'(chunk-1'b1)};
+  assign start_ready=phase==IDLE && drain==0 && !reset_children && !reset;
+  assign vector_ready=phase==IDLE && !start && !reset;
+- assign weight_ready=phase==RUN && !reset && (chunk==0 ? (mc<16 && (weight_group!=0 || credits<16)) : (!pipe_valid || dot_ready));
++ wire group_ready=mc<16 && (weight_group!=0 || credits<16);
++ assign weight_ready=phase==RUN && !reset &&
++                     (chunk==0 || ((!pipe_valid || dot_ready) && (chunk!=1 || group_ready)));
+  assign out_valid=count!=0 && !error && !reset;
+  assign out_data=results[rd][31:0];assign out_index=results[rd][48:32];
+  assign dot_output_ready=scale_ready && mc!=0;
+@@ -51,6 +55,21 @@
+  .out_valid(scale_valid),.out_data(scale_data),.out_last(scale_last));
+  qwen_fp32norm_acc accumulator(.aclk(clk),.aresetn(!child_reset),.s_axis_a_tvalid(scale_valid),.s_axis_a_tdata(scale_data),.s_axis_a_tlast(scale_last),
+  .m_axis_result_tvalid(acc_valid),.m_axis_result_tlast(acc_last),.m_axis_result_tdata(acc_data));
++ // Only accepted header and first-code beats update these registers. The
++ // current group always uses the low lane, including during backpressure.
++ wire [3:0] header_invalid,header_nonzero;
++ for(genvar slot=0;slot<4;slot++)begin:check_scale
++  wire [31:0] value=weight_data[slot*32+:32];
++  assign header_invalid[slot]=value[31] || value[30:23]==255;
++  assign header_nonzero[slot]=value!=0;
++ end
++ always_ff @(posedge clk)begin
++  if(accept && chunk==0)begin
++   scales<=weight_data;invalid_scale<=header_invalid;nonzero_scale<=header_nonzero;
++  end else if(first_code)begin
++   scales<=scales>>32;invalid_scale<=invalid_scale>>1;nonzero_scale<=nonzero_scale>>1;
++  end
++ end
+  integer lane;
+  always_ff @(posedge clk)begin
+   if(vector_valid && vector_ready)raw_vector[vector_index]<=vector_data;
+@@ -65,10 +84,10 @@
+    done<=0;reset_children<=0;if(drain!=0)drain<=drain-1'b1;
+    if(pipe_valid && dot_ready)pipe_valid<=0;
+    if(data_accept)pipe_valid<=1;
+-   case({header_accept,metadata_pop})2'b10:mc<=mc+1'b1;2'b01:mc<=mc-1'b1;default:begin end endcase
+-   if(header_accept)begin metadata[mw]<={weight_group==last_group,exponents[weight_group],weight_data[31:0]};mw<=mw+1'b1;end
++   case({first_code,metadata_pop})2'b10:mc<=mc+1'b1;2'b01:mc<=mc-1'b1;default:begin end endcase
++   if(first_code)begin metadata[mw]<={weight_group==last_group,exponents[weight_group],scales[31:0]};mw<=mw+1'b1;end
+    if(metadata_pop)mr<=mr+1'b1;
+-   case({header_accept && weight_group==0,result_pop})2'b10:credits<=credits+1'b1;2'b01:credits<=credits-1'b1;default:begin end endcase
++   case({first_code && weight_group==0,result_pop})2'b10:credits<=credits+1'b1;2'b01:credits<=credits-1'b1;default:begin end endcase
+    case({result_push,result_pop})2'b10:count<=count+1'b1;2'b01:count<=count-1'b1;default:begin end endcase
+    if(result_push)begin results[wr]<={result_row,acc_data};result_row<=result_row+1'b1;wr<=wr+1'b1;end
+    if(result_pop)begin rd<=rd+1'b1;if(out_index==last_row)begin phase<=IDLE;done<=1;end end
+@@ -93,11 +112,11 @@
+      else begin qgroup<=qgroup+1'b1;qposition<=qposition+1'b1;phase<=QREAD;end
+     end
+     RUN:if(accept)begin
+-     if(chunk==0 && bad_header)begin
++     if(chunk==1 && bad_scale)begin
+       error<=1;done<=1;phase<=IDLE;reset_children<=1;drain<=96;pipe_valid<=0;
+       mw<=0;mr<=0;mc<=0;wr<=0;rd<=0;count<=0;credits<=0;
+      end else if(chunk==4)begin
+-      chunk<=0;
++      chunk<=(weight_group==last_group || weight_group[1:0]==3) ? 0 : 1;
+       if(weight_group==last_group)begin weight_group<=0;if(weight_row==last_row)phase<=WAIT_RESULT;else weight_row<=weight_row+1'b1;end
+       else weight_group<=weight_group+1'b1;
+      end else chunk<=chunk+1'b1;
+@@ -112,7 +131,7 @@
+   else begin
+    if(phase==IDLE && start && start_ready && columns_minus_one[4:0]!=31) error_detail[5]<=1;
+    if(phase==QWAIT && quant_done && quant_error) error_detail[3]<=1;
+-   if(phase==RUN && accept && chunk==0 && bad_header) error_detail[4]<=1;
++   if(phase==RUN && accept && chunk==1 && bad_scale) error_detail[4]<=1;
+   end
+  end
+ endmodule
+--- a/runner/qwen35_board_runner.h
++++ b/runner/qwen35_board_runner.h
+@@ -34,7 +34,7 @@
+     runner_plan_ready=0;runner_cache_ready=0;
+     if(bytes<100)return -1;
+     uint32_t magic=runner_read_u32(&p);
+-    if(magic!=0x35350404 || Xil_In32(CSR+4)!=0x51333563U)return -1;
++    if(magic!=0x35350405 || Xil_In32(CSR+4)!=0x51333563U)return -1;
+     runner_int4=1;runner_dma=1;
+     if(runner_read_u32(&p)!=Z19_MAX_TOKENS || runner_read_u32(&p)!=24)return -1;
+     uint64_t next_state[2], state_end[2];
+@@ -117,18 +117,21 @@
+ static void runner_stream(unsigned kind,unsigned index,uint32_t data){Xil_Out32(CSR+0x10,index);Xil_Out32(CSR+0x20+4*kind,data);}
+ static void runner_base(unsigned slot,unsigned core,uint64_t base){Xil_Out32(CSR+0x110+16*slot+8*core,(uint32_t)base);Xil_Out32(CSR+0x114+16*slot+8*core,(uint32_t)(base>>32));}
+ static uint32_t runner_float_bits(float v){uint32_t bits;memcpy(&bits,&v,4);return bits;}
++/* Eight INT4 groups per embedding row, in two 272-byte packets. */
++enum { runner_packet_bytes = 16 + 4*64, runner_embedding_bytes = 2*runner_packet_bytes };
+ static uint64_t runner_embedding_address(unsigned token){
+     unsigned row=token%124160;
+     return runner_embedding[token/124160]+(runner_int4?
+-        (uint64_t)(row&1)*39731200+(uint64_t)(row>>1)*640:(uint64_t)row*4096);
++        ((uint64_t)(row&1)*(124160/2)+(row>>1))*runner_embedding_bytes:(uint64_t)row*4096);
+ }
+ static int runner_embedding_decode(const uint8_t *row){
+     for(unsigned g=0;g<8;g++){
+-        float scale;memcpy(&scale,row+80*g,4);
++        const uint8_t *packet=row+(g/4)*runner_packet_bytes;
++        const uint8_t *codes=packet+16+(g%4)*64;
++        float scale;memcpy(&scale,packet+(g%4)*4,4);
+         if(!isfinite(scale)||scale<0)return -1;
+-        for(unsigned i=4;i<16;i++)if(row[80*g+i])return -1;
+         for(unsigned i=0;i<128;i++){
+-            unsigned nibble=(row[80*g+16+i/2]>>(4*(i&1)))&15;
++            unsigned nibble=(codes[i/2]>>(4*(i&1)))&15;
+             int code=nibble>=8?(int)nibble-16:(int)nibble;
+             if(code==-8)return -1;
+             runner_hidden[128*g+i]=runner_float_bits((float)code*scale);
+@@ -187,9 +190,9 @@
+         if(!runner_cache_ready)runner_cache_constants();
+         unsigned token=runner_position<runner_input_count?runner_input[runner_position]:runner_tokens[runner_generated-1];
+         uint64_t address=runner_embedding_address(token);
+-        if(!model_range(address,runner_int4?640:4096)){runner_error=3;runner_phase=5;return;}
++        if(!model_range(address,runner_int4?runner_embedding_bytes:4096)){runner_error=3;runner_phase=5;return;}
+         if(runner_int4){
+-            uint8_t row[640]; native_copy(row,address,sizeof row);
++            uint8_t row[runner_embedding_bytes]; native_copy(row,address,sizeof row);
+             if(runner_embedding_decode(row)){runner_error=3;runner_phase=5;return;}
+         }else memcpy(runner_hidden,(const void *)(uintptr_t)address,4096);
+         runner_layer_index=0;runner_phase=1;break;

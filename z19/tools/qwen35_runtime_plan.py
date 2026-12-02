@@ -8,11 +8,14 @@ import argparse,json,math,struct
 from pathlib import Path
 from qwen35_state_layout import state_layout
 from qwen35_weights import digest
+from qwen35_compact_int4 import ABI as COMPACT_ABI, DTYPE as COMPACT_DTYPE, row_bytes
 
 
 def build_plan(manifest, tokens=1024):
- int4=manifest['abi']=='qwen35_w4a16_dualrow_v1'
- if manifest['abi'] not in ('qwen35_exact_fp32_reference_v2','qwen35_w4a16_dualrow_v1') or manifest['alignment']!=256:raise ValueError('Unsupported aligned weight ABI')
+ compact=manifest['abi']==COMPACT_ABI
+ int4=compact or manifest['abi']=='qwen35_w4a16_dualrow_v1'
+ if compact and (tokens!=16384 or manifest.get('groups_per_packet')!=4 or manifest.get('header_bytes')!=16):raise ValueError('Unsupported compact weight format or context')
+ if manifest['abi'] not in ('qwen35_exact_fp32_reference_v2','qwen35_w4a16_dualrow_v1',COMPACT_ABI) or manifest['alignment']!=256:raise ValueError('Unsupported aligned weight ABI')
  pinned={'Qwen/Qwen3.5-0.8B':'2fc06364715b967f1860aea9cf38778875588b17'}
  if int4:
   pinned['RikiyaT/Qwen3.5-0.8B-weight-space-programming']='d1671a178705bcab7644806d23c535517f35723b'
@@ -31,9 +34,10 @@ def build_plan(manifest, tokens=1024):
    assert t['offset']%256==0 and t['offset']>=end
    if t['dtype']=='float32':assert t['bytes']==math.prod(t['shape'])*4
    else:
-    assert int4 and t['dtype']=='int4_group128_block80_dualrow' and len(t['shape'])==2
+    assert int4 and t['dtype']==(COMPACT_DTYPE if compact else 'int4_group128_block80_dualrow') and len(t['shape'])==2
     rows,cols=t['shape'];assert rows%2==0 and cols%128==0
-    stripe=((rows//2*(cols//128)*80+255)//256)*256
+    row=row_bytes(cols) if compact else (cols//128)*80
+    stripe=((rows//2*row+255)//256)*256
     assert t['stripe_bytes']==stripe and t['bytes']==2*stripe
    end=t['offset']+t['bytes'];assert end<=record['bytes']
    entries[t['name']]=dict(t,address=weight_base+t['offset'])
@@ -68,12 +72,15 @@ def build_plan(manifest, tokens=1024):
  if tokens==16384:
   abi='qwen35_native_int4_16k_v1'
   identity=0x51333563
+ if compact:
+  abi='qwen35_native_int4_pack4_16k_v1'
+  identity=0x51333566
  return dict(abi=abi,image_identity=identity,hardware_validated=False,platform_loadable=False,max_tokens=tokens,model=manifest['model'],revision=manifest['revision'],state_abi=state['abi_version'],banks=banks,embedding_bases=[tensor(c,'embed_tokens.weight',[124160,1024])['address'] for c in range(2)],final_norm=tensor(0,'norm.weight',[1024])['address'],vocabulary_shard_rows=124160,base_slot_order=['projection0','projection1','projection2','projection3','attention_out','state0','state1','mlp_gate','mlp_up','mlp_down'],layers=layers)
 
 
 def write_binary(plan,path):
  with path.open('xb') as f:
-  magic={'qwen35_decoder_pair_runtime_v1':0x35350402,'qwen35_decoder_pair_int4_runtime_v1':0x35350403,'qwen35_native_int4_16k_v1':0x35350404}[plan['abi']]
+  magic={'qwen35_decoder_pair_runtime_v1':0x35350402,'qwen35_decoder_pair_int4_runtime_v1':0x35350403,'qwen35_native_int4_16k_v1':0x35350404,'qwen35_native_int4_pack4_16k_v1':0x35350405}[plan['abi']]
   f.write(struct.pack('<III',magic,plan['max_tokens'],24))
   for b in plan['banks']:f.write(struct.pack('<QQQQ',b['weight_base'],b['weight_bytes'],b['state_base'],b['state_bytes']))
   f.write(struct.pack('<QQQ',*plan['embedding_bases'],plan['final_norm']))

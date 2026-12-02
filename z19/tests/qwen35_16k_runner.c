@@ -61,7 +61,12 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < bytes; i++) assert(runner_load_plan(plan,i) < 0);
     image = 0x51333533;
     assert(runner_load_plan(plan,bytes) < 0);
+    image = TEST_IMAGE_ID == 0x51333566U ? 0x51333565U : 0x51333566U;
+    assert(runner_load_plan(plan,bytes) < 0);
     image = TEST_IMAGE_ID;
+    plan[0] ^= 1;  /* Distinguish block80 and compact 16K plans. */
+    assert(runner_load_plan(plan,bytes) < 0);
+    plan[0] ^= 1;
     assert(runner_load_plan(plan,bytes) == 0);
     /* First layer slot 5 begins after the header, norms and five base pairs. */
     unsigned offset = 100 + 20 + 5 * 16;
