@@ -1,8 +1,0 @@
-{
-  "directory": "/home/monkey/qwen35_z19_nov20/dec02_kv_prefetch_d229bb681229/prefill_sampling",
-  "pid": 266710,
-  "sources": {
-    "sample_prefill.py": "8c55a3d9dae1234e377ba552e9b8c56bc838aa628f18ac06c1e623edd3c2a868",
-    "watch_position.tcl": "364e68c3f57750ed1e77d38694bca2f5fb4068b4a05ffdb1d3429e66f0eb7b20"
-  }
-}

@@ -10,3 +10,6 @@ __pycache__/
 
 # Notebook temporary files
 .ipynb_checkpoints/
+
+# Local Z19 release bitstreams
+/z19/release-assets

@@ -43,6 +43,6 @@ python3 z19/tests/qwen35_profile/measure.py "$OUT/check" "$OUT/profile.json" \
   --position 0 --delay 64 --weights "$OUT/weights"
 ```
 
-实验使用的 7,300 字节紧凑运行计划和配套的位流、固件均已归档。构建产物解压后可按构建清单复核。权重分片可从相同的 block80 源文件按上述命令复现。[运行计划](plan.bin) · [200 MHz 位流](physical/compact/qwen35_native64_16k.bit.gz) · [匹配固件](physical/compact/network_loader.elf.gz) · [产物 SHA-256](physical/compact/build_complete.json)
+实验使用的 7,300 字节紧凑运行计划和配套的位流、固件均已归档。构建产物解压后可按构建清单复核。权重分片可从相同的 block80 源文件按上述命令复现。[运行计划](plan.bin) · [200 MHz 位流 0x51333566](../../../BITSTREAMS.md) · [匹配固件](physical/compact/network_loader.elf.gz) · [产物 SHA-256](physical/compact/build_complete.json)
 
 单独准备 Vivado 2024.1 构建目录使用 `python3 z19/vivado/qwen35_native16k/prepare.py --compact-int4 "$OUT/build"`。独立的构建目录中包含 PL 设计、A53 固件和两者的 SHA-256 清单。[构建回执](build_receipt.json) · [时序检查](timing.md)

@@ -17,9 +17,8 @@ ATTENTION = (
     'QwenKvCacheFp32', 'QwenProjectedFull4',
 )
 RUNNER_SHA = {
-    'qwen35_board_runner.h': '9042cf2e5209012cf4974727090e83e9ae2a8486fc3946e9473c48bfb977813a',
-    'qwen35_network_loader.c': '9e306876ac4d50b811773d476de0821991b054577bc71d088217eb2a6be41037',
-    'network_phy.c': '498e08fd4cf146364ec901e15ef834c5fbe78853ab0fd1198ea49e94c3cfca34',
+    'qwen35_board_runner.h': '0060afd4dd28b5e6e51625843a57a4f804d88e6fc19914e4a3509449a4dc0f8c',
+    'qwen35_network_loader.c': '87ce36403ae147c27c49a2eee47be5c514dc140ef231262ebea8f270fe1a828f',
 }
 
 

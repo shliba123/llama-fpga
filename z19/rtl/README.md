@@ -2,10 +2,14 @@
 
 These SystemVerilog modules form the new Qwen3.5 Z19 platform. The older
 Qwen3-0.6B runtime is preserved as a separate rollback bundle.
-The current path uses original weights expanded exactly to FP32 and a new
-row-major FP32 weight ABI. It is a correctness bring-up path, not the existing
-INT4 transport or a final throughput result. Original revision:
+The original FP32 bring-up used weights expanded exactly to FP32 and a
+row-major FP32 weight ABI. The modules and tests described below cover
+that bring-up. Original revision:
 `2fc06364715b967f1860aea9cf38778875588b17`.
+
+The shared SystemVerilog modules are in the [INT4 source directory](../reports/20261105/qwen35_int4/source_018).
+For the current 16K design, run `python3 z19/vivado/qwen35_native16k/prepare.py --compact-int4 /tmp/qwen35-build`
+from the repository root with a new output directory. Its `rtl/` contains the complete compact design.
 
 ## Connected modules
 

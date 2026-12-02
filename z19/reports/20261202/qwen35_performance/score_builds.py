@@ -9,11 +9,19 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ARCHIVED = HERE.parents[1] / '20261125/qwen35_16k/physical'
+COMPACT = HERE.parent / 'qwen35_compact_int4'
+DEFAULT_ASSETS = HERE.parents[2] / 'release-assets'
+IMAGES = {
+    'original':  (ARCHIVED / 'platform', '0x51333563'),
+    'candidate': (HERE / 'physical/candidate', '0x51333564'),
+    'state':     (HERE / 'physical/state', '0x51333565'),
+    'compact':   (COMPACT / 'physical/compact', '0x51333566'),
+}
 
 
-def signoff(name):
+def signoff(name, assets=DEFAULT_ASSETS):
     old = name == 'original'
-    root = ARCHIVED / 'platform' if old else HERE / 'physical' / name
+    root, image = IMAGES[name]
 
     def report(kind):
         p = root / ('native16k_' + kind + '.rpt')
@@ -42,11 +50,19 @@ def signoff(name):
     else:
         products = json.loads((root / 'build_complete.json').read_text())
     for file, sha in products.items():
-        if old:
-            raw = ((ARCHIVED / 'runner' if file.endswith('.elf') else root) / file).read_bytes()
+        if file.endswith('.bit'):
+            path = assets / f'qwen35-z19-{image}.bit.gz'
+            if not path.is_file():
+                raise FileNotFoundError(f'Missing release attachment {path}. Supply its directory with --assets.')
+            raw = gzip.decompress(path.read_bytes())
+        elif old:
+            path = ARCHIVED / 'runner' / file
+            raw = path.read_bytes()
         else:
-            raw = gzip.decompress((root / (file + '.gz')).read_bytes())
-        assert hashlib.sha256(raw).hexdigest() == sha
+            path = root / (file + '.gz')
+            raw = gzip.decompress(path.read_bytes())
+        if hashlib.sha256(raw).hexdigest() != sha:
+            raise ValueError(f'SHA-256 mismatch for {path}')
     return dict(pl_MHz=200, worst_setup_ns=float(wns), worst_hold_ns=float(whs),
                 routed_nets=counts['fully routed nets'], routing_errors=0, drc=dict(drc),
                 resources=resources, sha256=products)
@@ -55,11 +71,17 @@ def signoff(name):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--partial', action='store_true')
+    p.add_argument('--assets', type=Path, default=DEFAULT_ASSETS,
+                   help='directory containing the four qwen35-z19-*.bit.gz release files')
     args = p.parse_args()
     result = {}
-    for name in ('original', 'candidate', 'state'):
-        if args.partial and name != 'original' and not (HERE / 'physical' / name / 'network_loader.elf.gz').exists():
-            continue
-        result[name] = signoff(name)
-    (HERE / 'whole_design.json').write_text(json.dumps(result, indent=2) + '\n')
+    for name, (root, image) in IMAGES.items():
+        if args.partial and name != 'original':
+            if not (root / 'network_loader.elf.gz').exists() or not (args.assets / f'qwen35-z19-{image}.bit.gz').exists():
+                continue
+        result[name] = signoff(name, args.assets)
+    if 'compact' in result:
+        (COMPACT / 'whole_design.json').write_text(json.dumps(result['compact'], indent=2) + '\n')
+    performance = {name: data for name, data in result.items() if name != 'compact'}
+    (HERE / 'whole_design.json').write_text(json.dumps(performance, indent=2) + '\n')
     print([(k, v['worst_setup_ns'], v['worst_hold_ns'], v['resources']['Total LUTs']) for k, v in result.items()])

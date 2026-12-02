@@ -210,26 +210,26 @@
  endmodule
 --- a/runner/qwen35_board_runner.h
 +++ b/runner/qwen35_board_runner.h
-@@ -34,7 +34,7 @@
+@@ -29,7 +29,7 @@
      runner_plan_ready=0;runner_cache_ready=0;
      if(bytes<100)return -1;
      uint32_t magic=runner_read_u32(&p);
 -    if(magic!=0x35350404 || Xil_In32(CSR+4)!=0x51333563U)return -1;
 +    if(magic!=0x35350405 || Xil_In32(CSR+4)!=0x51333563U)return -1;
-     runner_int4=1;runner_dma=1;
      if(runner_read_u32(&p)!=Z19_MAX_TOKENS || runner_read_u32(&p)!=24)return -1;
      uint64_t next_state[2], state_end[2];
-@@ -117,18 +117,21 @@
+     for(unsigned c=0;c<2;c++){
+@@ -105,7 +105,8 @@
  static void runner_stream(unsigned kind,unsigned index,uint32_t data){Xil_Out32(CSR+0x10,index);Xil_Out32(CSR+0x20+4*kind,data);}
  static void runner_base(unsigned slot,unsigned core,uint64_t base){Xil_Out32(CSR+0x110+16*slot+8*core,(uint32_t)base);Xil_Out32(CSR+0x114+16*slot+8*core,(uint32_t)(base>>32));}
  static uint32_t runner_float_bits(float v){uint32_t bits;memcpy(&bits,&v,4);return bits;}
+-enum { runner_embedding_bytes = 8*80 };
 +/* Eight INT4 groups per embedding row, in two 272-byte packets. */
 +enum { runner_packet_bytes = 16 + 4*64, runner_embedding_bytes = 2*runner_packet_bytes };
  static uint64_t runner_embedding_address(unsigned token){
      unsigned row=token%124160;
-     return runner_embedding[token/124160]+(runner_int4?
--        (uint64_t)(row&1)*39731200+(uint64_t)(row>>1)*640:(uint64_t)row*4096);
-+        ((uint64_t)(row&1)*(124160/2)+(row>>1))*runner_embedding_bytes:(uint64_t)row*4096);
+     uint64_t striped_row = (uint64_t)(row & 1) * (124160 / 2) + (row >> 1);
+@@ -113,11 +114,12 @@
  }
  static int runner_embedding_decode(const uint8_t *row){
      for(unsigned g=0;g<8;g++){
@@ -245,15 +245,3 @@
              int code=nibble>=8?(int)nibble-16:(int)nibble;
              if(code==-8)return -1;
              runner_hidden[128*g+i]=runner_float_bits((float)code*scale);
-@@ -187,9 +190,9 @@
-         if(!runner_cache_ready)runner_cache_constants();
-         unsigned token=runner_position<runner_input_count?runner_input[runner_position]:runner_tokens[runner_generated-1];
-         uint64_t address=runner_embedding_address(token);
--        if(!model_range(address,runner_int4?640:4096)){runner_error=3;runner_phase=5;return;}
-+        if(!model_range(address,runner_int4?runner_embedding_bytes:4096)){runner_error=3;runner_phase=5;return;}
-         if(runner_int4){
--            uint8_t row[640]; native_copy(row,address,sizeof row);
-+            uint8_t row[runner_embedding_bytes]; native_copy(row,address,sizeof row);
-             if(runner_embedding_decode(row)){runner_error=3;runner_phase=5;return;}
-         }else memcpy(runner_hidden,(const void *)(uintptr_t)address,4096);
-         runner_layer_index=0;runner_phase=1;break;

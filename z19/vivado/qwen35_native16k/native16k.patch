@@ -60,16 +60,16 @@
  wire [15:0] c_arlen;
 --- a/runner/qwen35_network_loader.c
 +++ b/runner/qwen35_network_loader.c
-@@ -27,7 +27,7 @@
- #endif
+@@ -10,7 +10,7 @@
+ #include "xtime_l.h"
  #define Z19_CTRL_BASE 0x500000000ULL
  #define Z19_PS_BASE 0x800000000ULL
 -#define Z19_MAX_TOKENS 1024U
 +#define Z19_MAX_TOKENS 16384U
  
- #define MAGIC_REQUEST 0x5a194e51U
- #define MAGIC_RESPONSE 0x5a194e52U
-@@ -69,7 +69,7 @@
+ #define MAX_CHUNK (1U << 20)
+ #define CSR Z19_CTRL_BASE
+@@ -38,7 +38,7 @@
  static int model_range(uint64_t address, uint32_t bytes) {
      uint64_t end = address + bytes;
      if (!bytes || bytes > MAX_CHUNK || end < address) return 0;
@@ -78,7 +78,7 @@
      return (address >= Z19_PS_BASE && end <= Z19_PS_BASE + span) ||
             (address >= 0x880000000ULL && end <= 0x880000000ULL + span);
  }
-@@ -314,7 +314,7 @@
+@@ -189,7 +189,7 @@
      xil_printf("\r\nQwen3.5 board runner starting\r\n");
      /* Serialize CPU model accesses as in the successful OCM single-reader test.
       * Code, control, tables and stack are OCM; large software buffers stay cached. */
@@ -89,9 +89,9 @@
      }
 --- a/runner/qwen35_board_runner.h
 +++ b/runner/qwen35_board_runner.h
-@@ -14,8 +14,13 @@
- static uint32_t runner_constants[520000];
- static const uint32_t *runner_cached_final_norm;
+@@ -9,8 +9,13 @@
+ static struct runner_layer runner_layers[24];
+ static uint64_t runner_embedding[2],runner_final_norm;
  static unsigned runner_cache_ready;
 -static uint32_t runner_hidden[1024],runner_input[1024],runner_tokens[1024],runner_logits[1024];
 -static uint64_t runner_times[1024];
@@ -102,20 +102,16 @@
 +static uint32_t runner_tokens[Z19_MAX_TOKENS] RUNNER_DDR;
 +static uint32_t runner_logits[Z19_MAX_TOKENS] RUNNER_DDR;
 +static uint64_t runner_times[Z19_MAX_TOKENS] RUNNER_DDR;
- static unsigned runner_plan_ready,runner_done,runner_error,runner_int4,runner_dma;
+ static unsigned runner_plan_ready,runner_done,runner_error;
  static unsigned runner_position,runner_layer_index,runner_input_count,runner_max_new,runner_generated,runner_phase;
  #ifdef QWEN_PROFILE_RUNNER
-@@ -29,14 +34,16 @@
+@@ -24,11 +29,15 @@
      runner_plan_ready=0;runner_cache_ready=0;
      if(bytes<100)return -1;
      uint32_t magic=runner_read_u32(&p);
--    if(magic!=0x35350402 && magic!=0x35350403)return -1;
--    runner_int4=magic==0x35350403;
--    uint32_t identity=Xil_In32(CSR+4);runner_dma=identity==0x51333533U;
--    if(!runner_int4 || !runner_dma)return -1;
+-    if(magic!=0x35350403 || Xil_In32(CSR+4)!=0x51333533U)return -1;
 -    if(runner_read_u32(&p)!=1024 || runner_read_u32(&p)!=24)return -1;
 +    if(magic!=0x35350404 || Xil_In32(CSR+4)!=0x51333563U)return -1;
-+    runner_int4=1;runner_dma=1;
 +    if(runner_read_u32(&p)!=Z19_MAX_TOKENS || runner_read_u32(&p)!=24)return -1;
 +    uint64_t next_state[2], state_end[2];
      for(unsigned c=0;c<2;c++){
@@ -128,7 +124,7 @@
      }
      for(unsigned c=0;c<2;c++){runner_embedding[c]=runner_read_u64(&p);if(!model_range(runner_embedding[c],4096))return -1;}
      runner_final_norm=runner_read_u64(&p);if(!model_range(runner_final_norm,4096))return -1;
-@@ -50,6 +57,13 @@
+@@ -42,6 +51,13 @@
              if((v->bases[s][c]&255) || !model_range(v->bases[s][c],256))return -1;
          }
          for(unsigned c=0;c<2;c++){
@@ -142,7 +138,7 @@
              if(end-p<4)return -1;
              v->nparams[c]=runner_read_u32(&p);if(v->nparams[c]!=(v->full?2U:4U))return -1;
              for(unsigned n=0;n<v->nparams[c];n++){
-@@ -60,13 +74,13 @@
+@@ -52,13 +68,13 @@
              }
          }
      }
@@ -158,7 +154,7 @@
      volatile const uint64_t *source=(void *)(address & ~(uintptr_t)7);
      unsigned skip=address & 7;
      unsigned char *dst=destination;
-@@ -125,9 +139,16 @@
+@@ -112,9 +128,16 @@
  static int runner_start(const void *data,unsigned bytes){
      const uint8_t *p=data;
      if(!runner_plan_ready || runner_active || bytes<12 || (Xil_In32(CSR)&9)!=8)return -1;

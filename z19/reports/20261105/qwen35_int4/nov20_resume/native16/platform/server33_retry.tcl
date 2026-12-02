@@ -41,16 +41,6 @@ jtag targets [lindex $devices 0]
 puts "JTAG_FREQ [jtag frequency 15000000]"
 set seq 0
 proc u64 {addr} {return [expr {[read32 $addr] | ([read32 [expr {$addr+4}]]<<32)}]}
-proc ddr_quiescent {} {
- set begin [clock milliseconds]
- while {1} {
-  set ports [read32 0xfd0703fc]
-  set cam [read32 0xfd070308]
-  if {$ports==0 && ($cam&0x36000000)==0x36000000} {return}
-  if {[clock milliseconds]-$begin>2000} {error "DDR not quiescent before upload CRC"}
-  after 1
- }
-}
 proc command {op addr length} {
  global seq
  incr seq
@@ -79,18 +69,12 @@ proc serve {sock ip port} {
    if {[string length $header]!=24} {error "Short header"}
    binary scan $header iiiiw magic op clientseq len addr
    if {($magic&0xffffffff)!=0x5a194e51 || $len<0} {error "Invalid header"}
-   if {$op ni {0 3 4 8 9 10 11}} {error "Preloaded lane48 runner command unsupported"}
+   if {$op ni {0 3 4 8 9 10 11}} {error "Unsupported JTAG runner command"}
    if {$op==8 || $op==9} {
-    if {$len<=0 || $len>1048576 || ($op!=1 && $len>65536)} {error "Bad payload length"}
+    if {$len<=0 || $len>65536} {error "Bad payload length"}
     set data [exact $sock $len]
-    if {$op==1} {
-     if {$addr<0x800000000 || $addr+$len>0x900000000 || ($addr&3) || ($len&3)} {error "Invalid upload address"}
-     if {[read32 0x500000000]&1 || ([lindex [command 10 0 0] 1]&1)} {error "Busy runner"}
-     set destination $addr
-    } else {set destination 0xfffe0000}
     set f [open $out/request_payload.bin wb];fconfigure $f -translation binary;puts -nonewline $f $data;close $f
-    mwr -force -bypass-cache-sync -bin -file $out/request_payload.bin $destination [expr {($len+3)/4}]
-    if {$op==1} {ddr_quiescent}
+    mwr -force -bypass-cache-sync -bin -file $out/request_payload.bin 0xfffe0000 [expr {($len+3)/4}]
    }
    lassign [command $op $addr $len] status value count
    puts -nonewline $sock [binary format iiiiw 0x5a194e52 $status $clientseq $value $count]

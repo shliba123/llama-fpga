@@ -15,7 +15,7 @@ symbols = {parts[3]: (int(parts[0], 16), int(parts[1], 16))
            for line in lines.splitlines() if len(parts := line.split()) == 4}
 ranges = []
 for name, size in [('runner_input', 65536), ('runner_tokens', 65536), ('runner_logits', 65536),
-                   ('runner_times', 131072), ('runner_constants', 2080000)]:
+                   ('runner_times', 131072)]:
     address, actual = symbols[name]
     if actual != size or address < 0x100000 or address + size > 0x8000000:
         raise RuntimeError(f'Unexpected DDR placement for {name}')
@@ -23,6 +23,9 @@ for name, size in [('runner_input', 65536), ('runner_tokens', 65536), ('runner_l
 ranges.sort()
 if any(end > start for (_, end), (start, _) in zip(ranges, ranges[1:])):
     raise RuntimeError('DDR sections overlap')
+address, size = symbols['native_small_parameters']
+if size != 18 * 2 * 2 * 8 * 4 or not (0xfffc0000 <= address and address + size <= 0xfffe0000):
+    raise RuntimeError('Small parameter cache outside OCM or wrong size')
 if not 0xfffc0000 <= symbols['main'][0] < 0xfffe0000:
     raise RuntimeError('Firmware outside OCM')
 elf = HERE / 'network_loader.elf'

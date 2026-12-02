@@ -1,9 +1,0 @@
-{
-  "directory": "/home/monkey/qwen35_z19_nov20/dec02_kv_prefetch_d229bb681229/post_sampling",
-  "pid": 259963,
-  "sources": {
-    "sample_firmware.py": "cfb7a085b9ac62264afd8b95e4932ac6f62fc7f92b5349801cea60822fcce3a0",
-    "board_ab.py": "8178634cb1a1053bc30fedfd767a495ae44ac24f774a30fb57ebdb39d169167f",
-    "qwen35_generate.py": "559c5999b898c62dae1a1bc36dbcdd1ab2c2011a6152fdbe9acfa98fee5cbfe4"
-  }
-}
