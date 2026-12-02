@@ -42,9 +42,9 @@ def decode_fit(records):
                 decode_tokens_per_second=len(p) / delta.sum())
 
 
-def prefill_fit():
+def prefill_fit(board=BOARD):
     samples = []
-    for line in (BOARD / 'prefill_progress.log').read_text().splitlines():
+    for line in (board / 'prefill_progress.log').read_text().splitlines():
         if line.startswith('PREFILL_SAMPLE '):
             time_ms, active, position, _, _, error = map(int, line.split()[1:])
             assert active and not error
@@ -56,7 +56,7 @@ def prefill_fit():
     # of position-dependent step times instead of amplifying that timing error.
     x = np.column_stack([dp, dp * (p[1:] + p[:-1] + 1) / 2])
     info = fit(x, np.diff(ts))
-    final = load(BOARD / 'prefill_16384.json')
+    final = load(board / 'prefill_16384.json')
     return dict(**info, first_position=int(p[0]), last_position=int(p[-1]),
                 terminal_sample_input_per_sec=dp[-1] / (ts[-1] - ts[-2]),
                 full_prefill_sec=final['first_token_seconds'],

@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import struct
 
-from analyze_board import decode_fit, intervals
+from analyze_board import decode_fit, intervals, prefill_fit
 
 HERE = Path(__file__).resolve().parent
 REPORTS = HERE.parents[1]
@@ -84,6 +84,8 @@ def summary(partial):
                 item[group] = pool([rows[name] for name in members])
         if all(name in timing for name in REASONING):
             item['reasoning_position_fit'] = decode_fit([timing[name] for name in REASONING])
+        if FULL in rows and (root / 'prefill_progress.log').exists():
+            item['prefill_position_fit'] = prefill_fit(root)
         result[variant] = item
     return result
 
