@@ -2,6 +2,19 @@
 
 基线使用 MIT 编辑版的双核 W4A16 权重、16,384 个上下文位置和 200 MHz 的 PL 时钟，镜像 ID 为 `0x51333563`。两项改动分别针对长上下文的 K/V 读取和短解码的线性注意力状态读取。模型、量化格式和算术归约顺序相同。[11 月 25 日实板报告](../../20261125/qwen35_16k/RESULTS.md) · [编辑版权重分片](../../20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json)
 
+## 同一块 Z19 实测的改进
+
+| 实板用例 | 原镜像 | K/V 双缓冲 | 再加线性状态并发读 |
+|---|---:|---:|---:|
+| 短提示，解码 token/s | 7.13 | 7.22 | 7.83 |
+| 三道推理题，解码 token/s | 5.59 | 6.42 | 6.90 |
+| 1,025 个输入，首 token 用时 | 144.28 s | 128.26 s | 117.20 s |
+| 1,025 个输入后，解码 token/s | 5.16 | 6.16 | 6.61 |
+
+原镜像的短提示和 1,025 输入于 12 月 2 日同板复测。三道推理题的原镜像计时取自 11 月 25 日同一块板的完整记录。三次短提示共 9 个解码间隔。三道题从第一个输出之后计时，共 4,277 个间隔。合并版短解码吞吐提升 **9.8%**，三题解码提升 **23.5%**，1,025 输入后的解码提升 **27.9%**。两个新镜像都答对三题，各自 4,280 个生成 ID 全部匹配软件，每个所选 token 的 FP32 logit 都与原实板记录逐位相同。[逐项核对和计时](board_comparison.json) · [原镜像本次实测](physical/original) · [K/V 版](physical/candidate) · [合并版](physical/state)
+
+原镜像、只改 K/V、两项合并的三题解码分别用 **765.63、666.08、619.87 s**。对同一批位置拟合，仅改 K/V 时，每多一个历史位置的增量从 **54.99 降到 24.69 µs**。加入线性状态并发读后，增量为 **24.70 µs**，同时每步固定耗时从 **136.95 降到 126.14 ms**。三版拟合的单步均方根误差均小于 0.22 ms。这两项板上变化分别对应历史 K/V 扫描和 18 层线性注意力读取递归状态。[三版板上时间戳拟合](board_comparison.json)
+
 ## 原镜像的实板计时
 
 - 对 4,293 个板上解码间隔拟合，处理绝对位置 `p` 的时间约为 **137.17 ms + 0.05499 ms × p**。实测位置为 40 至 1,585，拟合均方根误差为 0.179 ms。三份独立的推理记录各自得到的斜率在每位置 54.97 至 55.02 µs 之间。原来的 7.12 token/s 来自短提示后的 9 个解码间隔。三道推理题的 5.59 token/s 来自 4,277 个间隔，第一项输出随提示预填充完成。[板上计时拟合](board_fit.json) · [原始解码时间戳](../../20261125/qwen35_16k/physical/qualification/board)
@@ -88,6 +101,6 @@ python3 "$report/audit_weight_padding.py" "$weights_dir"
 
 首次装载完成 31 个 4 MiB 数据块的写入与独立校验后，JTAG 服务停止响应。重新连接后读出的板卡 DNA、DDR 配置、时钟和空闲镜像均相同。第二次装载完成 core0 全部分片并越过第一次停住的地址。读取 core1 的 `0x462B9000` 时，FTDI 报告 USB bulk read 失败。此次共完成 81 个逻辑块的字节核对。错误发生后再次读出正确的板卡身份和 DDR 状态。后续流程改为 10 MHz JTAG、每次传输 256 KiB，逐块保存独立回读的原始字节，按地址拼接后与两个发布分片的 SHA-256 对照。[首次中断](physical/preload_interrupted_01.log) · [第二次的 USB 错误](physical/preload_interrupted_02.log) · [中断后板卡状态](physical/probe_after_second.log) · [分块回读程序](preload_parts.tcl)
 
-13:59 将每核的 57 个物理读回文件按地址拼接，计算两份完整分片的 SHA-256，得到 `41af84df…b5bedea2` 与 `39861d84…4a3c41cc`，合计 472,166,400 字节均匹配 MIT 编辑权重。Linux 内核也记录了错误时同一 USB 序列号的断开与重新枚举。每次重配 PL 后，四段编辑权重都要再次验明 SHA-256。[完整权重回读](physical/preload.log) · [USB 内核记录](physical/jtag_usb_events.log) · [原镜像回读](physical/reload_51333563.log) · [K/V 镜像回读](physical/reload_51333564.log)
+13:59 将每核的 57 个物理读回文件按地址拼接，计算两份完整分片的 SHA-256，得到 `41af84df…b5bedea2` 与 `39861d84…4a3c41cc`，合计 472,166,400 字节均匹配 MIT 编辑权重。Linux 内核也记录了错误时同一 USB 序列号的断开与重新枚举。每次重配 PL 后，四段编辑权重都要再次验明 SHA-256。[完整权重回读](physical/preload.log) · [USB 内核记录](physical/jtag_usb_events.log) · [原镜像首次回读](physical/initial_51333563.log) · [K/V 镜像回读](physical/reload_51333564.log)
 
-同日实板重跑原版，三次短提示合并为 **7.132 token/s**。只改 K/V 为 **7.221 token/s**，分别包含 9 个解码间隔。1,025-token 提示的首 token 从 **144.28 s 降到 128.26 s**，随后 7 个解码间隔从 **5.163 提高到 6.163 token/s**。两版的 8 个输出均与软件相同，所选 token 的 FP32 logit 与 11 月原实板记录逐位相同。[实板对照汇总](board_comparison.json) · [同日原版记录](physical/original/real_prompt_1025.json) · [K/V 版记录](physical/candidate/real_prompt_1025.json)
+三版 1,025 输入后的 8 个生成 ID 与软件一致，所选 token 的 FP32 logit 与 11 月原实板记录逐位相同。[同日原版记录](physical/original/real_prompt_1025.json) · [K/V 版记录](physical/candidate/real_prompt_1025.json) · [合并版记录](physical/state/real_prompt_1025.json)

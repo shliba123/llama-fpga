@@ -1,4 +1,6 @@
 [
   "resume-weights",
-  "original"
+  "original",
+  "candidate",
+  "restore"
 ]
