@@ -50,5 +50,31 @@
       "network_loader.elf": "b98a4470f01577c016e6fdd2ba211e4f85f72166b9f2a740a637a1546e6f6b72",
       "qwen35_native64_16k.bit": "1cba70ed74202666d6eb164899e82c4be9e2f8078ddb83f99c898879215be5bd"
     }
+  },
+  "state": {
+    "pl_MHz": 200,
+    "worst_setup_ns": 0.024,
+    "worst_hold_ns": 0.01,
+    "routed_nets": 418323,
+    "routing_errors": 0,
+    "drc": {
+      "Warning": 176,
+      "Advisory": 464
+    },
+    "resources": {
+      "Total LUTs": 277089,
+      "Logic LUTs": 236954,
+      "LUTRAMs": 19920,
+      "SRLs": 20215,
+      "FFs": 256809,
+      "RAMB36": 630,
+      "RAMB18": 28,
+      "URAM": 0,
+      "DSP Blocks": 658
+    },
+    "sha256": {
+      "network_loader.elf": "573c3c70c369ed3b89ef6d58e70e0781cb78d9e32e17607e9a784d825a15b7f5",
+      "qwen35_native64_16k.bit": "00131c571fe6c722f9850489af7f5a06d3afa318709b36c4f52b97e91be0dd37"
+    }
   }
 }
