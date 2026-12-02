@@ -7,7 +7,7 @@ from inference_network import Connection
 PLANS = {
     0x35350402: (1024, (0x51333501,)),
     0x35350403: (1024, (0x51333502, 0x51333503, 0x51333533)),
-    0x35350404: (16384, (0x51333563,)),
+    0x35350404: (16384, (0x51333563, 0x51333564, 0x51333565)),
 }
 
 def prompt_payload(ids, limit, capacity):

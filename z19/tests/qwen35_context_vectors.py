@@ -19,11 +19,24 @@ def make(directory, length):
         query[head, head] = 16
         keys[index, head] = 14 + head
         values[index] = ((lane * (2 * head + 1) + head * 7) % 31 - 15) / 16
+    write_attention(directory, query, keys, values, np.zeros_like(query))
+
+
+def make_dense(directory, length):
+    directory.mkdir(parents=True, exist_ok=True)
+    rng = np.random.RandomState(3526)
+    def samples(shape):
+        return rng.uniform(-0.75, 0.75, shape).astype(np.float32)
+    write_attention(directory, samples((4, 256)), samples((length, 256)),
+                    samples((length, 256)), samples((4, 256)))
+
+
+def write_attention(directory, query, keys, values, gate):
+    length = len(keys)
     scores = query.astype(np.float64) @ keys.T / 16
     exp = np.exp(scores - scores.max(axis=1, keepdims=True))
     probabilities = exp / exp.sum(axis=1, keepdims=True)
     raw = probabilities @ values
-    gate = np.zeros_like(raw)
     def write(name, count, arrays):
         with (directory / name).open('wb') as out:
             out.write(struct.pack('<I', count))
@@ -31,7 +44,7 @@ def make(directory, length):
                 out.write(np.asarray(array, dtype='<f4').tobytes())
     write('dot.bin', length, (query, keys, scores.T))
     write('value.bin', length, (probabilities.T, values, raw))
-    write('gate.bin', 1024, (raw, gate, raw * 0.5))
+    write('gate.bin', 1024, (raw, gate, raw / (1 + np.exp(-gate.astype(np.float64)))))
 
 
 if __name__ == '__main__':

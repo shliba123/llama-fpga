@@ -12,7 +12,10 @@
 #define Z19_MAX_TOKENS 16384U
 #define COUNTS_PER_SECOND 33333332ULL
 typedef uint64_t XTime;
-static unsigned image = 0x51333563U, runner_active, mode, stream_index, rope_count;
+#ifndef TEST_IMAGE_ID
+#define TEST_IMAGE_ID 0x51333563U
+#endif
+static unsigned image = TEST_IMAGE_ID, runner_active, mode, stream_index, rope_count;
 static uint64_t ticks;
 static unsigned expected_position;
 static void XTime_GetTime(XTime *out) { *out = ++ticks; }
@@ -58,7 +61,7 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < bytes; i++) assert(runner_load_plan(plan,i) < 0);
     image = 0x51333533;
     assert(runner_load_plan(plan,bytes) < 0);
-    image = 0x51333563;
+    image = TEST_IMAGE_ID;
     assert(runner_load_plan(plan,bytes) == 0);
     /* First layer slot 5 begins after the header, norms and five base pairs. */
     unsigned offset = 100 + 20 + 5 * 16;

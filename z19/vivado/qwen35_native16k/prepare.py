@@ -33,7 +33,7 @@ def verified_copy(source, destination, expected):
     shutil.copyfile(source, destination)
 
 
-def prepare(destination):
+def prepare(destination, prefetch_kv=False, prefetch_state=False):
     destination = destination.resolve()
     if destination.exists():
         raise FileExistsError(f'Build directory already exists: {destination}')
@@ -69,6 +69,25 @@ def prepare(destination):
         shutil.copyfile(HERE / 'build_runner.py', work / 'runner/build_runner.py')
         shutil.copyfile(BASE / 'platform/server33_retry.tcl', work / 'runner/server_base.tcl')
         shutil.copyfile(HERE / 'build.py', work / 'build.py')
+        if prefetch_state:
+            shutil.copyfile(HERE / 'prefetch/QwenLinearStateDma.sv', work / 'rtl/QwenLinearStateDma.sv')
+            for name in ('QwenDeltaTile.sv', 'QwenLinearLayer8.sv'):
+                path = work / 'rtl' / name
+                source = path.read_text()
+                if source.count('QwenStateDmaWide ') != 1:
+                    raise ValueError(f'Unexpected state DMA instances in {name}')
+                path.write_text(source.replace('QwenStateDmaWide ', 'QwenLinearStateDma '))
+        if prefetch_kv or prefetch_state:
+            image = '51333565' if prefetch_state else '51333564'
+            shutil.copyfile(HERE / 'prefetch/QwenKvCacheFp32.sv', work / 'rtl/QwenKvCacheFp32.sv')
+            for name, old_id in [('rtl/QwenComputeHost.sv', '51333563'),
+                                 ('runner/qwen35_board_runner.h', '51333563'),
+                                 ('runner/server_base.tcl', '51333533')]:
+                path = work / name
+                source = path.read_text()
+                if source.count(old_id) != 1:
+                    raise ValueError(f'Unexpected original image ID in {name}')
+                path.write_text(source.replace(old_id, image))
         files = {str(p.relative_to(work)): digest(p) for p in sorted(work.rglob('*')) if p.is_file()}
         (work / 'sources.json').write_text(json.dumps(files, indent=2)+'\n')
         work.rename(destination)
@@ -77,4 +96,7 @@ def prepare(destination):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    prepare(parser.parse_args().directory)
+    parser.add_argument('--prefetch-kv', action='store_true', help='Stage the overlapping K/V reader (image 0x51333564)')
+    parser.add_argument('--prefetch-state', action='store_true', help='Also queue linear-state reads (image 0x51333565)')
+    args = parser.parse_args()
+    prepare(args.directory, args.prefetch_kv, args.prefetch_state)

@@ -1,5 +1,6 @@
 """Check the 16K firmware ABI, complete platform address path and cached attention."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -24,9 +25,9 @@ def run(args, log):
     return log.read_text()
 
 
-def validate(temp):
+def validate(temp, prefetch_kv=False, prefetch_state=False):
     system = temp/'system'
-    prepare(system)
+    prepare(system, prefetch_kv=prefetch_kv, prefetch_state=prefetch_state)
     src = system/'rtl'
     manifest = json.loads((Z19/'reports/20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json').read_text())
     plans = {n: build_plan(manifest,n) for n in (1024,16384)}
@@ -54,7 +55,8 @@ def validate(temp):
     (temp/'qwen35_board_runner.h').write_text(runner)
     loader=(system/'runner/qwen35_network_loader.c').read_text()
     (temp/'model_range.h').write_text(loader[loader.index('static int model_range'):loader.index('static uint32_t crc32_memory')])
-    run(['cc','-O2','-I',temp,TESTS/'qwen35_16k_runner.c','-o',temp/'test_runner','-lm'],temp/'cc.log')
+    image_id = '0x51333565U' if prefetch_state else ('0x51333564U' if prefetch_kv else '0x51333563U')
+    run(['cc','-O2',f'-DTEST_IMAGE_ID={image_id}','-I',temp,TESTS/'qwen35_16k_runner.c','-o',temp/'test_runner','-lm'],temp/'cc.log')
     print(run([temp/'test_runner',temp/'plan16384.bin',temp/'prompt.bin'],temp/'runner.log'),end='')
 
     (temp/'math.cpp').write_text(f'#include "{TESTS / "qwen35_fp_test_math.h"}"\n')
@@ -76,10 +78,15 @@ def validate(temp):
 
 
 if __name__=='__main__':
-    if len(sys.argv)>1:
-        target=Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path, nargs='?')
+    parser.add_argument('--prefetch-kv', action='store_true')
+    parser.add_argument('--prefetch-state', action='store_true')
+    args = parser.parse_args()
+    if args.directory:
+        target=args.directory.resolve()
         target.mkdir(parents=True,exist_ok=False)
-        validate(target)
+        validate(target, args.prefetch_kv, args.prefetch_state)
     else:
         with tempfile.TemporaryDirectory() as directory:
-            validate(Path(directory))
+            validate(Path(directory), args.prefetch_kv, args.prefetch_state)
