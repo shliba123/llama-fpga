@@ -37,6 +37,16 @@
         "read_bytes": 517756928,
         "write_bytes": 20668416
       }
+    ],
+    "16383": [
+      {
+        "cycles_before": 204098367,
+        "cycles_after": 103438335,
+        "speedup": 1.9731404899353804,
+        "saved_ms": 503.30016,
+        "read_bytes": 895244288,
+        "write_bytes": 20668416
+      }
     ]
   },
   "state_queue_over_kv": {
@@ -67,6 +77,26 @@
         "read_bytes": 494163968,
         "write_bytes": 20668416
       }
+    ],
+    "1023": [
+      {
+        "cycles_before": 25471047,
+        "cycles_after": 23027035,
+        "speedup": 1.1061366346123154,
+        "saved_ms": 12.22006,
+        "read_bytes": 517756928,
+        "write_bytes": 20668416
+      }
+    ],
+    "16383": [
+      {
+        "cycles_before": 103438335,
+        "cycles_after": 100997043,
+        "speedup": 1.0241719156074698,
+        "saved_ms": 12.20646,
+        "read_bytes": 895244288,
+        "write_bytes": 20668416
+      }
     ]
   },
   "optimistic_state_latency": [
@@ -81,5 +111,7 @@
   ],
   "warm_position1_total_axi_bytes": 513308672,
   "warm_position1_ideal_ddr_token_s": 18.7021971839977,
-  "required_GBps_for_30_single_stream_tokens": 15.39926016
+  "required_GBps_for_30_single_stream_tokens": 15.39926016,
+  "max_bytes_per_token_at_30": 320000000.0,
+  "minimum_payload_reduction_for_30": 0.3765934272000766
 }

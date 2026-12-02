@@ -1,0 +1,19 @@
+{
+  "revision": "d1671a178705bcab7644806d23c535517f35723b",
+  "verified_shards": [
+    "41af84df33678a2d84cd1a0f568d15d34e63c65d5fe597fcc1652e55b5bedea2",
+    "39861d84b0d9129f7023465d06edf59a9cf0a0076dffaa557bac70c04a3c41cc"
+  ],
+  "all_dense_bytes_restored_exactly": true,
+  "dense_tensors": 386,
+  "groups": 5874176,
+  "current_dense_bytes": 469934080,
+  "compact_dense_bytes": 399443968,
+  "compact_dense_bytes_aligned_each_row_to_16": 399837184,
+  "current_total_axi_bytes": 513308672,
+  "zero_padding_bytes_per_decode": 70490112,
+  "compact_total_bytes_if_other_transfers_unchanged": 442818560,
+  "row_aligned_total_bytes_if_other_transfers_unchanged": 443211776,
+  "ideal_compact_short_tokens_per_sec": 21.67930811210804,
+  "ideal_row_aligned_short_tokens_per_sec": 21.66007430271889
+}

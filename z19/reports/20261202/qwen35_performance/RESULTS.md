@@ -37,6 +37,20 @@
 
 使用 MIT 实际权重做两步正常生成时，三版的 token 和所选 logit 的 32 位位模式逐步相同。第二步已建立递归状态。原版、只改 K/V、再加状态并发读分别用 **20,290,907、20,282,367、17,840,851 拍**，两项合计提升此步吞吐 **13.7%**。第一步清空状态并跳过历史递归状态读取，状态并发读对这一步没有额外收益。[实际权重状态并发读记录](profile_state_astra.json) · [三版逐项对比](comparison.json)
 
+第 1,024 个位置加入两项改动后，整步耗时为 **115.14 ms**，相对原版 158.80 ms 的吞吐提升 **37.9%**。第 16,384 个位置在零初始状态下单独运行一整步，原版、只改 K/V、再加状态并发读分别为 **1,020.49、517.19 和 504.99 ms**，两项合计吞吐达到原版的 **2.02 倍**。三种 RTL 的分阶段读写字节数、输出 token 和所选 logit 位模式完全相同。[1,024 位置记录](profile_state_1023.json) · [16,384 位置原版](profile_original_16383.json) · [K/V 双缓冲](profile_candidate_16383.json) · [再加状态并发读](profile_state_16383.json)
+
+两项改动后的末端单步仍有 **83.2%** 的周期花在六个全注意力层。K 和 V 各通过一个 32 位接口送往计算单元，每个已就绪的核每拍接收一个历史分量。两个核合计最多每秒接收 1.6 GB 的历史 K/V，末端 384 MiB 的 K/V 即使连续送入也需要 **251.66 ms**。要进一步缩短长输入的耗时，可以让计算单元同时处理多个分量或多个历史位置。点积与注意力加权求和的 FP32 归约顺序会影响结果，需继续用实际权重核对。[注意力单元接口](../../../rtl/QwenFullAttentionCore4.sv)
+
+在当前 DDR 配置下，单个请求达到 30 token/s 的每步总流量预算是 **320 MB**。即使 DDR 连续满速工作，相比短解码已观察到的 513.31 MB 也至少要减少 **37.7%**。第 16,384 个位置的整步实测 RTL 计数为 895,244,288 字节读、20,668,416 字节写，仅这项流量就把 9.6 GB/s 下的理论上限降到 **10.48 token/s**。短解码中，MLP 与词表输出权重每步共计 324.08 MB，超过整个 30 token/s 的流量预算。若要求单个请求达到这一速度，需要一起考虑权重流量和独立内存带宽。[权重分项](board_fit.json) · [末端读写计数](profile_state_16383.json)
+
+## 权重布局还能减少多少流量
+
+两个 SHA-256 匹配的真实 MIT 分片共含 386 个密集矩阵、5,874,176 个 INT4 分组。每组有 4 字节 FP32 缩放系数、12 字节零填充和 64 字节权重码。逐组移除填充、补回零后，全部 469,934,080 字节逐字节匹配。保留缩放系数和权重码可以把密集矩阵压到 **399,443,968 字节**，理论上每个输出少读 **70.49 MB**。若每个矩阵行都独立按 16 字节对齐，密集矩阵为 399,837,184 字节。[实际分片扫描和假设流量](weight_padding.json) · [扫描程序](audit_weight_padding.py)
+
+保留其他读写，按行对齐方案对应短解码 **443.21 MB/token**，9.6 GB/s 下的上限约 **21.66 token/s**。这是已核对的文件格式推算，两版候选镜像仍使用原 80 字节分组。要兑现这项收益，需要同步修改分片导出、地址步长和密集矩阵读取器，并在 128 位总线上连续取数。当前读取器每组接收一个独立的 16 字节头，其余四拍是权重码。[现有分片导出](../../../tools/qwen35_int4_weights.py) · [现有密集矩阵计算单元](../../../rtl/QwenDenseInt4x32.sv)
+
+还有一项与外部 DDR 带宽独立的开销。每次解码，A53 从 24 层各读回 1,024 个 FP32 隐藏分量，随后把同一份数据写给下一层或词表输出。每个分量的发送需要一次索引写和一次数据写。24 次传递合计产生 **24,576 次 AXI-Lite 读和 49,152 次写**。在 PL 内直接转送这 4 KiB 的层间向量，可以省去这些访问。计数来自固件的正常推理循环，计算其实际节省时间还需要单独的板上对照。[固件中的层间读写](../../../bringup/qwen35_board_runner.h)
+
 ## 复现方法
 
 以下命令从仓库根目录运行。Python 需要 NumPy，编译使用 C 编译器和 Verilator。图可通过本目录的 `plot.py` 和 Matplotlib 重新生成。两个实际权重分片由计时工具对照分片清单逐个校验 SHA-256。
@@ -52,10 +66,14 @@ python3 z19/tests/test_qwen35_state_dma.py "$work/state"
 python3 z19/tests/measure_qwen35_attention.py "$work" "$work/attention_cycles.json"
 for variant in original candidate state; do
     python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-63.json"
+    for position in 1023 16383; do
+        python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-$position.json" --built --position "$position"
+    done
     python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-astra.json" --built --position 0 --weights "$weights_dir"
 done
 python3 "$report/analyze_board.py"
 python3 "$report/compare_profiles.py"
+python3 "$report/audit_weight_padding.py" "$weights_dir"
 ```
 
 运行实际权重对照时，`weights_dir` 为包含两个 MIT 编辑版 `core*.int4.bin` 的目录。独立模块的 Vivado 检查可在空目录运行 `vivado -mode batch -source cache_ooc.tcl -tclargs <staged-rtl>`，指定本仓库中的 Tcl 和对应的已准备 RTL 目录。[模块布线 Tcl](../../../vivado/qwen35_native16k/prefetch/cache_ooc.tcl)
