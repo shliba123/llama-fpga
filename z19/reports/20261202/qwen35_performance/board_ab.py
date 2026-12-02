@@ -91,6 +91,35 @@ def prepare(work):
     (work / 'weights_ready').write_text(time.strftime('%Y-%m-%dT%H:%M:%S%z') + '\n')
 
 
+def resume_weights(work):
+    if listening() or (work / 'weights_ready').exists():
+        raise RuntimeError('RAM is already in service')
+    old = verified(QUAL / 'preload.tcl', '8422abfc73e4a44204a04755d3e6a2bd22adc0ebd12314a1fbccf769382c5d6b')
+    prefix, marker, _ = old.read_text().partition('set chunk_bytes ')
+    if not marker or 'EXTENDED_PHYSICAL_WINDOWS_PASS' not in prefix:
+        raise RuntimeError('Unexpected archived preload script')
+    script = work / 'preload_parts.tcl'
+    script.write_text(prefix + (SOURCE / 'preload_parts.tcl').read_text())
+    log = work / 'preload.log'
+    if log.exists():
+        raise RuntimeError('Preserve the previous preload.log before resuming')
+    with log.open('w') as stream:
+        proc = subprocess.Popen([XSCT, script], cwd=work, stdout=stream, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, start_new_session=True)
+        while proc.poll() is None:
+            time.sleep(3)
+            if time.time() - log.stat().st_mtime > 150 and proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGTERM)
+                proc.wait(timeout=8)
+                raise TimeoutError('JTAG preload stopped reporting transfer progress')
+        if proc.returncode:
+            raise RuntimeError(f'JTAG preload returned {proc.returncode}')
+    text = log.read_text()
+    if text.count('WEIGHT_VERIFIED core=') != 114 or 'MIT_16K_PRELOAD_VERIFIED bytes=472166400' not in text.splitlines():
+        raise RuntimeError('Incomplete physical weight verification')
+    (work / 'weights_ready').write_text(time.strftime('%Y-%m-%dT%H:%M:%S%z') + '\n')
+
+
 def stop_ours(work, identity):
     if board_id() != identity:
         raise RuntimeError('Unexpected resident image')
@@ -197,7 +226,7 @@ def test(work, identity, variant, full16k):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path, help='independent candidate build directory on monkey')
-    parser.add_argument('action', choices=('prepare', 'original', 'candidate', 'state', 'restore', 'restore-state'))
+    parser.add_argument('action', choices=('prepare', 'resume-weights', 'original', 'candidate', 'state', 'restore', 'restore-state'))
     parser.add_argument('--full16k', action='store_true')
     parser.add_argument('--session', type=Path, help='reuse verified board weights and a service started by this experiment')
     args = parser.parse_args()
@@ -207,6 +236,8 @@ if __name__ == '__main__':
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.action == 'prepare':
             prepare(work)
+        elif args.action == 'resume-weights':
+            resume_weights(work)
         else:
             target, previous = {
                 'original': (0x51333563, 0x51333503), 'candidate': (0x51333564, 0x51333563),

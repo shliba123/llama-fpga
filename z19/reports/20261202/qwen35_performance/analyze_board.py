@@ -14,13 +14,17 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def decoded(name):
-    raw = load(BOARD / (name + '.json'))
-    assert raw['image_identity'] == 0x51333563
+def intervals(raw):
     times = np.array(raw['token_timestamps_seconds'])
     delta = np.diff(times)
     position = np.arange(len(delta)) + len(raw['input_ids'])
     return position, delta
+
+
+def decoded(name):
+    raw = load(BOARD / (name + '.json'))
+    assert raw['image_identity'] == 0x51333563
+    return intervals(raw)
 
 
 def fit(x, y):
