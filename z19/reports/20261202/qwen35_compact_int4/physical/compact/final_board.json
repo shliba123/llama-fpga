@@ -1,0 +1,8 @@
+{
+  "image": "0x51333566",
+  "capacity": 16384,
+  "flags": 2,
+  "outputs": 1,
+  "runner_active": false,
+  "runner_error": false
+}

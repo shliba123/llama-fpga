@@ -16,6 +16,8 @@
 
 三道推理题分别输出 1,341、1,395、1,544 个 token，最终答案为 1048、60、162。合并 4,277 个解码间隔，旧版耗时 619.87 秒，新版耗时 562.19 秒，速度由 6.900 提升至 7.608 token/s（+10.26%）。全部 4,280 个 token 与独立 W4 软件参考一致，在每一步选中 token 的 FP32 分数上，与旧 FPGA 的差异数为零。1,025-token 输入的首个输出由 117.20 秒降到 107.16 秒，随后解码由 6.606 提高到 7.239 token/s。[三题和长提示的原始结果](physical/compact) · [独立软件参考](../../20261125/qwen35_16k/physical/qualification/cpu)
 
+完整输入 16,384 个 token 后，新版在 4,955.05 秒给出 token 256，与独立 W4 软件一致。选中 token 的 FP32 分数为 25.563133239746094，与旧 FPGA 逐位一致。旧版同一输入耗时 5,108.12 秒，这次缩短 153.07 秒（3.00%）。直接向固件发送 16,385 个输入时，返回拒绝状态 1。[16K 实板输出](physical/compact/prefill_16384.json) · [输入越界响应](physical/compact/overflow.json) · [全部对照与计时](comparison.json)
+
 两个紧凑分片共 402,087,936 字节，通过 JTAG 逐块写入并从板上独立回读。第二片的传输中断后，重连了该板独占的 JTAG 服务，从已校验的块续传。两片回读所得 SHA-256 均与本地分片一致。重载 PL 后再次读取第 15 和第 19 层的四处编辑权重，内容一致。[DDR 回读](physical/compact/preload.log.gz) · [PL 重载与权重校验](physical/compact/reload.log.gz)
 
 ## RTL 测量
@@ -40,5 +42,7 @@ python3 z19/tests/test_qwen35_context16k.py \
 python3 z19/tests/qwen35_profile/measure.py "$OUT/check" "$OUT/profile.json" \
   --position 0 --delay 64 --weights "$OUT/weights"
 ```
+
+实验使用的 7,300 字节紧凑运行计划和配套的位流、固件均已归档。构建产物解压后可按构建清单复核。权重分片可从相同的 block80 源文件按上述命令复现。[运行计划](plan.bin) · [200 MHz 位流](physical/compact/qwen35_native64_16k.bit.gz) · [匹配固件](physical/compact/network_loader.elf.gz) · [产物 SHA-256](physical/compact/build_complete.json)
 
 单独准备 Vivado 2024.1 构建目录使用 `python3 z19/vivado/qwen35_native16k/prepare.py --compact-int4 "$OUT/build"`。独立的构建目录中包含 PL 设计、A53 固件和两者的 SHA-256 清单。[构建回执](build_receipt.json) · [时序检查](timing.md)
