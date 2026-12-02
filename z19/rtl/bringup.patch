@@ -1,0 +1,374 @@
+--- a/rtl/QwenComputeHost.sv
++++ b/rtl/QwenComputeHost.sv
+@@ -78,10 +78,7 @@
+ wire [255:0] h_x_rdata;
+ wire [1:0] h_x_rlast;
+ wire [3:0] h_x_rresp;
+-wire [95:0] decoder_detail;
+- logic [31:0] interface_detail;
+- logic [127:0] diagnostic_pipe;
+- wire [2047:0] cfg;wire start,busy,sv,sr;wire [1:0] sk;wire [19:0] si;wire [31:0] sd;
++wire [2047:0] cfg;wire start,busy,sv,sr;wire [1:0] sk;wire [19:0] si;wire [31:0] sd;
+  wire head=cfg[0];wire dr,dd,de,hr,hd,he,dvr,dnr,dpr,hvr,hgr;
+  wire dov,hov;wire [9:0] doi;wire [31:0] dod,hol;wire [17:0] hot;
+  wire dma_mode=HOST_DMA && INT4 && cfg[3];
+@@ -104,9 +101,9 @@
+  assign p_arburst='0;
+  assign p_rready='0;
+  end endgenerate
+- QwenHostControl #(.IDENTITY(INT4 ? (HOST_DMA ? 32'h51333533 : 32'h51333502) : 32'h51333501)) control(.clk(clk),.reset(reset),
++ QwenHostControl #(.IDENTITY(INT4 ? (HOST_DMA ? 32'h51333503 : 32'h51333502) : 32'h51333501)) control(.clk(clk),.reset(reset),
+ .awvalid(s_awvalid),.awready(s_awready),.awaddr(s_awaddr),.wvalid(s_wvalid),.wready(s_wready),.wdata(s_wdata),.wstrb(s_wstrb),.bvalid(s_bvalid),.bready(s_bready),.bresp(s_bresp),.arvalid(s_arvalid),.arready(s_arready),.araddr(s_araddr),.rvalid(s_rvalid),.rready(s_rready),.rdata(s_rdata),.rresp(s_rresp),
+- .diagnostic(diagnostic_pipe),.configuration(cfg),.start(start),.busy(busy),.engine_ready(dma_mode ? (dma_ready && dr && hr) : head ? hr : dr),
++ .configuration(cfg),.start(start),.busy(busy),.engine_ready(dma_mode ? (dma_ready && dr && hr) : head ? hr : dr),
+  .engine_done(dma_mode ? dma_done : head ? hd : dd),.engine_error(dma_mode ? dma_error : head ? he : de),
+  .stream_valid(cv),.stream_ready(cr),.stream_kind(ck),.stream_index(ci),.stream_data(cd),
+  .result_valid(dov && !head && !dma_mode),.result_index(doi),.result_data(dod),
+@@ -192,7 +189,7 @@
+  .vector_valid(sv && sk==0 && !head),.vector_ready(dvr),.vector_index(si[9:0]),.vector_data(sd),
+  .norm_valid(sv && sk==1),.norm_ready(dnr),.norm_post(si[10]),.norm_index(si[9:0]),.norm_data(sd),
+  .param_valid(sv && sk==2),.param_ready(dpr),.param_core(si[19]),.param_kind(si[18:16]),.param_index(si[14:0]),.param_data(sd),
+- .out_valid(dov),.out_ready(1'b1),.out_index(doi),.out_data(dod),.done(dd),.error(de),.error_detail(decoder_detail),
++ .out_valid(dov),.out_ready(1'b1),.out_index(doi),.out_data(dod),.done(dd),.error(de),
+ .arvalid(d_arvalid),
+ .arready(d_arready),
+ .araddr(d_araddr),
+@@ -251,17 +248,4 @@
+ assign d_x_rlast=!head ? x_rlast : 0;
+ assign h_x_rresp=head ? x_rresp : 0;
+ assign d_x_rresp=!head ? x_rresp : 0;
+- always_ff @(posedge clk) begin
+-  if(reset) begin interface_detail<=0;diagnostic_pipe<=0;end
+-  else begin
+-   diagnostic_pipe<={interface_detail,decoder_detail};
+-   if(rvalid[0] && rready[0] && rresp[1:0]!=0) interface_detail[0]<=1;
+-   if(rvalid[1] && rready[1] && rresp[3:2]!=0) interface_detail[1]<=1;
+-   if(x_rvalid[0] && x_rready[0] && x_rresp[1:0]!=0) interface_detail[2]<=1;
+-   if(x_rvalid[1] && x_rready[1] && x_rresp[3:2]!=0) interface_detail[3]<=1;
+-   if(p_rvalid && p_rready && p_rresp!=0) interface_detail[4]<=1;
+-   if(bvalid[0] && bready[0] && bresp[1:0]!=0) interface_detail[5]<=1;
+-   if(bvalid[1] && bready[1] && bresp[3:2]!=0) interface_detail[6]<=1;
+-  end
+- end
+ endmodule
+--- a/rtl/QwenDecoderLayerPair.sv
++++ b/rtl/QwenDecoderLayerPair.sv
+@@ -17,7 +17,7 @@
+  input logic vector_valid,output logic vector_ready,input logic [9:0] vector_index,input logic [31:0] vector_data,
+  input logic norm_valid,output logic norm_ready,input logic norm_post,input logic [9:0] norm_index,input logic [31:0] norm_data,
+  input logic param_valid,output logic param_ready,input logic param_core,input logic [2:0] param_kind,input logic [14:0] param_index,input logic [31:0] param_data,
+- output logic out_valid,input logic out_ready,output logic [9:0] out_index,output logic [31:0] out_data,output logic done,error,output logic [95:0] error_detail,
++ output logic out_valid,input logic out_ready,output logic [9:0] out_index,output logic [31:0] out_data,output logic done,error,
+  output logic [1:0] arvalid,
+  input logic [1:0] arready,
+  output logic [79:0] araddr,
+@@ -103,7 +103,6 @@
+  wire n_ready,n_input_ready,n_valid,n_done;wire [9:0] n_index;wire [31:0] n_data;
+  wire reduce_ready,reduce_valid;wire [9:0] reduce_index;wire [31:0] reduce_data;
+  wire [1:0] l_ready,f_ready,m_ready,l_vector_ready,f_vector_ready,m_vector_ready,l_param_ready,f_param_ready;
+- wire [31:0] linear_detail[0:1];
+  wire [1:0] l_valid,f_valid,m_valid,l_done,f_done,m_done,l_error,f_error,m_error;
+  wire [9:0] l_index[0:1],f_index[0:1],m_index[0:1];wire [31:0] l_data[0:1],f_data[0:1],m_data[0:1];
+  wire [1:0] attention_ready=saved_full ? f_ready : l_ready;
+@@ -273,7 +272,7 @@
+    .qkv_base(bases[0][c*40+:40]),.z_base(bases[1][c*40+:40]),.a_base(bases[2][c*40+:40]),.b_base(bases[3][c*40+:40]),.out_base(bases[4][c*40+:40]),.recurrent_base(bases[5][c*40+:40]),.convolution_base(bases[6][c*40+:40]),
+    .param_valid(param_valid && phase==IDLE && !start && !layer_full && param_core==1'(c)),.param_ready(l_param_ready[c]),.param_kind(param_kind),.param_index(param_index),.param_data(param_data),
+    .vector_valid(broadcast_valid && !post_norm && !saved_full),.vector_ready(l_vector_ready[c]),.vector_index(n_index),.vector_data(n_data),
+-   .out_valid(l_valid[c]),.out_ready(active_l && engine_pop),.out_index(l_index[c]),.out_data(l_data[c]),.done(l_done[c]),.error(l_error[c]),.error_detail(linear_detail[c]),
++   .out_valid(l_valid[c]),.out_ready(active_l && engine_pop),.out_index(l_index[c]),.out_data(l_data[c]),.done(l_done[c]),.error(l_error[c]),
+    .arvalid(l_arvalid[c*1+:1]),
+    .arready(l_arready[c*1+:1]),
+    .araddr(l_araddr[c*40+:40]),
+@@ -414,15 +413,4 @@
+ assign m_x_rresp=mlp_stage ? x_rresp : 0;
+ assign f_x_rresp=!mlp_stage && saved_full ? x_rresp : 0;
+ assign l_x_rresp=!mlp_stage && !saved_full ? x_rresp : 0;
+- always_ff @(posedge clk) begin
+-  if(reset) error_detail<=0;
+-  else begin
+-   error_detail[31:0]<=linear_detail[0];error_detail[63:32]<=linear_detail[1];
+-   error_detail[95:88]<=8'hd1;
+-   error_detail[65:64]<=error_detail[65:64]|(l_done & l_error);
+-   error_detail[67:66]<=error_detail[67:66]|(f_done & f_error);
+-   error_detail[69:68]<=error_detail[69:68]|(m_done & m_error);
+-   if(phase==REDUCE_READ && (&engine_valid) && (engine_index[0]!=join_index || engine_index[1]!=join_index)) error_detail[70]<=1;
+-  end
+- end
+ endmodule
+--- a/rtl/QwenDenseDmaInt4.sv
++++ b/rtl/QwenDenseDmaInt4.sv
+@@ -8,7 +8,6 @@
+  input logic [9:0] columns_minus_one,input logic [16:0] rows_minus_one,
+  input logic vector_valid,output logic vector_ready,input logic [11:0] vector_index,input logic [31:0] vector_data,
+  output logic out_valid,input logic out_ready,output logic [31:0] out_data,output logic [16:0] out_index,
+- output logic [31:0] error_detail,
+  output logic done,error,
+  output logic arvalid,input logic arready,output logic [39:0] araddr,
+  output logic [7:0] arlen,output logic [2:0] arsize,output logic [1:0] arburst,
+@@ -23,10 +22,6 @@
+  (* ram_style="block" *)logic [127:0] fifo[0:255];
+  logic [7:0] fw,fr;logic [8:0] count,reserved;
+  logic head_valid;logic [127:0] head_data;
+- logic [2:0] ingress_chunk;
+- logic ingress_header_valid;
+- logic [3:0] ingress_header_bad;
+- wire [31:0] core_detail;
+  wire core_ready,core_vector_ready,weight_ready,core_done,core_error,core_out_valid;
+  wire [25:0] next_beats=issue_left>16 ? 26'd16 : issue_left;
+  wire [40:0] end_address={1'b0,address}+({15'd0,total_beats}<<4)-41'd1;
+@@ -47,7 +42,7 @@
+  QwenDenseInt4x32 core(.clk(clk),.reset(reset || failed),.start(phase==CORE_START),.start_ready(core_ready),
+  .columns_minus_one(columns),.rows_minus_one(rows),.vector_valid(vector_valid && phase==IDLE),.vector_ready(core_vector_ready),.vector_index(vector_index),.vector_data(vector_data),
+  .weight_valid(head_valid && phase==ACTIVE && !failed),.weight_ready(weight_ready),.weight_data(head_data),
+- .out_valid(core_out_valid),.out_ready(out_ready || failed),.out_data(out_data),.out_index(out_index),.done(core_done),.error(core_error),.error_detail(core_detail));
++ .out_valid(core_out_valid),.out_ready(out_ready || failed),.out_data(out_data),.out_index(out_index),.done(core_done),.error(core_error));
+  always_ff @(posedge clk)begin
+   if(fifo_push)fifo[fw]<=rdata;
+   if(fifo_pop)head_data<=fifo[fr];
+@@ -96,26 +91,4 @@
+    endcase
+   end
+  end
+- // Observe accepted AXI data before FIFO storage. Registered partial checks
+- // avoid adding the wide header comparison to functional handshake logic.
+- always_ff @(posedge clk) begin
+-  if(reset) begin ingress_chunk<=0;ingress_header_valid<=0;ingress_header_bad<=0;end
+-  else begin
+-   ingress_header_valid<=fifo_push && ingress_chunk==0;
+-   ingress_header_bad<={rdata[127:96]!=0,rdata[95:64]!=0,rdata[63:32]!=0,
+-                       rdata[31] || rdata[30:23]==255};
+-   if(phase==CHECK) ingress_chunk<=0;
+-   else if(fifo_push) ingress_chunk<=ingress_chunk==4 ? 0 : ingress_chunk+1'b1;
+-  end
+- end
+- always_ff @(posedge clk) begin
+-  if(reset) error_detail<=0;
+-  else begin
+-   error_detail<=error_detail|core_detail;
+-   if(ingress_header_valid && (|ingress_header_bad)) error_detail[18]<=1;
+-   if(phase==CHECK && (address[7:0]!=0 || columns[4:0]!=31 || end_address[40])) error_detail[0]<=1;
+-   if(phase==ACTIVE && r_accept && rresp!=0) error_detail[1]<=1;
+-   if(phase==ACTIVE && r_accept && rlast!=receive_last) error_detail[2]<=1;
+-  end
+- end
+ endmodule
+--- a/rtl/QwenDenseDmaInt4Dual.sv
++++ b/rtl/QwenDenseDmaInt4Dual.sv
+@@ -6,7 +6,6 @@
+  input logic [9:0] columns_minus_one,input logic [16:0] rows_minus_one,
+  input logic vector_valid,output logic vector_ready,input logic [11:0] vector_index,input logic [31:0] vector_data,
+  output logic out_valid,input logic out_ready,output logic [31:0] out_data,output logic [16:0] out_index,
+- output logic [31:0] error_detail,
+  output logic done,error,
+  output logic [1:0] arvalid,input logic [1:0] arready,output logic [79:0] araddr,
+  output logic [15:0] arlen,output logic [5:0] arsize,output logic [3:0] arburst,
+@@ -16,7 +15,6 @@
+  phase_t phase;
+  logic [39:0] base,stride;logic [23:0] stripe_groups;
+  logic [9:0] columns;logic [16:0] rows;logic [17:0] received;logic [1:0] finished;
+- wire [31:0] child_detail[0:1];
+  wire [1:0] ready,vready,valid,child_done,child_error;wire [31:0] data[0:1];wire [16:0] index[0:1];
+  wire [1:0] completed=finished|child_done;
+  wire failed=error || (|(child_done & child_error));
+@@ -33,7 +31,7 @@
+    .base_address(base+(c==0 ? 40'd0 : stride)),.columns_minus_one(columns),.rows_minus_one({1'b0,rows[16:1]}),
+    .vector_valid(vector_valid && vector_ready),.vector_ready(vready[c]),.vector_index(vector_index),.vector_data(vector_data),
+    .out_valid(valid[c]),.out_ready(failed || (phase==RUN && selected==1'(c) && out_ready)),.out_data(data[c]),.out_index(index[c]),
+-   .done(child_done[c]),.error(child_error[c]),.error_detail(child_detail[c]),
++   .done(child_done[c]),.error(child_error[c]),
+    .arvalid(arvalid[c]),.arready(arready[c]),.araddr(araddr[c*40+:40]),.arlen(arlen[c*8+:8]),.arsize(arsize[c*3+:3]),.arburst(arburst[c*2+:2]),
+    .rvalid(rvalid[c]),.rready(rready[c]),.rdata(rdata[c*128+:128]),.rlast(rlast[c]),.rresp(rresp[c*2+:2]));
+  end endgenerate
+@@ -60,15 +58,4 @@
+    endcase
+   end
+  end
+- always_ff @(posedge clk) begin
+-  if(reset) error_detail<=0;
+-  else begin
+-   error_detail<=error_detail|child_detail[0]|child_detail[1];
+-   if(child_done[0] && child_error[0]) error_detail[16]<=1;
+-   if(child_done[1] && child_error[1]) error_detail[17]<=1;
+-   if(phase==CHECK && (base[7:0]!=0 || columns[4:0]!=31 || !rows[0] || end_address[40])) error_detail[6]<=1;
+-   if(phase==RUN && pop && index[selected]!={1'b0,received[16:1]}) error_detail[7]<=1;
+-   if(phase==RUN && (&completed) && !failed && received!=({1'b0,rows}+18'd1)) error_detail[8]<=1;
+-  end
+- end
+ endmodule
+--- a/rtl/QwenDenseInt4x32.sv
++++ b/rtl/QwenDenseInt4x32.sv
+@@ -8,7 +8,6 @@
+  input logic vector_valid,output logic vector_ready,input logic [11:0] vector_index,input logic [31:0] vector_data,
+  input logic weight_valid,output logic weight_ready,input logic [127:0] weight_data,
+  output logic out_valid,input logic out_ready,output logic [31:0] out_data,output logic [16:0] out_index,
+- output logic [31:0] error_detail,
+  output logic done,error
+ );
+  typedef enum logic [2:0] {IDLE,QREAD,QFEED,QWAIT,RUN,WAIT_RESULT} phase_t;
+@@ -106,13 +105,4 @@
+    endcase
+   end
+  end
+-// Diagnostic image only: local sticky event record, no functional feedback.
+- always_ff @(posedge clk) begin
+-  if(reset) error_detail<=0;
+-  else begin
+-   if(phase==IDLE && start && start_ready && columns_minus_one[4:0]!=31) error_detail[5]<=1;
+-   if(phase==QWAIT && quant_done && quant_error) error_detail[3]<=1;
+-   if(phase==RUN && accept && chunk==0 && bad_header) error_detail[4]<=1;
+-  end
+- end
+ endmodule
+--- a/rtl/QwenDenseSelect.sv
++++ b/rtl/QwenDenseSelect.sv
+@@ -6,7 +6,6 @@
+  input logic [9:0] columns_minus_one,input logic [16:0] rows_minus_one,
+  input logic vector_valid,output logic vector_ready,input logic [11:0] vector_index,input logic [31:0] vector_data,
+  output logic out_valid,input logic out_ready,output logic [31:0] out_data,output logic [16:0] out_index,
+- output logic [31:0] error_detail,
+  output logic done,error,
+  output logic arvalid,input logic arready,output logic [39:0] araddr,
+  output logic [7:0] arlen,output logic [2:0] arsize,output logic [1:0] arburst,
+@@ -27,7 +26,6 @@
+ generate if(INT4)begin:int4_path
+  QwenDenseDmaInt4Dual engine(.arvalid({x_arvalid,arvalid}),.arready({x_arready,arready}),.araddr({x_araddr,araddr}),.arlen({x_arlen,arlen}),.arsize({x_arsize,arsize}),.arburst({x_arburst,arburst}),.rvalid({x_rvalid,rvalid}),.rready({x_rready,rready}),.rdata({x_rdata,rdata}),.rlast({x_rlast,rlast}),.rresp({x_rresp,rresp}),.*);
+ end else begin:fp32_path
+- assign error_detail=0;
+  QwenDenseDmaFp32 engine(.*);
+  assign x_arvalid=0;
+  assign x_araddr=0;
+--- a/rtl/QwenHostControl.sv
++++ b/rtl/QwenHostControl.sv
+@@ -1,7 +1,7 @@
+ `timescale 1ns/1ps
+ // AXI-Lite host ABI v1. Full-width aligned accesses only; no software reset.
+ module QwenHostControl #(parameter [31:0] IDENTITY=32'h51333501)(
+- input logic clk,reset,input logic [127:0] diagnostic,
++ input logic clk,reset,
+  input logic awvalid,output logic awready,input logic [12:0] awaddr,
+  input logic wvalid,output logic wready,input logic [31:0] wdata,input logic [3:0] wstrb,
+  output logic bvalid,input logic bready,output logic [1:0] bresp,
+@@ -65,7 +65,6 @@
+     else if(read_address==8)rdata<={14'd0,saved_token};
+     else if(read_address==12)rdata<=saved_logit;
+     else if(read_address==13'h010)rdata<=index_reg;
+-    else if(read_address>=13'h030 && read_address<=13'h03c)rdata<=diagnostic[read_address[3:2]*32+:32];
+     else if(read_address>=13'h100 && read_address<13'h200)rdata<=configuration[read_address[7:2]*32+:32];
+     else if(read_address>=13'h1000)begin
+      if(busy || !done_flag || error_flag)rresp<=2;else rdata<=result_read;
+--- a/rtl/QwenPlatform.v
++++ b/rtl/QwenPlatform.v
+@@ -208,11 +208,6 @@
+ );
+ wire [1:0] c_arvalid;
+ wire [1:0] c_arready;
+-// Preserve burst offsets for the two validated low-DDR model windows.
+-function [39:0] native_ddr_address(input [39:0] logical_address);
+-    native_ddr_address = {9'b0, logical_address[31], ~logical_address[31],
+-                          1'b0, logical_address[27:0]};
+-endfunction
+ wire [79:0] c_araddr;
+ wire [15:0] c_arlen;
+ wire [5:0] c_arsize;
+@@ -261,7 +256,7 @@
+ QwenComputeHost #(.INT4(INT4),.HOST_DMA(HOST_DMA)) compute(.p_arvalid(c_p_arvalid),.p_arready(c_p_arready),.p_araddr(c_p_araddr),.p_arlen(c_p_arlen),.p_arsize(c_p_arsize),.p_arburst(c_p_arburst),.p_rvalid(c_p_rvalid),.p_rready(c_p_rready),.p_rdata(c_p_rdata),.p_rlast(c_p_rlast),.p_rresp(c_p_rresp),.x_arvalid(c_x_arvalid),.x_arready(c_x_arready),.x_araddr(c_x_araddr),.x_arlen(c_x_arlen),.x_arsize(c_x_arsize),.x_arburst(c_x_arburst),.x_rvalid(c_x_rvalid),.x_rready(c_x_rready),.x_rdata(c_x_rdata),.x_rlast(c_x_rlast),.x_rresp(c_x_rresp),.clk(clk),.reset(!resetn),.s_awvalid(s_awvalid),.s_awready(s_awready),.s_awaddr(s_awaddr),.s_wvalid(s_wvalid),.s_wready(s_wready),.s_wdata(s_wdata),.s_wstrb(s_wstrb),.s_bvalid(s_bvalid),.s_bready(s_bready),.s_bresp(s_bresp),.s_arvalid(s_arvalid),.s_arready(s_arready),.s_araddr(s_araddr),.s_rvalid(s_rvalid),.s_rready(s_rready),.s_rdata(s_rdata),.s_rresp(s_rresp),.arvalid(c_arvalid),.arready(c_arready),.araddr(c_araddr),.arlen(c_arlen),.arsize(c_arsize),.arburst(c_arburst),.rvalid(c_rvalid),.rready(c_rready),.rdata(c_rdata),.rlast(c_rlast),.rresp(c_rresp),.awvalid(c_awvalid),.awready(c_awready),.awaddr(c_awaddr),.awlen(c_awlen),.awsize(c_awsize),.awburst(c_awburst),.wvalid(c_wvalid),.wready(c_wready),.wdata(c_wdata),.wstrb(c_wstrb),.wlast(c_wlast),.bvalid(c_bvalid),.bready(c_bready),.bresp(c_bresp));
+ assign m0_awvalid=c_awvalid[0+:1];
+ assign c_awready[0+:1]=m0_awready;
+-assign m0_awaddr=(INT4 && HOST_DMA) ? native_ddr_address(c_awaddr[0+:40]) : c_awaddr[0+:40];
++assign m0_awaddr=c_awaddr[0+:40];
+ assign m0_awlen=c_awlen[0+:8];
+ assign m0_awsize=c_awsize[0+:3];
+ assign m0_awburst=c_awburst[0+:2];
+@@ -305,7 +300,7 @@
+ assign m3_bready=0;
+ assign m4_awvalid=c_awvalid[1+:1];
+ assign c_awready[1+:1]=m4_awready;
+-assign m4_awaddr=(INT4 && HOST_DMA) ? native_ddr_address(c_awaddr[40+:40]) : c_awaddr[40+:40];
++assign m4_awaddr=c_awaddr[40+:40];
+ assign m4_awlen=c_awlen[8+:8];
+ assign m4_awsize=c_awsize[3+:3];
+ assign m4_awburst=c_awburst[2+:2];
+@@ -336,7 +331,7 @@
+ generate if(INT4)begin:parallel_int4_reads
+ assign m0_arvalid=c_arvalid[0+:1];
+ assign c_arready[0+:1]=m0_arready;
+-assign m0_araddr=(INT4 && HOST_DMA) ? native_ddr_address(c_araddr[0+:40]) : c_araddr[0+:40];
++assign m0_araddr=c_araddr[0+:40];
+ assign m0_arlen=c_arlen[0+:8];
+ assign m0_arsize=c_arsize[0+:3];
+ assign m0_arburst=c_arburst[0+:2];
+@@ -347,7 +342,7 @@
+ assign c_rresp[0+:2]=m0_rresp;
+ assign m1_arvalid=c_x_arvalid[0+:1];
+ assign c_x_arready[0+:1]=m1_arready;
+-assign m1_araddr=(INT4 && HOST_DMA) ? native_ddr_address(c_x_araddr[0+:40]) : c_x_araddr[0+:40];
++assign m1_araddr=c_x_araddr[0+:40];
+ assign m1_arlen=c_x_arlen[0+:8];
+ assign m1_arsize=c_x_arsize[0+:3];
+ assign m1_arburst=c_x_arburst[0+:2];
+@@ -358,7 +353,7 @@
+ assign c_x_rresp[0+:2]=m1_rresp;
+ assign m4_arvalid=c_arvalid[1+:1];
+ assign c_arready[1+:1]=m4_arready;
+-assign m4_araddr=(INT4 && HOST_DMA) ? native_ddr_address(c_araddr[40+:40]) : c_araddr[40+:40];
++assign m4_araddr=c_araddr[40+:40];
+ assign m4_arlen=c_arlen[8+:8];
+ assign m4_arsize=c_arsize[3+:3];
+ assign m4_arburst=c_arburst[2+:2];
+@@ -369,7 +364,7 @@
+ assign c_rresp[2+:2]=m4_rresp;
+ assign m5_arvalid=c_x_arvalid[1+:1];
+ assign c_x_arready[1+:1]=m5_arready;
+-assign m5_araddr=(INT4 && HOST_DMA) ? native_ddr_address(c_x_araddr[40+:40]) : c_x_araddr[40+:40];
++assign m5_araddr=c_x_araddr[40+:40];
+ assign m5_arlen=c_x_arlen[8+:8];
+ assign m5_arsize=c_x_arsize[3+:3];
+ assign m5_arburst=c_x_arburst[2+:2];
+@@ -380,7 +375,7 @@
+ assign c_x_rresp[2+:2]=m5_rresp;
+ assign m2_arvalid=c_p_arvalid;
+ assign c_p_arready=m2_arready;
+-assign m2_araddr=(INT4 && HOST_DMA) ? native_ddr_address(c_p_araddr) : c_p_araddr;
++assign m2_araddr=c_p_araddr;
+ assign m2_arlen=c_p_arlen;
+ assign m2_arsize=c_p_arsize;
+ assign m2_arburst=c_p_arburst;
+--- a/rtl/QwenProjectedLinear8.sv
++++ b/rtl/QwenProjectedLinear8.sv
+@@ -7,7 +7,6 @@
+  input logic param_valid,output logic param_ready,input logic [2:0] param_kind,input logic [14:0] param_index,input logic [31:0] param_data,
+  input logic vector_valid,output logic vector_ready,input logic [9:0] vector_index,input logic [31:0] vector_data,
+  output logic out_valid,input logic out_ready,output logic [9:0] out_index,output logic [31:0] out_data,
+- output logic [31:0] error_detail,
+  output logic done,error,
+  output logic  arvalid,
+  input logic  arready,
+@@ -122,12 +121,11 @@
+  assign d_wstrb='0;
+  assign d_wlast='0;
+  assign d_bready='0;
+- wire [31:0] dense_detail;
+  QwenDenseSelect #(.INT4(INT4)) dense(.x_arvalid(x_arvalid),.x_arready(x_arready),.x_araddr(x_araddr),.x_arlen(x_arlen),.x_arsize(x_arsize),.x_arburst(x_arburst),.x_rvalid(x_rvalid),.x_rready(x_rready),.x_rdata(x_rdata),.x_rlast(x_rlast),.x_rresp(x_rresp),.clk(clk),.reset(reset),.start(phase==PROJ_START),.start_ready(dense_ready),.base_address(bases[projection]),
+   .columns_minus_one(10'd255),.rows_minus_one(projection==0 ? 17'd3071 : projection==2 || projection==3 ? 17'd7 : 17'd1023),
+   .vector_valid(phase==LOAD_SEND || vector_valid && phase==IDLE && !start),.vector_ready(dense_vector_ready),
+   .vector_index(phase==IDLE ? {2'd0,vector_index} : {2'd0,load_index}),.vector_data(phase==IDLE ? vector_data : vector_read),
+-  .out_valid(dense_valid),.out_ready(phase==PROJ_RUN && (projection==4 ? out_ready : linear_param_ready)),.out_index(dense_index),.out_data(dense_data),.done(dense_done),.error(dense_error),.error_detail(dense_detail),
++  .out_valid(dense_valid),.out_ready(phase==PROJ_RUN && (projection==4 ? out_ready : linear_param_ready)),.out_index(dense_index),.out_data(dense_data),.done(dense_done),.error(dense_error),
+  .arvalid(d_arvalid),
+  .arready(d_arready),
+  .araddr(d_araddr),
+@@ -194,14 +192,4 @@
+    endcase
+   end
+  end
+- always_ff @(posedge clk) begin
+-  if(reset) error_detail<=0;
+-  else begin
+-   error_detail<=error_detail|dense_detail;
+-   if(phase==PROJ_RUN && dense_done && dense_error && !error_detail[10]) begin
+-    error_detail[10]<=1;error_detail[13:11]<=projection;
+-   end
+-   if(phase==ATTN_RUN && linear_done && linear_error) error_detail[9]<=1;
+-  end
+- end
+ endmodule

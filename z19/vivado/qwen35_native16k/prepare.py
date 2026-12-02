@@ -32,7 +32,9 @@ def verified_copy(source, destination, expected):
     shutil.copyfile(source, destination)
 
 
-def prepare(destination, prefetch_kv=False, prefetch_state=False, compact_int4=False):
+def prepare(destination, prefetch_kv=False, prefetch_state=False, compact_int4=False, *, bringup_rtl=False):
+    if bringup_rtl and (prefetch_kv or prefetch_state or compact_int4):
+        raise ValueError('The bring-up RTL and native 16K image options are mutually exclusive')
     prefetch_state = prefetch_state or compact_int4
     destination = destination.resolve()
     if destination.exists():
@@ -40,14 +42,20 @@ def prepare(destination, prefetch_kv=False, prefetch_state=False, compact_int4=F
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         work = Path(temp) / 'project'
-        for directory in ('rtl', 'runner', 'board', 'platform'):
-            (work / directory).mkdir(parents=True)
+        (work / 'rtl').mkdir(parents=True)
         base_hashes = json.loads((BASE / 'platform/source_manifest.json').read_text())
         for name, expected in base_hashes.items():
             if Path(name).suffix in ('.sv', '.v'):
                 verified_copy(REPORT / 'source_018' / name, work / 'rtl' / name, expected)
         for name in ATTENTION:
             shutil.copyfile(Z19 / 'rtl' / (name + '.sv'), work / 'rtl' / (name + '.sv'))
+        if bringup_rtl:
+            subprocess.run(['patch', '-s', '-p1', '-i', str(Z19 / 'rtl/bringup.patch')],
+                           cwd=work, check=True)
+            work.rename(destination)
+            return
+        for directory in ('runner', 'board', 'platform'):
+            (work / directory).mkdir()
         for name, expected in RUNNER_SHA.items():
             verified_copy(BASE / 'runner030' / name, work / 'runner' / name, expected)
         subprocess.run(['patch', '-s', '-p1', '-i', str(HERE / 'native16k.patch')],
@@ -101,8 +109,9 @@ def prepare(destination, prefetch_kv=False, prefetch_state=False, compact_int4=F
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--bringup-rtl', action='store_true', help='Stage only the original Qwen3.5 bring-up RTL')
     parser.add_argument('--prefetch-kv', action='store_true', help='Stage the overlapping K/V reader (image 0x51333564)')
     parser.add_argument('--prefetch-state', action='store_true', help='Also queue linear-state reads (image 0x51333565)')
     parser.add_argument('--compact-int4', action='store_true', help='Stage the compact weight reader and both prefetch paths (image 0x51333566)')
     args = parser.parse_args()
-    prepare(args.directory, args.prefetch_kv, args.prefetch_state, args.compact_int4)
+    prepare(args.directory, args.prefetch_kv, args.prefetch_state, args.compact_int4, bringup_rtl=args.bringup_rtl)

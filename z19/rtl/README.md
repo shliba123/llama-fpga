@@ -1,15 +1,23 @@
 # Qwen3.5-0.8B RTL port
 
-These SystemVerilog modules form the new Qwen3.5 Z19 platform. The older
+This directory contains the Qwen3.5 attention RTL and the bring-up patch. The older
 Qwen3-0.6B runtime is preserved as a separate rollback bundle.
 The original FP32 bring-up used weights expanded exactly to FP32 and a
 row-major FP32 weight ABI. The modules and tests described below cover
 that bring-up. Original revision:
 `2fc06364715b967f1860aea9cf38778875588b17`.
 
-The shared SystemVerilog modules are in the [INT4 source directory](../reports/20261105/qwen35_int4/source_018).
-For the current 16K design, run `python3 z19/vivado/qwen35_native16k/prepare.py --compact-int4 /tmp/qwen35-build`
-from the repository root with a new output directory. Its `rtl/` contains the complete compact design.
+Stage a complete RTL directory from the repository root. Use a new output directory for each design.
+
+```sh
+python3 z19/vivado/qwen35_native16k/prepare.py --compact-int4 /tmp/qwen35-16k
+python3 z19/vivado/qwen35_native16k/prepare.py --bringup-rtl /tmp/qwen35-bringup
+```
+
+The first command stages the current 16K project. The second recreates the bring-up sources from
+commit `3957e97` in `/tmp/qwen35-bringup/rtl/`. Both use the [shared RTL](../reports/20261105/qwen35_int4/source_018)
+and the attention modules here. The [bring-up patch](bringup.patch) preserves the earlier DDR
+address mapping, image identity and diagnostics.
 
 ## Connected modules
 

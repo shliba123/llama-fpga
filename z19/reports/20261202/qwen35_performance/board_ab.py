@@ -203,7 +203,11 @@ def activate(work, build, previous, target):
     text = log.read_text()
     if text.count('RETAINED_EDIT ') != 4 or 'QWEN35_PL_RELOAD_PASS_ALL_A53_HALTED' not in text:
         raise RuntimeError('PL reconfiguration or weight retention failed')
-    server_log = work / f'server_{target:x}.log'
+    start_firmware(build, target, work / f'server_{target:x}.log')
+
+
+def start_firmware(build, target, server_log):
+    work = server_log.parent
     with server_log.open('w') as stream:
         proc = subprocess.Popen([XSCT, build / 'runner/server.tcl'], cwd=work, stdin=subprocess.DEVNULL,
                                 stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
@@ -219,14 +223,26 @@ def activate(work, build, previous, target):
     raise RuntimeError('Firmware service failed to start')
 
 
+def generate_case(result, input_ids, limit, plan, generator):
+    if not result.exists():
+        result.parent.mkdir(exist_ok=True)
+        inputs = result.with_suffix('.input')
+        inputs.write_text(json.dumps(input_ids))
+        command = [sys.executable, generator, '--host', '127.0.0.1',
+                   '--model', ROOT / 'nov24_astra_001/snapshot/model', '--plan-binary', plan,
+                   '--input-ids', inputs, '--max-new-tokens', str(limit), '--output', result, '--timeout', '14400']
+        env = dict(os.environ, PYTHONPATH=str(DRIVER), HF_HUB_OFFLINE='1')
+        with result.with_suffix('.log').open('w') as log:
+            subprocess.run(command, env=env, cwd=result.parent, stdout=log, stderr=subprocess.STDOUT, check=True)
+    return read(result)
+
+
 def test(work, identity, variant, full16k):
     sys.path.insert(0, str(QUAL))
     from board_acceptance import reject_overflow
     if board_id() != identity:
         raise RuntimeError('The requested variant is not active')
     out = work / variant
-    out.mkdir(exist_ok=True)
-    env = dict(os.environ, PYTHONPATH=str(DRIVER), HF_HUB_OFFLINE='1')
     cases = ['blue_before', 'blue_after', 'blue_final', 'real_prompt_1025']
     if variant in ('candidate', 'state'):
         cases += ['think_power_16k', 'think_stock_16k', 'think_area_16k']
@@ -234,17 +250,8 @@ def test(work, identity, variant, full16k):
             cases.append('prefill_16384')
     for name in cases:
         old = read(QUAL / 'board' / f'{name}.json')
-        path = out / (name + '.json')
-        if not path.exists():
-            limit = 8 if name.startswith('blue_') or name == 'real_prompt_1025' else 16385 - len(old['input_ids'])
-            inputs = out / (name + '.input')
-            inputs.write_text(json.dumps(old['input_ids']))
-            cmd = [sys.executable, GENERATOR, '--host', '127.0.0.1',
-                   '--model', ROOT / 'nov24_astra_001/snapshot/model', '--plan-binary', OLD / 'plan.bin',
-                   '--input-ids', inputs, '--max-new-tokens', str(limit), '--output', path, '--timeout', '14400']
-            with (out / (name + '.log')).open('w') as log:
-                subprocess.run(cmd, env=env, cwd=out, stdout=log, stderr=subprocess.STDOUT, check=True)
-        actual = read(path)
+        limit = 8 if name.startswith('blue_') or name == 'real_prompt_1025' else 16385 - len(old['input_ids'])
+        actual = generate_case(out / (name + '.json'), old['input_ids'], limit, OLD / 'plan.bin', GENERATOR)
         if actual['image_identity'] != identity or actual['input_ids'] != old['input_ids'] or actual['generated_ids'] != old['generated_ids']:
             raise RuntimeError(f'Token comparison failed in {name}')
         print(variant, name, len(actual['generated_ids']), actual['first_token_seconds'], actual['decode_tokens_per_second'], flush=True)

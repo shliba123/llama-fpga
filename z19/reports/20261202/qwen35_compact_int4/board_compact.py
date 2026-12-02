@@ -1,7 +1,6 @@
 """Qualify compact weights on the replacement Z19 using the existing JTAG loader."""
 import fcntl
 import hashlib
-import json
 import os
 from pathlib import Path
 import re
@@ -11,9 +10,14 @@ import subprocess
 import sys
 import time
 
+HERE = Path(__file__).resolve().parent
+if not (HERE / 'board_ab.py').is_file():
+    sys.path.insert(0, str(HERE.parent / 'qwen35_performance'))
 import board_ab as board
 
-HERE = Path(__file__).resolve().parent
+GENERATOR = HERE / 'qwen35_generate.py'
+if not GENERATOR.is_file():
+    GENERATOR = board.GENERATOR
 BUILD = HERE.parent
 WORK = board.ROOT / 'dec02_kv_prefetch_d229bb681229/physical_ab'
 PARENT = board.ROOT / 'dec02_state_prefetch_15b2eebefc80'
@@ -35,19 +39,8 @@ def run_case(name, compact):
         plan, identity, output = WEIGHTS / 'plan.bin', COMPACT_ID, HERE / 'compact'
     else:
         plan, identity, output = board.OLD / 'plan.bin', PARENT_ID, HERE / 'baseline'
-    output.mkdir(exist_ok=True)
-    result = output / (name + '.json')
-    if not result.exists():
-        ids = output / (name + '.input')
-        ids.write_text(json.dumps(reference['input_ids']))
-        limit = 8 if name in (*SHORT, 'real_prompt_1025') else 16385 - len(reference['input_ids'])
-        command = [sys.executable, HERE / 'qwen35_generate.py', '--host', '127.0.0.1',
-                   '--model', board.ROOT / 'nov24_astra_001/snapshot/model', '--plan-binary', plan,
-                   '--input-ids', ids, '--max-new-tokens', str(limit), '--output', result, '--timeout', '14400']
-        env = dict(os.environ, PYTHONPATH=str(board.DRIVER), HF_HUB_OFFLINE='1')
-        with (output / (name + '.log')).open('w') as log:
-            subprocess.run(command, cwd=output, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    actual = board.read(result)
+    limit = 8 if name in (*SHORT, 'real_prompt_1025') else 16385 - len(reference['input_ids'])
+    actual = board.generate_case(output / (name + '.json'), reference['input_ids'], limit, plan, GENERATOR)
     bits = lambda record: b''.join(struct.pack('<f', x) for x in record['logits'])
     if (actual['image_identity'] != identity or actual['input_ids'] != reference['input_ids'] or
         actual['generated_ids'] != reference['generated_ids'] or bits(actual) != bits(reference)):
@@ -145,20 +138,7 @@ def install():
     board.call(log,[board.XSCT,script,bit,products[bit.name]],600)
     if log.read_text().count('RETAINED_EDIT ')!=4 or 'QWEN35_PL_RELOAD_PASS_ALL_A53_HALTED' not in log.read_text():
         raise RuntimeError('Weight retention or PL load failed')
-    server_log=HERE/'server.log'
-    with server_log.open('w') as out:
-        proc=subprocess.Popen([board.XSCT,BUILD/'runner/server.tcl'],cwd=HERE,stdin=subprocess.DEVNULL,
-                              stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
-    board.save(HERE/'server.json',dict(pid=proc.pid,identity=COMPACT_ID))
-    for _ in range(120):
-        if 'JTAG_MAILBOX_SERVER_READY localhost:19019' in server_log.read_text().splitlines():
-            if board.board_id()==COMPACT_ID:
-                return
-            break
-        if proc.poll() is not None:
-            break
-        time.sleep(1)
-    raise RuntimeError('Compact inference service failed to start')
+    board.start_firmware(BUILD, COMPACT_ID, HERE / 'server.log')
 
 
 def test():
