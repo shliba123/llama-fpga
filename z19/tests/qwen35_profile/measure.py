@@ -1,6 +1,5 @@
 """Profile one native-16K decoder step with a bounded AXI service and optional verified MIT weights."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -12,6 +11,7 @@ Z19 = HERE.parents[1]
 WEIGHTS = Z19 / 'reports/20261105/qwen35_int4/nov24_astra/weights/shards_manifest.json'
 sys.path.insert(0, str(Z19 / 'tools'))
 from qwen35_compact_int4 import ABI as COMPACT_ABI
+from qwen35_reference import sha256
 
 
 def build(work):
@@ -53,11 +53,7 @@ def measure(work, position, delay, state_delay, output, weights):
             manifest = json.loads(WEIGHTS.read_text())
         for shard in manifest['cores']:
             path = weights / shard['file']
-            with path.open('rb') as stream:
-                digest = hashlib.sha256()
-                for block in iter(lambda: stream.read(1 << 20), b''):
-                    digest.update(block)
-            if digest.hexdigest() != shard['sha256']:
+            if sha256(path) != shard['sha256']:
                 raise ValueError(f'Edited-weight digest mismatch for {path}')
             command.append(path)
     raw = subprocess.check_output(command, text=True)

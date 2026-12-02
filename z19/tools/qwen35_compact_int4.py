@@ -1,11 +1,10 @@
 """Repack verified block80 dual-row shards without changing scale or weight bits."""
 import argparse
-import hashlib
 import json
 import tempfile
 from pathlib import Path
 
-from qwen35_weights import digest
+from qwen35_reference import sha256, stream_sha256
 
 ABI = 'qwen35_w4a16_dualrow_pack4_v1'
 DTYPE = 'int4_group128_pack4_dualrow'
@@ -117,26 +116,24 @@ def convert(manifest_path, source_dir, destination):
     with tempfile.TemporaryDirectory(dir=destination.parent) as stage:
         output = Path(stage) / 'compact'
         output.mkdir()
-        compact = dict(original, abi=ABI, cores=[], source_block80_manifest_sha256=digest(manifest_path),
+        compact = dict(original, abi=ABI, cores=[], source_block80_manifest_sha256=sha256(manifest_path),
                        groups_per_packet=4, header_bytes=16)
         del compact['block_bytes']
         for bank in original['cores']:
             if Path(bank['file']).name != bank['file']:
                 raise ValueError('Expected a shard filename')
             source = source_dir / bank['file']
-            if digest(source) != bank['sha256']:
+            if sha256(source) != bank['sha256']:
                 raise ValueError(f'Source SHA-256 mismatch for {source}')
             path = output / bank['file']
             with source.open('rb') as src, path.open('xb') as dst:
                 converted = convert_bank(src, dst, bank)
-            converted.update(sha256=digest(path), source_block80_sha256=bank['sha256'])
+            converted.update(sha256=sha256(path), source_block80_sha256=bank['sha256'])
             with path.open('rb') as src, tempfile.TemporaryFile(dir=stage) as restored:
                 rebuilt = convert_bank(src, restored, converted, restore=True)
                 restored.seek(0)
-                checksum = hashlib.sha256()
-                for chunk in iter(lambda: restored.read(1 << 20), b''):
-                    checksum.update(chunk)
-            if rebuilt['tensors'] != bank['tensors'] or rebuilt['bytes'] != bank['bytes'] or checksum.hexdigest() != bank['sha256']:
+                checksum = stream_sha256(restored)
+            if rebuilt['tensors'] != bank['tensors'] or rebuilt['bytes'] != bank['bytes'] or checksum != bank['sha256']:
                 raise ValueError(f'Lossless reconstruction failed for {source}')
             compact['cores'].append(converted)
         (output / 'manifest.json').write_text(json.dumps(compact, indent=2) + '\n')

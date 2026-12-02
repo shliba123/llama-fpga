@@ -3,33 +3,28 @@
 import argparse,json
 from pathlib import Path
 import torch
-from transformers import AutoTokenizer,Qwen3_5ForConditionalGeneration
-from qwen35_reference import sha256
+from qwen35_reference import REVISION, blue_prompt, load_text_model, prompt_ids, sha256, verify_snapshot
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-tokens',type=int);p.add_argument('--quantized',type=Path);p.add_argument('--activation16',action='store_true');p.add_argument('--rtl-dense',action='store_true');p.add_argument('--append-reference',type=Path);p.add_argument('--append-count',type=int,default=0);a=p.parse_args()
  if a.output.exists():raise ValueError('Preserve prior capture')
  torch.set_num_threads(8)
- pin=json.loads((a.snapshot/'model_files.json').read_text())
- assert pin['model']=='Qwen/Qwen3.5-0.8B' and pin['revision']=='2fc06364715b967f1860aea9cf38778875588b17'
- for name,meta in pin['files'].items():assert sha256(a.snapshot/'model'/name)==meta['sha256'],name
- model=Qwen3_5ForConditionalGeneration.from_pretrained(a.snapshot/'model',local_files_only=True,dtype=torch.float32,attn_implementation='eager').eval()
+ pin = verify_snapshot(a.snapshot, revision=REVISION)
+ model, tk = load_text_model(a.snapshot/'model', torch.float32)
  if a.quantized:
-  from qwen35_int4 import unpack_nibbles,dequantize_weight,activation_reference
+  from qwen35_int4 import (dequantize_weight, read_matrix, register_activation16,
+                           text_linears, text_matrices, unpack_nibbles)
   manifest=json.loads((a.quantized/'manifest.json').read_text())
   assert manifest['completed'] and manifest['revision']==pin['revision'] and manifest['group']==128
   matrices={m['name']:m for m in manifest['matrices']}
   with torch.no_grad():
-   for name,w in model.named_parameters():
-    if w.ndim!=2 or not ('language_model' in name or name=='lm_head.weight'):continue
-    meta=matrices[name];path=a.quantized/meta['file'];assert sha256(path)==meta['sha256']
-    d=torch.load(path,weights_only=True,map_location='cpu');assert d['shape']==list(w.shape)
+   for name, w in text_matrices(model):
+    d = read_matrix(a.quantized, matrices[name], w.shape)
     w.copy_(dequantize_weight(unpack_nibbles(d['packed']).reshape(w.shape[0],-1,128),d['scale']))
   if a.rtl_dense:
    if not a.activation16:raise ValueError('RTL dense requires A16')
    from qwen35_int4_dense_reference import dense_reference
-   for name,module in model.named_modules():
-    if not isinstance(module,torch.nn.Linear) or not ('language_model' in name or name=='lm_head'):continue
+   for name, module in text_linears(model):
     key=name+'.weight' if name!='lm_head' else 'model.language_model.embed_tokens.weight'
     meta=matrices[key];d=torch.load(a.quantized/meta['file'],weights_only=True,map_location='cpu')
     codes=unpack_nibbles(d['packed']).reshape(d['shape']);scales=d['scale']
@@ -37,13 +32,9 @@ def main():
     def forward(x,codes=codes,scales=scales,shards=shards):return dense_reference(x,codes,scales,shards)
     module.forward=forward
   elif a.activation16:
-   for name,module in model.named_modules():
-    if isinstance(module,torch.nn.Linear) and ('language_model' in name or name=='lm_head'):
-     module.register_forward_pre_hook(lambda m,args:(activation_reference(args[0]),*args[1:]))
+   register_activation16(model)
  elif a.activation16:raise ValueError('A16 capture requires explicit quantized weights')
- tk=AutoTokenizer.from_pretrained(a.snapshot/'model',local_files_only=True)
- ids=tk.apply_chat_template([dict(role='user',content=' '.join(['blue']*32)+'\nWhat is 2 + 2? Answer with only the number.')],enable_thinking=False,add_generation_prompt=True,return_tensors='pt')
- if not isinstance(ids,torch.Tensor):ids=ids['input_ids']
+ ids = prompt_ids(tk, blue_prompt(32))
  if a.prefix_tokens is not None:
   if not 1<=a.prefix_tokens<=ids.shape[1]:raise ValueError('Invalid prefix length')
   ids=ids[:,:a.prefix_tokens]

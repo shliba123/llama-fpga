@@ -91,6 +91,24 @@ def prepare(work):
     (work / 'weights_ready').write_text(time.strftime('%Y-%m-%dT%H:%M:%S%z') + '\n')
 
 
+def run_preload(script, log, idle_timeout):
+    with log.open('w') as stream:
+        proc = subprocess.Popen([XSCT, script], cwd=log.parent, stdout=stream, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, start_new_session=True)
+        while proc.poll() is None:
+            time.sleep(3)
+            if time.time() - log.stat().st_mtime > idle_timeout and proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGTERM)
+                try:
+                    proc.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    proc.wait()
+                stream.write('JTAG_PRELOAD_NO_PROGRESS\n')
+                break
+    return proc.returncode
+
+
 def resume_weights(work):
     if listening() or (work / 'weights_ready').exists():
         raise RuntimeError('RAM is already in service')
@@ -121,21 +139,7 @@ puts "JTAG_HZ $actual"''')
             while (work / f'preload_interrupted_{index:02}.log').exists():
                 index += 1
             log.rename(work / f'preload_interrupted_{index:02}.log')
-        with log.open('w') as stream:
-            proc = subprocess.Popen([XSCT, script], cwd=work, stdout=stream, stderr=subprocess.STDOUT,
-                                    stdin=subprocess.DEVNULL, start_new_session=True)
-            while proc.poll() is None:
-                time.sleep(3)
-                if time.time() - log.stat().st_mtime > 150 and proc.poll() is None:
-                    os.killpg(proc.pid, signal.SIGTERM)
-                    try:
-                        proc.wait(timeout=8)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                        proc.wait()
-                    stream.write('JTAG_PRELOAD_NO_PROGRESS\n')
-                    break
-        if proc.returncode == 0:
+        if run_preload(script, log, idle_timeout=150) == 0:
             break
         if attempt < 4:
             time.sleep(5)
@@ -177,9 +181,7 @@ disconnect
     call(work / 'halt_idle.log', [XSCT, tcl], 40)
 
 
-def activate(work, build, previous, target):
-    if not (work / 'weights_ready').exists():
-        raise RuntimeError('Verified weights required')
+def verified_image(build):
     bit = build / 'platform/qwen35_native64_16k.bit'
     elf = build / 'runner/network_loader.elf'
     products = read(build / 'build_complete.json')
@@ -187,6 +189,20 @@ def activate(work, build, previous, target):
     verified(elf, products[elf.name])
     if 'All user specified timing constraints are met.' not in (build / 'platform/native16k_routed_timing.rpt').read_text():
         raise RuntimeError('Full-system timing has not closed')
+    return bit, products[bit.name]
+
+
+def reload_image(script, bit, checksum, log):
+    call(log, [XSCT, script, bit, checksum], 600)
+    text = log.read_text()
+    if text.count('RETAINED_EDIT ') != 4 or 'QWEN35_PL_RELOAD_PASS_ALL_A53_HALTED' not in text:
+        raise RuntimeError('PL reconfiguration or weight retention failed')
+
+
+def activate(work, build, previous, target):
+    if not (work / 'weights_ready').exists():
+        raise RuntimeError('Verified weights required')
+    bit, checksum = verified_image(build)
     if listening():
         stop_ours(work, previous)
     elif previous != 0x51333503:
@@ -199,10 +215,7 @@ def activate(work, build, previous, target):
     script = work / f'reload_{target:x}.tcl'
     script.write_text(reload)
     log = work / f'reload_{target:x}.log'
-    call(log, [XSCT, script, bit, products[bit.name]], 600)
-    text = log.read_text()
-    if text.count('RETAINED_EDIT ') != 4 or 'QWEN35_PL_RELOAD_PASS_ALL_A53_HALTED' not in text:
-        raise RuntimeError('PL reconfiguration or weight retention failed')
+    reload_image(script, bit, checksum, log)
     start_firmware(build, target, work / f'server_{target:x}.log')
 
 

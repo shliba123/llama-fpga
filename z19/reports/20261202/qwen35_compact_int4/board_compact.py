@@ -1,12 +1,9 @@
 """Qualify compact weights on the replacement Z19 using the existing JTAG loader."""
 import fcntl
 import hashlib
-import os
 from pathlib import Path
 import re
-import signal
 import struct
-import subprocess
 import sys
 import time
 
@@ -70,7 +67,10 @@ def preload():
     src = re.sub(r'^set hashes .*$', 'set hashes {'+' '.join(hashes)+'}', src, flags=re.M)
     src = src.replace('0x51333503', hex(PARENT_ID)).replace('frequency 15000000','frequency 10000000')
     script = HERE / 'preload.tcl'
-    script.write_text(src + (HERE/'preload_parts.tcl').read_text())
+    parts = HERE / 'preload_parts.tcl'
+    if not parts.is_file():
+        parts = board.SOURCE / parts.name
+    script.write_text(src + parts.read_text())
     if board.listening():
         board.stop_ours(WORK, PARENT_ID)
     log = HERE / 'preload.log'
@@ -84,21 +84,8 @@ def preload():
             if not any(e.lower() in prior.lower() for e in retryable):
                 raise RuntimeError('Prior transfer failed; inspect preload.log')
             log.rename(HERE / ('preload_interrupted_%d.log' % time.time_ns()))
-        with log.open('w') as stream:
-            worker = subprocess.Popen([board.XSCT, script], cwd=HERE, stdin=subprocess.DEVNULL,
-                                      stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
-            while worker.poll() is None:
-                time.sleep(3)
-                if time.time() - log.stat().st_mtime > 180 and worker.poll() is None:
-                    os.killpg(worker.pid, signal.SIGTERM)
-                    try:
-                        worker.wait(timeout=8)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(worker.pid, signal.SIGKILL)
-                        worker.wait()
-                    stream.write('JTAG_PRELOAD_NO_PROGRESS\n')
-                    break
-        if worker.returncode == 0 and f'MIT_16K_PRELOAD_VERIFIED bytes={2*size}' in log.read_text().splitlines():
+        code = board.run_preload(script, log, idle_timeout=180)
+        if code == 0 and f'MIT_16K_PRELOAD_VERIFIED bytes={2*size}' in log.read_text().splitlines():
             break
         time.sleep(4)
     lines = log.read_text().splitlines()
@@ -110,11 +97,7 @@ def preload():
 
 
 def install():
-    products = board.read(BUILD / 'build_complete.json')
-    bit = board.verified(BUILD/'platform/qwen35_native64_16k.bit', products['qwen35_native64_16k.bit'])
-    board.verified(BUILD/'runner/network_loader.elf', products['network_loader.elf'])
-    if 'All user specified timing constraints are met.' not in (BUILD/'platform/native16k_routed_timing.rpt').read_text():
-        raise RuntimeError('Timing did not close')
+    bit, checksum = board.verified_image(BUILD)
     manifest = board.read(MANIFEST)
     if board.read(HERE/'weights_ready.json')['hashes'] != [b['sha256'] for b in manifest['cores']]:
         raise RuntimeError('Wrong physical weights')
@@ -134,10 +117,7 @@ def install():
                           f'    if {{[file size retention.bin]!={len(raw)} || [lindex [exec sha256sum retention.bin] 0] ne "{sha}"}} {{error "Retained weight mismatch"}}\n'
                           f'    puts "RETAINED_EDIT {address:#x} {len(raw)} {sha}"\n')
     script=HERE/'reload.tcl'; script.write_text(src[:first]+''.join(checks)+src[end:])
-    log=HERE/'reload.log'
-    board.call(log,[board.XSCT,script,bit,products[bit.name]],600)
-    if log.read_text().count('RETAINED_EDIT ')!=4 or 'QWEN35_PL_RELOAD_PASS_ALL_A53_HALTED' not in log.read_text():
-        raise RuntimeError('Weight retention or PL load failed')
+    board.reload_image(script, bit, checksum, HERE/'reload.log')
     board.start_firmware(BUILD, COMPACT_ID, HERE / 'server.log')
 
 

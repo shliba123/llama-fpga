@@ -1,6 +1,38 @@
 """INT4 numerical contract shared by exporter and software qualification."""
 import torch
+
 GROUP = 128
+
+
+def text_matrices(model):
+    for name, weight in model.named_parameters():
+        if weight.ndim == 2 and ('language_model' in name or name == 'lm_head.weight'):
+            yield name, weight
+
+
+def text_linears(model):
+    for name, module in model.named_modules():
+        if isinstance(module, torch.nn.Linear) and ('language_model' in name or name == 'lm_head'):
+            yield name, module
+
+
+def read_matrix(directory, entry, shape):
+    from qwen35_reference import sha256
+    path = directory / entry['file']
+    if sha256(path) != entry['sha256']:
+        raise ValueError(f'Quantized weight digest mismatch: {path}')
+    data = torch.load(path, weights_only=True, map_location='cpu')
+    if data['shape'] != list(shape):
+        raise ValueError(f'Quantized weight shape mismatch: {path}')
+    return data
+
+
+def register_activation16(model):
+    def quantized_input(module, args):
+        return (activation_reference(args[0]), *args[1:])
+    for _, module in text_linears(model):
+        module.register_forward_pre_hook(quantized_input)
+
 
 def quantize_weight(weight, group=GROUP):
     if weight.ndim != 2 or weight.shape[1] % group:

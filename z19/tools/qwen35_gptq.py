@@ -8,9 +8,8 @@ column groups are preserved. Calibration prompts exclude the held-out blue tests
 import argparse,json,time
 from pathlib import Path
 import torch
-from transformers import AutoTokenizer,Qwen3_5ForConditionalGeneration
-from qwen35_reference import sha256
-from qwen35_int4 import quantize_weight,pack_nibbles
+from qwen35_reference import REVISION, load_text_model, sha256, verify_snapshot
+from qwen35_int4 import pack_nibbles, text_linears, text_matrices
 
 CALIBRATION=[
  ('Calculate 7 + 5 and explain briefly.','7 + 5 = 12. Adding five to seven gives twelve.'),
@@ -71,13 +70,11 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--group',type=int,choices=[32,64,128],default=128);a=p.parse_args()
  if a.output.exists():raise ValueError('Preserve prior quantization')
  torch.set_num_threads(8)
- pin=json.loads((a.snapshot/'model_files.json').read_text());assert pin['model']=='Qwen/Qwen3.5-0.8B' and pin['revision']=='2fc06364715b967f1860aea9cf38778875588b17'
- for n,m in pin['files'].items():assert sha256(a.snapshot/'model'/n)==m['sha256']
+ pin = verify_snapshot(a.snapshot, revision=REVISION)
  a.output.mkdir(parents=True);(a.output/'calibration.json').write_text(json.dumps(CALIBRATION,ensure_ascii=False,indent=2)+'\n')
- model=Qwen3_5ForConditionalGeneration.from_pretrained(a.snapshot/'model',local_files_only=True,dtype=torch.float32,attn_implementation='eager').eval();tk=AutoTokenizer.from_pretrained(a.snapshot/'model',local_files_only=True)
+ model, tk = load_text_model(a.snapshot/'model', torch.float32)
  hs={};samples={};hooks=[]
- for name,m in model.named_modules():
-  if not isinstance(m,torch.nn.Linear) or not ('language_model' in name or name=='lm_head'):continue
+ for name, m in text_linears(model):
   hs[name]=torch.zeros((m.in_features,m.in_features));samples[name]=0
   def capture(module,args,name=name):
    x=args[0].detach().float().reshape(-1,args[0].shape[-1]);hs[name].addmm_(x.T,x);samples[name]+=len(x)
@@ -91,8 +88,7 @@ def main():
  for h in hooks:h.remove()
  manifest=dict(model=pin['model'],revision=pin['revision'],algorithm='GPTQ contiguous symmetric signed4',group=a.group,completed=False,calibration_sha256=sha256(a.output/'calibration.json'),matrices=[])
  with torch.no_grad():
-  for name,w in model.named_parameters():
-   if w.ndim!=2 or not ('language_model' in name or name=='lm_head.weight'):continue
+  for name, w in text_matrices(model):
    key='lm_head' if name.endswith('embed_tokens.weight') else name.removesuffix('.weight')
    h=hs.pop(key)/samples[key];started=time.monotonic();q,scale=quantize_gptq(w,h,a.group)
    filename=f'matrix{len(manifest["matrices"]):03d}.pt'

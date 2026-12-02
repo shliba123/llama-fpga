@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Export exact calibrated codes into dual-engine group128/block80 row stripes."""
-import argparse,json,struct,math
+import argparse,json
 from pathlib import Path
 import torch
 from safetensors import safe_open
 from qwen35_weights import split_layer,digest
-from qwen35_int4 import unpack_nibbles,pack_nibbles
+from qwen35_reference import REVISION, verify_snapshot
+from qwen35_int4 import pack_nibbles, read_matrix, unpack_nibbles
 
 def encode_matrix(q,scale):
  rows,cols=q.shape
@@ -24,15 +25,17 @@ def encode_matrix(q,scale):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--quantized',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  if a.output.exists():raise ValueError('Preserve existing export')
- torch.set_num_threads(4);pin=json.loads((a.snapshot/'model_files.json').read_text());qm=json.loads((a.quantized/'manifest.json').read_text())
- assert pin['model']=='Qwen/Qwen3.5-0.8B' and pin['revision']=='2fc06364715b967f1860aea9cf38778875588b17'
+ torch.set_num_threads(4)
+ pin = verify_snapshot(a.snapshot, revision=REVISION)
+ qm = json.loads((a.quantized/'manifest.json').read_text())
  assert qm['completed'] and qm['group']==128 and qm['model']==pin['model'] and qm['revision']==pin['revision']
- for n,m in pin['files'].items():assert digest(a.snapshot/'model'/n)==m['sha256']
  quant={m['name']:m for m in qm['matrices']}
  index=json.loads((a.snapshot/'model/model.safetensors.index.json').read_text())['weight_map'];handles={n:safe_open(a.snapshot/'model'/n,framework='pt',device='cpu') for n in set(index.values())}
  def tensor(n):return handles[index[n]].get_tensor(n)
  def coded(n):
-  m=quant[n];p=a.quantized/m['file'];assert digest(p)==m['sha256'];d=torch.load(p,weights_only=True,map_location='cpu');assert d['group']==128 and d['shape']==m['shape']
+  entry = quant[n]
+  d = read_matrix(a.quantized, entry, entry['shape'])
+  assert d['group'] == 128
   return unpack_nibbles(d['packed']).reshape(d['shape']),d['scale']
  a.output.mkdir(parents=True);prefix='model.language_model.'
  manifest=dict(model=pin['model'],revision=pin['revision'],abi='qwen35_w4a16_dualrow_v1',alignment=256,group=128,block_bytes=80,weight_bits=4,activation_bits=16,weight_zero_point=0,packed_order='low nibble first signed two complement',matrix_order='even rows then odd rows; each stripe padded256',source_quantized_manifest_sha256=digest(a.quantized/'manifest.json'),source_manifest_sha256=digest(a.snapshot/'model_files.json'),board_loadable=False,cores=[])

@@ -5,9 +5,10 @@ This is NOT the existing INT4 GEMV wire format. Dense matrices are row-major;
 column-sharded output/down projections produce partial sums that must be added.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
+
+from qwen35_reference import REVISION, sha256 as digest, text_config, verify_snapshot
 
 
 def split_layer(weights, kind, core):
@@ -44,13 +45,6 @@ def split_layer(weights, kind, core):
     return {k: v.contiguous() for k,v in result.items()}
 
 
-def digest(path):
-    h=hashlib.sha256()
-    with path.open('rb') as f:
-        for block in iter(lambda:f.read(8<<20),b''):h.update(block)
-    return h.hexdigest()
-
-
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--snapshot',type=Path,required=True)
@@ -61,18 +55,9 @@ def main():
     from safetensors import safe_open
     torch.set_num_threads(4)
     if a.output.exists():raise ValueError('Preserve prior export; choose a new output')
-    pin=json.loads((a.snapshot/'model_files.json').read_text())
-    if pin['model']!='Qwen/Qwen3.5-0.8B' or pin['revision']!='2fc06364715b967f1860aea9cf38778875588b17':raise ValueError('Original pinned model required')
-    for name,meta in pin['files'].items():
-        path=a.snapshot/'model'/name
-        if path.stat().st_size!=meta['bytes'] or digest(path)!=meta['sha256']:raise ValueError(f'Snapshot mismatch: {name}')
-    config=json.loads((a.snapshot/'model/config.json').read_text())['text_config']
-    required={'hidden_size':1024,'intermediate_size':3584,'num_hidden_layers':24,'num_attention_heads':8,'num_key_value_heads':2,'head_dim':256,'vocab_size':248320,'linear_num_key_heads':16,'linear_num_value_heads':16,'linear_key_head_dim':128,'linear_value_head_dim':128,'linear_conv_kernel_dim':4}
-    if any(config.get(k)!=v for k,v in required.items()):raise ValueError('Unsupported geometry')
-    kinds=(['linear_attention']*3+['full_attention'])*6
-    if config['layer_types']!=kinds:raise ValueError('Unsupported schedule')
-    # Tied output embedding must be explicit; no silently missing lm_head.
-    root=json.loads((a.snapshot/'model/config.json').read_text())
+    pin = verify_snapshot(a.snapshot, revision=REVISION, check_size=True)
+    root = json.loads((a.snapshot/'model/config.json').read_text())
+    config = text_config(root)
     if not root.get('tie_word_embeddings',config.get('tie_word_embeddings',False)):raise ValueError('Expected tied embedding')
     index=json.loads((a.snapshot/'model/model.safetensors.index.json').read_text())['weight_map']
     handles={name:safe_open(a.snapshot/'model'/name,framework='pt',device='cpu') for name in set(index.values())}
@@ -91,7 +76,7 @@ def main():
         try:
             append('embed_tokens.weight',tensor(prefix+'embed_tokens.weight')[core*124160:(core+1)*124160])
             append('norm.weight',1+tensor(prefix+'norm.weight').float())
-            for layer,kind in enumerate(kinds):
+            for layer,kind in enumerate(config['layer_types']):
                 stem=f'{prefix}layers.{layer}.'
                 w={k[len(stem):]:tensor(k) for k in index if k.startswith(stem)}
                 for name,t in split_layer(w,kind,core).items():append(f'layers.{layer}.{name}',t)

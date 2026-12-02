@@ -3,20 +3,16 @@
 import argparse,json
 from pathlib import Path
 import torch
-from transformers import AutoTokenizer,Qwen3_5ForConditionalGeneration
-from qwen35_reference import sha256
+from qwen35_reference import blue_prompt, load_text_model, prompt_ids, sha256, verify_snapshot
 from qwen35_attention_reference import full_attention
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
  if a.output.exists():raise ValueError('Preserve prior results')
  torch.set_num_threads(8)
- pin=json.loads((a.snapshot/'model_files.json').read_text());assert pin['model']=='Qwen/Qwen3.5-0.8B'
- for name,meta in pin['files'].items():assert sha256(a.snapshot/'model'/name)==meta['sha256'],name
- model=Qwen3_5ForConditionalGeneration.from_pretrained(a.snapshot/'model',local_files_only=True,dtype=torch.float32,attn_implementation='eager').eval()
- tk=AutoTokenizer.from_pretrained(a.snapshot/'model',local_files_only=True)
- ids=tk.apply_chat_template([dict(role='user',content=' '.join(['blue']*32)+'\nWhat is 2 + 2? Answer with only the number.')],enable_thinking=False,add_generation_prompt=True,return_tensors='pt')
- if not isinstance(ids,torch.Tensor):ids=ids['input_ids']
+ pin = verify_snapshot(a.snapshot)
+ model, tk = load_text_model(a.snapshot/'model', torch.float32)
+ ids = prompt_ids(tk, blue_prompt(32))
  a.output.mkdir(parents=True)
  result=dict(model=pin['model'],revision=pin['revision'],input_ids=ids[0].tolist(),layers=[],completed=False,hardware_validated=False)
  def make_hook(name):

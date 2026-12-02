@@ -56,6 +56,47 @@ module PlatformTest(
  input logic p_rlast,
  input logic [1:0] p_rresp
 );
+
+// The primary read bus uses unprefixed signals. The extra read bus uses x_.
+`define PROFILE_AXI_READ(PORT, PREFIX, LANE) \
+    .PORT``_arvalid(PREFIX``arvalid[LANE]), \
+    .PORT``_arready(PREFIX``arready[LANE]), \
+    .PORT``_araddr(PREFIX``araddr[LANE * 40 +: 40]), \
+    .PORT``_arlen(PREFIX``arlen[LANE * 8 +: 8]), \
+    .PORT``_arsize(PREFIX``arsize[LANE * 3 +: 3]), \
+    .PORT``_arburst(PREFIX``arburst[LANE * 2 +: 2]), \
+    .PORT``_rvalid(PREFIX``rvalid[LANE]), \
+    .PORT``_rready(PREFIX``rready[LANE]), \
+    .PORT``_rdata(PREFIX``rdata[LANE * 128 +: 128]), \
+    .PORT``_rlast(PREFIX``rlast[LANE]), \
+    .PORT``_rresp(PREFIX``rresp[LANE * 2 +: 2])
+
+`define PROFILE_AXI_WRITE(PORT, LANE) \
+    .PORT``_awvalid(awvalid[LANE]), \
+    .PORT``_awready(awready[LANE]), \
+    .PORT``_awaddr(awaddr[LANE * 40 +: 40]), \
+    .PORT``_awlen(awlen[LANE * 8 +: 8]), \
+    .PORT``_awsize(awsize[LANE * 3 +: 3]), \
+    .PORT``_awburst(awburst[LANE * 2 +: 2]), \
+    .PORT``_wvalid(wvalid[LANE]), \
+    .PORT``_wready(wready[LANE]), \
+    .PORT``_wdata(wdata[LANE * 128 +: 128]), \
+    .PORT``_wstrb(wstrb[LANE * 16 +: 16]), \
+    .PORT``_wlast(wlast[LANE]), \
+    .PORT``_bvalid(bvalid[LANE]), \
+    .PORT``_bready(bready[LANE]), \
+    .PORT``_bresp(bresp[LANE * 2 +: 2])
+
+`define PROFILE_AXI_IDLE_WRITE(PORT) \
+    .PORT``_awvalid(), .PORT``_awready('0), .PORT``_awaddr(), \
+    .PORT``_awlen(), .PORT``_awsize(), .PORT``_awburst(), \
+    .PORT``_wvalid(), .PORT``_wready('0), .PORT``_wdata(), .PORT``_wstrb(), .PORT``_wlast(), \
+    .PORT``_bvalid('0), .PORT``_bready(), .PORT``_bresp('0)
+
+`define PROFILE_AXI_ATTRIBUTES(PORT) \
+    .PORT``_arcache(), .PORT``_arprot(), .PORT``_arlock(), \
+    .PORT``_awcache(), .PORT``_awprot(), .PORT``_awlock()
+
 QwenPlatform #(.INT4(1),.HOST_DMA(1)) platform(
 .clk(clk),
 .resetn(!reset),
@@ -76,68 +117,12 @@ QwenPlatform #(.INT4(1),.HOST_DMA(1)) platform(
 .s_rready(s_rready),
 .s_rdata(s_rdata),
 .s_rresp(s_rresp),
-.m0_arvalid(arvalid[0 +: 1]),
-.m0_arready(arready[0 +: 1]),
-.m0_araddr(araddr[0 +: 40]),
-.m0_arlen(arlen[0 +: 8]),
-.m0_arsize(arsize[0 +: 3]),
-.m0_arburst(arburst[0 +: 2]),
-.m0_rvalid(rvalid[0 +: 1]),
-.m0_rready(rready[0 +: 1]),
-.m0_rdata(rdata[0 +: 128]),
-.m0_rlast(rlast[0 +: 1]),
-.m0_rresp(rresp[0 +: 2]),
-.m0_awvalid(awvalid[0 +: 1]),
-.m0_awready(awready[0 +: 1]),
-.m0_awaddr(awaddr[0 +: 40]),
-.m0_awlen(awlen[0 +: 8]),
-.m0_awsize(awsize[0 +: 3]),
-.m0_awburst(awburst[0 +: 2]),
-.m0_wvalid(wvalid[0 +: 1]),
-.m0_wready(wready[0 +: 1]),
-.m0_wdata(wdata[0 +: 128]),
-.m0_wstrb(wstrb[0 +: 16]),
-.m0_wlast(wlast[0 +: 1]),
-.m0_bvalid(bvalid[0 +: 1]),
-.m0_bready(bready[0 +: 1]),
-.m0_bresp(bresp[0 +: 2]),
-.m0_arcache(),
-.m0_awcache(),
-.m0_arprot(),
-.m0_awprot(),
-.m0_arlock(),
-.m0_awlock(),
-.m1_arvalid(x_arvalid[0 +: 1]),
-.m1_arready(x_arready[0 +: 1]),
-.m1_araddr(x_araddr[0 +: 40]),
-.m1_arlen(x_arlen[0 +: 8]),
-.m1_arsize(x_arsize[0 +: 3]),
-.m1_arburst(x_arburst[0 +: 2]),
-.m1_rvalid(x_rvalid[0 +: 1]),
-.m1_rready(x_rready[0 +: 1]),
-.m1_rdata(x_rdata[0 +: 128]),
-.m1_rlast(x_rlast[0 +: 1]),
-.m1_rresp(x_rresp[0 +: 2]),
-.m1_awvalid(),
-.m1_awready('0),
-.m1_awaddr(),
-.m1_awlen(),
-.m1_awsize(),
-.m1_awburst(),
-.m1_wvalid(),
-.m1_wready('0),
-.m1_wdata(),
-.m1_wstrb(),
-.m1_wlast(),
-.m1_bvalid('0),
-.m1_bready(),
-.m1_bresp('0),
-.m1_arcache(),
-.m1_awcache(),
-.m1_arprot(),
-.m1_awprot(),
-.m1_arlock(),
-.m1_awlock(),
+`PROFILE_AXI_READ(m0, , 0),
+`PROFILE_AXI_WRITE(m0, 0),
+`PROFILE_AXI_ATTRIBUTES(m0),
+`PROFILE_AXI_READ(m1, x_, 0),
+`PROFILE_AXI_IDLE_WRITE(m1),
+`PROFILE_AXI_ATTRIBUTES(m1),
 .m2_arvalid(p_arvalid),
 .m2_arready(p_arready),
 .m2_araddr(p_araddr),
@@ -149,26 +134,8 @@ QwenPlatform #(.INT4(1),.HOST_DMA(1)) platform(
 .m2_rdata(p_rdata),
 .m2_rlast(p_rlast),
 .m2_rresp(p_rresp),
-.m2_awvalid(),
-.m2_awready('0),
-.m2_awaddr(),
-.m2_awlen(),
-.m2_awsize(),
-.m2_awburst(),
-.m2_wvalid(),
-.m2_wready('0),
-.m2_wdata(),
-.m2_wstrb(),
-.m2_wlast(),
-.m2_bvalid('0),
-.m2_bready(),
-.m2_bresp('0),
-.m2_arcache(),
-.m2_awcache(),
-.m2_arprot(),
-.m2_awprot(),
-.m2_arlock(),
-.m2_awlock(),
+`PROFILE_AXI_IDLE_WRITE(m2),
+`PROFILE_AXI_ATTRIBUTES(m2),
 .m3_arvalid(),
 .m3_arready('0),
 .m3_araddr(),
@@ -180,89 +147,20 @@ QwenPlatform #(.INT4(1),.HOST_DMA(1)) platform(
 .m3_rdata('0),
 .m3_rlast('0),
 .m3_rresp('0),
-.m3_awvalid(),
-.m3_awready('0),
-.m3_awaddr(),
-.m3_awlen(),
-.m3_awsize(),
-.m3_awburst(),
-.m3_wvalid(),
-.m3_wready('0),
-.m3_wdata(),
-.m3_wstrb(),
-.m3_wlast(),
-.m3_bvalid('0),
-.m3_bready(),
-.m3_bresp('0),
-.m3_arcache(),
-.m3_awcache(),
-.m3_arprot(),
-.m3_awprot(),
-.m3_arlock(),
-.m3_awlock(),
-.m4_arvalid(arvalid[1 +: 1]),
-.m4_arready(arready[1 +: 1]),
-.m4_araddr(araddr[40 +: 40]),
-.m4_arlen(arlen[8 +: 8]),
-.m4_arsize(arsize[3 +: 3]),
-.m4_arburst(arburst[2 +: 2]),
-.m4_rvalid(rvalid[1 +: 1]),
-.m4_rready(rready[1 +: 1]),
-.m4_rdata(rdata[128 +: 128]),
-.m4_rlast(rlast[1 +: 1]),
-.m4_rresp(rresp[2 +: 2]),
-.m4_awvalid(awvalid[1 +: 1]),
-.m4_awready(awready[1 +: 1]),
-.m4_awaddr(awaddr[40 +: 40]),
-.m4_awlen(awlen[8 +: 8]),
-.m4_awsize(awsize[3 +: 3]),
-.m4_awburst(awburst[2 +: 2]),
-.m4_wvalid(wvalid[1 +: 1]),
-.m4_wready(wready[1 +: 1]),
-.m4_wdata(wdata[128 +: 128]),
-.m4_wstrb(wstrb[16 +: 16]),
-.m4_wlast(wlast[1 +: 1]),
-.m4_bvalid(bvalid[1 +: 1]),
-.m4_bready(bready[1 +: 1]),
-.m4_bresp(bresp[2 +: 2]),
-.m4_arcache(),
-.m4_awcache(),
-.m4_arprot(),
-.m4_awprot(),
-.m4_arlock(),
-.m4_awlock(),
-.m5_arvalid(x_arvalid[1 +: 1]),
-.m5_arready(x_arready[1 +: 1]),
-.m5_araddr(x_araddr[40 +: 40]),
-.m5_arlen(x_arlen[8 +: 8]),
-.m5_arsize(x_arsize[3 +: 3]),
-.m5_arburst(x_arburst[2 +: 2]),
-.m5_rvalid(x_rvalid[1 +: 1]),
-.m5_rready(x_rready[1 +: 1]),
-.m5_rdata(x_rdata[128 +: 128]),
-.m5_rlast(x_rlast[1 +: 1]),
-.m5_rresp(x_rresp[2 +: 2]),
-.m5_awvalid(),
-.m5_awready('0),
-.m5_awaddr(),
-.m5_awlen(),
-.m5_awsize(),
-.m5_awburst(),
-.m5_wvalid(),
-.m5_wready('0),
-.m5_wdata(),
-.m5_wstrb(),
-.m5_wlast(),
-.m5_bvalid('0),
-.m5_bready(),
-.m5_bresp('0),
-.m5_arcache(),
-.m5_awcache(),
-.m5_arprot(),
-.m5_awprot(),
-.m5_arlock(),
-.m5_awlock()
+`PROFILE_AXI_IDLE_WRITE(m3),
+`PROFILE_AXI_ATTRIBUTES(m3),
+`PROFILE_AXI_READ(m4, , 1),
+`PROFILE_AXI_WRITE(m4, 1),
+`PROFILE_AXI_ATTRIBUTES(m4),
+`PROFILE_AXI_READ(m5, x_, 1),
+`PROFILE_AXI_IDLE_WRITE(m5),
+`PROFILE_AXI_ATTRIBUTES(m5)
 );
+`undef PROFILE_AXI_READ
+`undef PROFILE_AXI_WRITE
+`undef PROFILE_AXI_IDLE_WRITE
+`undef PROFILE_AXI_ATTRIBUTES
+
 // Simulation-only visibility into the overlap of the two compute cores.
 always_comb begin
     if (platform.compute.dma_mode)

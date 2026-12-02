@@ -5,9 +5,10 @@ Requires a timing-closed QwenPlatform image and qwen35_network_loader. It cannot
 use the old 0.6B register map. This diagnostic host transfers intermediates via
 PS Ethernet; its end-to-end time is not accelerator throughput.
 """
-import argparse, hashlib, json, math, mmap, struct, time, zlib
+import argparse, json, math, mmap, struct, time, zlib
 from pathlib import Path
 from inference_network import Connection, CHUNK
+from qwen35_reference import stream_sha256
 
 CSR=0x500000000
 class Host:
@@ -61,9 +62,8 @@ def main():
  if plan['revision']!='2fc06364715b967f1860aea9cf38778875588b17' or manifest['revision']!=plan['revision']:raise ValueError('Original snapshot required')
  files=[];maps=[]
  for b in plan['banks']:
-  path=a.weights/b['weight_file'];f=path.open('rb');hasher=hashlib.sha256()
-  for chunk in iter(lambda:f.read(8<<20),b''):hasher.update(chunk)
-  digest=hasher.hexdigest()
+  path=a.weights/b['weight_file'];f=path.open('rb')
+  digest=stream_sha256(f)
   if path.stat().st_size!=b['weight_bytes'] or digest!=b['weight_sha256']:raise ValueError('Weight integrity')
   files.append(f);maps.append(mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ))
  raw=a.golden.read_bytes();gold=struct.unpack('<'+'I'*(len(raw)//4),raw);magic,tokens,vocab,expected_token=gold[:4]

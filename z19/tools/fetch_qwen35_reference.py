@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fetch a pinned official Qwen3.5-0.8B snapshot without touching board state."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import subprocess
+
+from qwen35_reference import sha256
 
 
 def main():
@@ -58,12 +59,8 @@ def main():
     for path in sorted((args.output / 'model').rglob('*')):
         if not path.is_file() or '.cache' in path.relative_to(args.output / 'model').parts:
             continue
-        digest = hashlib.sha256()
-        with path.open('rb') as stream:
-            for block in iter(lambda: stream.read(8 << 20), b''):
-                digest.update(block)
         files[str(path.relative_to(args.output / 'model'))] = dict(
-            bytes=path.stat().st_size, sha256=digest.hexdigest())
+            bytes=path.stat().st_size, sha256=sha256(path))
     record.write_text(json.dumps(dict(**info, files=files), indent=2) + '\n')
     print('QWEN35_SNAPSHOT_VERIFIED', info['revision'], len(files), flush=True)
 
