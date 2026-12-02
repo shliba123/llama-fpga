@@ -1,0 +1,9 @@
+geometry registers 312
+geometry max 0.571 {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/core/drain_reg[0]/C} {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/total_beats_reg/DSP_PREADD_DATA_INST/CED}
+geometry min 0.107 {qwen35bd_i/compute/inst/compute/decoder/cores[0].mlp_engine/dense/int4_path.engine/columns_reg[6]/C} {qwen35bd_i/compute/inst/compute/decoder/cores[0].mlp_engine/dense/int4_path.engine/engines[1].engine/total_beats_reg/DSP_PREADD_DATA_INST/DIN[9]}
+header registers 2160
+header max 0.255 {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/core/weight_group_reg[1]/C} {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/core/scales_reg[29]/CE}
+header min 0.014 {qwen35bd_i/compute/inst/compute/decoder/cores[0].linear_engine/dense/int4_path.engine/engines[1].engine/core/scales_reg[101]/C} {qwen35bd_i/compute/inst/compute/decoder/cores[0].linear_engine/dense/int4_path.engine/engines[1].engine/core/scales_reg[69]/D}
+flow registers 272
+flow max 0.330 {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/core/weight_group_reg[1]/C} {qwen35bd_i/compute/inst/compute/output_head/cores[1].dense/int4_path.engine/engines[1].engine/core/credits_reg[3]/CE}
+flow min 0.032 {qwen35bd_i/compute/inst/compute/output_head/cores[0].dense/int4_path.engine/engines[1].engine/core/credits_reg[0]/C} {qwen35bd_i/compute/inst/compute/output_head/cores[0].dense/int4_path.engine/engines[1].engine/core/credits_reg[1]/D}

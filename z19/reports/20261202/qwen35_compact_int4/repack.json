@@ -1,0 +1,22 @@
+{
+  "source_manifest": "94a1ef1e208a37dbcc417308b36f935ed72f97a1a4ed219bda50e1e8e7a252d7",
+  "compact_manifest": "e89e11ffccce95a48160a115bf4f3d2649acb2c9f6bafec4dedf1470e4aa9c23",
+  "compact_plan": "653643c9939cea2801d54a02ffb9eaf1d7597824aebf080a3f0ec24f3f44fae6",
+  "dense_tensors": 386,
+  "cores": [
+    {
+      "core": 0,
+      "source_bytes": 236083200,
+      "compact_bytes": 201043968,
+      "source_and_reconstructed_sha256": "41af84df33678a2d84cd1a0f568d15d34e63c65d5fe597fcc1652e55b5bedea2",
+      "compact_sha256": "0a1e3f211ab4d9d7380395afcfcaebe28c10ac171b03a577255878bfdd5e3a71"
+    },
+    {
+      "core": 1,
+      "source_bytes": 236083200,
+      "compact_bytes": 201043968,
+      "source_and_reconstructed_sha256": "39861d84b0d9129f7023465d06edf59a9cf0a0076dffaa557bac70c04a3c41cc",
+      "compact_sha256": "ae32f4df0ad39eb05f70145bd49d9cb5ede1bf97cc62f7861e16ee46cdbbe325"
+    }
+  ]
+}

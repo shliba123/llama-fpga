@@ -1,0 +1,15 @@
+# Z19 compact INT4 timing plan
+
+The implemented parent (image 0x51333565) uses one 200 MHz PL clock for the dense readers, their BRAM FIFOs, and both 32-lane INT4 engines per core. The previous routed setup slack was +0.024 ns and hold slack was +0.010 ns. The previous worst setup path went from the reset network to the decoder base-register CE. The worst hold path was inside a SmartConnect FIFO.
+
+The compact reader takes one 128-bit header for up to four groups, then four 128-bit weight beats per group. Each row begins with a header. Short final packets reserve the unused 32-bit scale lanes. The calculation order, vector RAM address, dot product, FP32 scale and accumulator stay the same. The DMA reserves FIFO capacity in physical beats. Each stripe starts on a 256-byte boundary. Full bursts are 16 beats, and the final burst can be shorter. Accepted requests retain AXI order and drain on failure.
+
+Geometry is registered before multiplication by the row count. Another register separates the product from stripe alignment and the 40-bit end-address check. In the compute pipeline, the BRAM FIFO output feeds a 128-bit scale register. The current scale always comes from its low 32 bits. The scale register shifts at acceptance of the first code beat. The same event writes group metadata and reserves output credit at the start of a row. Payload backpressure still terminates at the DMA head register. The additional signals to check after routing are the first-code ready condition, scale register enable, row stride product and header validity flags. Header diagnostics have no feedback to AXI readiness. No new clock crossing or timing exception is needed.
+
+Check protocol stalls and final partial bursts in simulation before loading the image. Compare the complete routed system with the 5 ns constraint, check all nets and inspect any new worst setup or hold endpoint before programming the board.
+
+## Routed result
+
+Vivado 2024.1 closed the full 200 MHz design with +0.123 ns setup slack and +0.010 ns hold slack. All 420,543 routable nets are fully routed. There were zero routing errors, zero DRC Errors and zero Critical Warnings. The global worst setup path connects the parameter DMA FIFO BRAM output to the output head's gamma BRAM input. The global worst hold path is inside the linear-attention subtractor. The new implementation uses 277,347 LUTs, 258,971 flip-flops, 642 DSPs, 630 RAMB36 and 28 RAMB18. The previous image used 277,089 LUTs, 256,809 flip-flops and 658 DSPs, with the same RAM counts. [Complete design signoff](whole_design.json) · [Vivado timing report](physical/compact/native16k_routed_timing.rpt.gz)
+
+In the routed checkpoint, the worst setup/hold slack at the selected dense geometry registers is +0.571/+0.107 ns (312 endpoints in the register selection). At the scale and validity registers it is +0.255/+0.014 ns (2,160 registers). At the DMA head, dot pipeline and credit registers it is +0.330/+0.032 ns (272 registers). [Selected path endpoints](routed_dense.txt) · [Vivado queries](routed_dense.tcl)

@@ -1,0 +1,69 @@
+{
+  "rtl": {
+    "astra_0": {
+      "old": {
+        "cycles": 17600475,
+        "read_bytes": 471971840,
+        "write_bytes": 20668416
+      },
+      "compact": {
+        "cycles": 16006787,
+        "read_bytes": 401874944,
+        "write_bytes": 20668416
+      },
+      "cycle_reduction": 0.09054801077811825
+    },
+    "astra_1": {
+      "old": {
+        "cycles": 17840851,
+        "read_bytes": 492640256,
+        "write_bytes": 20668416
+      },
+      "compact": {
+        "cycles": 16246603,
+        "read_bytes": 422543360,
+        "write_bytes": 20668416
+      },
+      "cycle_reduction": 0.08935941452568608
+    },
+    "63_0": {
+      "old": {
+        "cycles": 18154791,
+        "read_bytes": 494163968,
+        "write_bytes": 20668416
+      },
+      "compact": {
+        "cycles": 16560963,
+        "read_bytes": 424067072,
+        "write_bytes": 20668416
+      },
+      "cycle_reduction": 0.08779104094340717
+    },
+    "1023_0": {
+      "old": {
+        "cycles": 23027035,
+        "read_bytes": 517756928,
+        "write_bytes": 20668416
+      },
+      "compact": {
+        "cycles": 21433971,
+        "read_bytes": 447660032,
+        "write_bytes": 20668416
+      },
+      "cycle_reduction": 0.06918233285353503
+    },
+    "16383_0": {
+      "old": {
+        "cycles": 100997043,
+        "read_bytes": 895244288,
+        "write_bytes": 20668416
+      },
+      "compact": {
+        "cycles": 99401407,
+        "read_bytes": 825147392,
+        "write_bytes": 20668416
+      },
+      "cycle_reduction": 0.015798838783824598
+    }
+  }
+}

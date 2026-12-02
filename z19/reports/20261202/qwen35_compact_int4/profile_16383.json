@@ -1,0 +1,65 @@
+{
+  "position": 16383,
+  "first_beat_delay_cycles": 64,
+  "max_aggregate_beats_per_cycle": 3,
+  "linear_state_first_beat_delay": 64,
+  "clock_hz": 200000000,
+  "weights": "zero-valued W4A16 rows",
+  "input_ids": null,
+  "records": [
+    {
+      "token": 0,
+      "logit_bits": 0,
+      "stages": {
+        "control_norm": {
+          "cycles": 965905,
+          "read_bytes": 2013184,
+          "write_bytes": 0
+        },
+        "linear_attention": {
+          "cycles": 7462781,
+          "read_bytes": 121227264,
+          "write_bytes": 20643840
+        },
+        "full_attention": {
+          "cycles": 83980254,
+          "read_bytes": 426049536,
+          "write_bytes": 24576
+        },
+        "mlp": {
+          "cycles": 3934752,
+          "read_bytes": 140771328,
+          "write_bytes": 0
+        },
+        "vocabulary_head": {
+          "cycles": 3057715,
+          "read_bytes": 135086080,
+          "write_bytes": 0
+        }
+      },
+      "linear_cycles_per_core": [
+        {
+          "other": 465624,
+          "projections": 2940731,
+          "convolution_state_dma": 243738,
+          "recurrent_read": 753840,
+          "recurrent_compute": 1215360,
+          "recurrent_write": 1843488
+        },
+        {
+          "other": 465624,
+          "projections": 2940731,
+          "convolution_state_dma": 243738,
+          "recurrent_read": 753840,
+          "recurrent_compute": 1215360,
+          "recurrent_write": 1843488
+        }
+      ],
+      "total": {
+        "cycles": 99401407,
+        "read_bytes": 825147392,
+        "write_bytes": 20668416
+      }
+    }
+  ]
+}
