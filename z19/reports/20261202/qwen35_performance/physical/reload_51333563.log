@@ -1,4 +1,4 @@
-Display is :182
+Display is :176
 JTAG_FREQUENCY 30000000
 A53_LOADER_QUIESCED previous_state=Stopped: (External Debug Request)
 PL_RELOAD_BEGIN /home/monkey/qwen35_z19_nov20/nov25_qwen35_ctx16k_de1eb8cfa011/platform/qwen35_native64_16k.bit SHA256=02e638f2fb3f5bf39e72d1d6ae7919945c5f6699fc9a7b9af0a437edd6af49af

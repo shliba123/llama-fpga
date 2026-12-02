@@ -1,0 +1,18 @@
+{
+  "generated_per_run": 256,
+  "exact_match": true,
+  "tokens_per_sec": {
+    "control": 6.838527251976694,
+    "sampled": 6.838291408157217
+  },
+  "samples": 502,
+  "counts": {
+    "linear_compute_and_readback": 321,
+    "full_compute_and_readback": 78,
+    "head_compute": 71,
+    "embedding": 1,
+    "linear_configure": 18,
+    "full_configure": 13
+  },
+  "scope": "A53 phase sampled in OCM; layer execution includes its MLP"
+}

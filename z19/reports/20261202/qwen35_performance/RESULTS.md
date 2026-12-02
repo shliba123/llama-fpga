@@ -10,10 +10,15 @@
 | 三道推理题，解码 token/s | 5.59 | 6.42 | 6.90 |
 | 1,025 个输入，首 token 用时 | 144.28 s | 128.26 s | 117.20 s |
 | 1,025 个输入后，解码 token/s | 5.16 | 6.16 | 6.61 |
+| 16,384 个输入，首 token 用时 | 9,208.04 s | — | 5,108.12 s |
 
 原镜像的短提示和 1,025 输入于 12 月 2 日同板复测。三道推理题的原镜像计时取自 11 月 25 日同一块板的完整记录。三次短提示共 9 个解码间隔。三道题从第一个输出之后计时，共 4,277 个间隔。合并版短解码吞吐提升 **9.8%**，三题解码提升 **23.5%**，1,025 输入后的解码提升 **27.9%**。两个新镜像都答对三题，各自 4,280 个生成 ID 全部匹配软件，每个所选 token 的 FP32 logit 都与原实板记录逐位相同。[逐项核对和计时](board_comparison.json) · [原镜像本次实测](physical/original) · [K/V 版](physical/candidate) · [合并版](physical/state)
 
-原镜像、只改 K/V、两项合并的三题解码分别用 **765.63、666.08、619.87 s**。对同一批位置拟合，仅改 K/V 时，每多一个历史位置的增量从 **54.99 降到 24.69 µs**。加入线性状态并发读后，增量为 **24.70 µs**，同时每步固定耗时从 **136.95 降到 126.14 ms**。三版拟合的单步均方根误差均小于 0.22 ms。这两项板上变化分别对应历史 K/V 扫描和 18 层线性注意力读取递归状态。[三版板上时间戳拟合](board_comparison.json)
+原镜像、只改 K/V、两项合并的三题解码分别用 **765.63、666.08、619.87 s**。对三题中绝对位置 40 至 1,585 的相邻输出时间拟合，仅改 K/V 时，每多一个历史位置的增量从 **54.99 降到 24.69 µs**。加入线性状态并发读后，增量为 **24.70 µs**，同时每步固定耗时从 **136.95 降到 126.14 ms**。三版拟合的单步均方根误差均小于 0.22 ms。这两项板上变化分别对应历史 K/V 扫描和 18 层线性注意力读取递归状态。[三版板上时间戳拟合](board_comparison.json)
+
+16,384 个输入的端到端测试覆盖 11 月 25 日的原镜像和 12 月 2 日的合并版。合并版用 **1 小时 25 分 08 秒**给出与软件一致的 token `256`，比原镜像少 **1 小时 08 分 20 秒**，整段输入吞吐从 **1.779 提到 3.207 token/s**。固件对 16,385 个输入返回状态 1。对合并版按原方法每分钟读取一次 A53 进度，85 次采样的位置从 90 严格递增到 16,282，错误码均为 0。最后一个完整采样区间实测 **1.931 个输入 token/s**。这些区间的拟合为 **100.73 ms + 0.02576 ms × 位置**。[16K 板上结果](physical/state/prefill_16384.json) · [软件预测](../../20261125/qwen35_16k/physical/qualification/cpu/software_16384.json) · [分钟采样](physical/state/prefill_progress.log) · [固件超限回执](physical/state/overflow.json)
+
+![同一 Z19 上三种 RTL 的推理题解码时间，以及原镜像和合并版的 16K 预填充时间](board_timings.png)
 
 ## 原镜像的实板计时
 
@@ -33,6 +38,8 @@
 K/V 双缓冲版已完成 **200 MHz 整机布线和位流生成**。旧整机使用 297,593 LUT、273,964 个寄存器和 622 个 RAMB36。新整机使用 276,774 LUT、256,522 个寄存器和 630 个 RAMB36，DSP 数同为 658。新整机 417,532 条待布线网络全部完成，建立和保持余量分别为 **+0.019、+0.006 ns**。Vivado 报告含 172 项 Warning 和 464 项 Advisory，Error 和 Critical Warning 均为零。已在本地对解压后的位流和配套固件复核构建 SHA-256。[整机资源与时序](whole_design.json) · [位流与固件](physical/candidate) · [核对程序](score_builds.py)
 
 ## 短解码的耗时和流量
+
+在原镜像上另跑了两遍同一条 256 输出的推理任务。常规运行和只读 A53 固件阶段的采样运行分别得到 **6.8385 和 6.8383 token/s**，两遍各 256 个输出都与参考相同。502 次解码采样中，321 次（63.9%）处于线性注意力层的执行及结果回读，78 次（15.5%）处于全注意力层的执行及结果回读，71 次（14.1%）处于词表计算。两类层的执行阶段均包括各自的 MLP。另有 31 次采到逐层配置，1 次采到输入嵌入。下文的双核 RTL 计数进一步拆开同一层的 MLP、注意力和状态 DMA。[固件实板阶段采样](physical/sampling/summary.json) · [原始采样](physical/sampling/samples.log)
 
 按板上固件的顺序运行完整双核 RTL，连接五个读端口和两个写端口。模拟 DDR 每拍最多接受三个 16 字节数据传输，200 MHz 下总上限为 9.6 GB/s。默认从接收地址到可返回首拍额外等待 64 拍。A53 的寄存器访问经真实 AXI-Lite 握手，ARM 指令执行时间和 PS 内部 DDR 仲裁没有建模。这些时间用于比较改动。[整机计时模型](../../../tests/qwen35_profile/profile.cpp) · [仿真入口](../../../tests/qwen35_profile/measure.py)
 
@@ -58,7 +65,7 @@ K/V 双缓冲版已完成 **200 MHz 整机布线和位流生成**。旧整机使
 
 两项改动后的末端单步仍有 **83.2%** 的周期花在六个全注意力层。K 和 V 各通过一个 32 位接口送往计算单元，每个已就绪的核每拍接收一个历史分量。两个核合计最多每秒接收 1.6 GB 的历史 K/V，末端 384 MiB 的 K/V 即使连续送入也需要 **251.66 ms**。要进一步缩短长输入的耗时，可以让计算单元同时处理多个分量或多个历史位置。点积与注意力加权求和的 FP32 归约顺序会影响结果，需继续用实际权重核对。[注意力单元接口](../../../rtl/QwenFullAttentionCore4.sv)
 
-在当前 DDR 配置下，单个请求达到 30 token/s 的每步总流量预算是 **320 MB**。即使 DDR 连续满速工作，相比短解码已观察到的 513.31 MB 也至少要减少 **37.7%**。第 16,384 个位置的整步实测 RTL 计数为 895,244,288 字节读、20,668,416 字节写，仅这项流量就把 9.6 GB/s 下的理论上限降到 **10.48 token/s**。短解码中，MLP 与词表输出权重每步共计 324.08 MB，超过整个 30 token/s 的流量预算。若要求单个请求达到这一速度，需要一起考虑权重流量和独立内存带宽。[权重分项](board_fit.json) · [末端读写计数](profile_state_16383.json)
+在当前 DDR 配置下，单个请求达到 30 token/s 的每步总流量预算是 **320 MB**。即使 DDR 连续满速工作，相比短解码已观察到的 513.31 MB 也至少要减少 **37.7%**。第 16,384 个位置的整步实测 RTL 计数为 895,244,288 字节读、20,668,416 字节写，仅这项流量就把 9.6 GB/s 下的理论上限降到 **10.48 token/s**。若要求满 16K 后连续以 30 token/s 解码，当前读写量需要 **27.48 GB/s**，其中历史 K/V 本身就需要 12.08 GB/s。短解码中，MLP 与词表输出权重每步共计 324.08 MB，超过整个 30 token/s 的流量预算。若要求单个请求达到这一速度，需要一起考虑权重流量和独立内存带宽。[权重分项](board_fit.json) · [末端读写计数](profile_state_16383.json)
 
 ## 权重布局还能减少多少流量
 
@@ -83,24 +90,32 @@ python3 z19/tests/test_qwen35_state_dma.py "$work/state"
 python3 z19/tests/measure_qwen35_attention.py "$work" "$work/attention_cycles.json"
 for variant in original candidate state; do
     python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-63.json"
+    cmp "$work/$variant-63.json" "$report/profile_${variant}_63.json"
     for position in 1023 16383; do
         python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-$position.json" --built --position "$position"
+        cmp "$work/$variant-$position.json" "$report/profile_${variant}_${position}.json"
     done
     python3 z19/tests/qwen35_profile/measure.py "$work/$variant" "$work/$variant-astra.json" --built --position 0 --weights "$weights_dir"
+    cmp "$work/$variant-astra.json" "$report/profile_${variant}_astra.json"
 done
 python3 "$report/analyze_board.py"
 python3 "$report/compare_profiles.py"
 python3 "$report/audit_weight_padding.py" "$weights_dir"
+python3 "$report/score_builds.py"
+python3 "$report/score_board.py"
+python3 "$report/plot.py"
 ```
 
 运行实际权重对照时，`weights_dir` 为包含两个 MIT 编辑版 `core*.int4.bin` 的目录。独立模块的 Vivado 检查可在空目录运行 `vivado -mode batch -source cache_ooc.tcl -tclargs <staged-rtl>`，指定本仓库中的 Tcl 和对应的已准备 RTL 目录。[模块布线 Tcl](../../../vivado/qwen35_native16k/prefetch/cache_ooc.tcl)
 
 ## 实板对照记录
 
-12 月 2 日重新识别到 11 月验证过的替换板。其 USB 转接器已枚举，但 Linux 的 `ftdi_sio` 当时占用了专用 JTAG 接口。释放该接口后读到了完整的 xczu19、PSU 和 A53 调试目标，三项板卡 DNA 与上次相同。使用同一 x64 DDR 配置重新初始化后，八个窗口的四组图样和跨窗口地址测试通过。实验在独立目录中准备原镜像、K/V 双缓冲版和增加线性状态并发读取版，地址计划和两份编辑权重共用。实板输入和输出将与原报告中的同一组提示逐项比较。[JTAG 和板卡身份](board_driver_probe.log) · [候选构建记录](build_receipt.json) · [状态并发版构建记录](state_build_receipt.json) · [实板对照程序](board_ab.py)
+12 月 2 日重新识别到 11 月验证过的替换板。其 USB 转接器已枚举，但 Linux 的 `ftdi_sio` 当时占用了专用 JTAG 接口。释放该接口后读到了完整的 xczu19、PSU 和 A53 调试目标，三项板卡 DNA 与上次相同。使用同一 x64 DDR 配置重新初始化后，八个窗口的四组图样和跨窗口地址测试通过。实验在独立目录中准备原镜像、K/V 双缓冲版和增加线性状态并发读取版，地址计划和两份编辑权重共用。三版实板的输入和输出已按原报告中的同一组提示逐项比较。[JTAG 和板卡身份](board_driver_probe.log) · [候选构建记录](build_receipt.json) · [状态并发版构建记录](state_build_receipt.json) · [实板对照程序](board_ab.py)
 
 首次装载完成 31 个 4 MiB 数据块的写入与独立校验后，JTAG 服务停止响应。重新连接后读出的板卡 DNA、DDR 配置、时钟和空闲镜像均相同。第二次装载完成 core0 全部分片并越过第一次停住的地址。读取 core1 的 `0x462B9000` 时，FTDI 报告 USB bulk read 失败。此次共完成 81 个逻辑块的字节核对。错误发生后再次读出正确的板卡身份和 DDR 状态。后续流程改为 10 MHz JTAG、每次传输 256 KiB，逐块保存独立回读的原始字节，按地址拼接后与两个发布分片的 SHA-256 对照。[首次中断](physical/preload_interrupted_01.log) · [第二次的 USB 错误](physical/preload_interrupted_02.log) · [中断后板卡状态](physical/probe_after_second.log) · [分块回读程序](preload_parts.tcl)
 
 13:59 将每核的 57 个物理读回文件按地址拼接，计算两份完整分片的 SHA-256，得到 `41af84df…b5bedea2` 与 `39861d84…4a3c41cc`，合计 472,166,400 字节均匹配 MIT 编辑权重。Linux 内核也记录了错误时同一 USB 序列号的断开与重新枚举。每次重配 PL 后，四段编辑权重都要再次验明 SHA-256。[完整权重回读](physical/preload.log) · [USB 内核记录](physical/jtag_usb_events.log) · [原镜像首次回读](physical/initial_51333563.log) · [K/V 镜像回读](physical/reload_51333564.log)
 
 三版 1,025 输入后的 8 个生成 ID 与软件一致，所选 token 的 FP32 logit 与 11 月原实板记录逐位相同。[同日原版记录](physical/original/real_prompt_1025.json) · [K/V 版记录](physical/candidate/real_prompt_1025.json) · [合并版记录](physical/state/real_prompt_1025.json)
+
+16:00 完成合并版满长与超限用例，按计划恢复已保存的原镜像。16:02 通过原固件正常入口再次运行短提示，读回镜像 ID `0x51333563`、容量 16,384、运行完成标志及空闲计算单元。4 个 token ID 与所选 logit 均与原版控制记录相同。两项改动的位流、固件和 Vivado 报告均归档于本性能分支。[恢复后的板卡状态和文件哈希](physical/restore_confirmation.json) · [恢复后的实际推理](physical/restored_blue.json) · [实板步骤完成记录](physical/completed_steps.json)

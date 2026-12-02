@@ -1,0 +1,9 @@
+{
+  "attempt_return_codes": [
+    0
+  ],
+  "samples": 85,
+  "period_seconds": 60,
+  "archived_template_sha256": "364e68c3f57750ed1e77d38694bca2f5fb4068b4a05ffdb1d3429e66f0eb7b20",
+  "observer_sha256": "4fa83f2963774c4d56386e43bfaf696703b69aad8b802217b8ba62cbf3ec96eb"
+}

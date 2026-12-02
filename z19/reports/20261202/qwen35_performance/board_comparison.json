@@ -336,10 +336,20 @@
         "elapsed_decode_seconds": 225.68239109729564,
         "decode_intervals": 1543,
         "decode_tokens_per_second": 6.837042059408107
+      },
+      "prefill_16384": {
+        "inputs": 16384,
+        "outputs": 1,
+        "software_match": true,
+        "selected_logit_bit_mismatches_vs_archived": 0,
+        "first_token_seconds": 5108.119513854781,
+        "elapsed_decode_seconds": 0.0,
+        "decode_intervals": 0,
+        "decode_tokens_per_second": null
       }
     },
-    "overflow_verified": false,
-    "complete": false,
+    "overflow_verified": true,
+    "complete": true,
     "short": {
       "intervals": 9,
       "seconds": 1.1495034159801367,
@@ -358,6 +368,17 @@
       "first_position": 40,
       "last_position": 1585,
       "decode_tokens_per_second": 6.89982764863525
+    },
+    "prefill_position_fit": {
+      "intercept_sec": 0.10073443402082964,
+      "seconds_per_additional_position": 2.5761260928738278e-05,
+      "rmse_sec": 0.16064218210845915,
+      "samples": 84,
+      "first_position": 90,
+      "last_position": 16282,
+      "terminal_sample_input_per_sec": 1.9311768476702553,
+      "full_prefill_sec": 5108.119513854781,
+      "full_prefill_input_per_sec": 3.207442573644095
     }
   }
 }
