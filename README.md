@@ -7,6 +7,13 @@
 
 This project demonstrates how to deploy modern transformer-based LLMs on embedded and data center FPGAs, offering both **research** and **educational** value in hardware-accelerated AI inference.
 
+## Qwen3.5-0.8B on ALINX Z19
+
+This fork adds a dual-core Z19 implementation of Qwen3.5-0.8B with compact INT4 weights and a 16,384-token context. On the board, the MIT Astra-edited checkpoint decoded at 8.79 tokens/s on short prompts and 7.61 tokens/s across three reasoning problems. All 4,280 generated tokens matched the software reference. [Measurements and test inputs](z19/reports/20261202/qwen35_compact_int4/RESULTS.md)
+
+Use image `0x51333566` with the compact weights, A53 firmware and runtime plan. The release includes the two quantized weight shards in one archive. [Release downloads](https://github.com/shliba123/llama-fpga/releases/tag/z19-qwen35-0.8b-16k-compact-int4) · [Firmware, plans and verification](z19/BITSTREAMS.md) · [RTL and simulation](z19/rtl/README.md)
+
+The sections below describe the upstream LLaMA2-7B accelerator.
 
 ##  Hardware Requirements
 

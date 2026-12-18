@@ -1,5 +1,7 @@
 # Qwen3.5-0.8B RTL port
 
+The released Z19 design runs compact INT4 weights at 200 MHz and supports 16,384 context positions. The FP32 bring-up notes below describe an earlier stage. [Release files](../BITSTREAMS.md) · [Compact INT4 board results](../reports/20261202/qwen35_compact_int4/RESULTS.md)
+
 This directory contains the Qwen3.5 attention RTL and the bring-up patch. The older
 Qwen3-0.6B runtime is preserved as a separate rollback bundle.
 The original FP32 bring-up used weights expanded exactly to FP32 and a
